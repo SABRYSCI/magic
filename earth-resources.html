@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درس (5-2): حماية موارد الأرض — أ/ صبري محمد حمد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--navy:#133a54;--blue:#1b6a99;--teal:#117a65;--mint:#e8f8f5;--sky:#ebf5fb;--amber:#f59e0b;--ink:#14283a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Tajawal,Cairo,system-ui,sans-serif;background:#f1f8fa;color:var(--ink);font-size:20px;line-height:1.75}
+button{font-family:inherit;cursor:pointer;color:inherit;font-size:inherit}
+button:focus-visible{outline:4px solid var(--amber);outline-offset:2px}
+svg{display:block;width:100%;height:auto}
+[hidden],.hidden{display:none!important}
+header{position:sticky;top:0;z-index:40;background:#fffffff2;box-shadow:0 2px 14px #0f3a5418}
+.bar{max-width:1280px;margin:auto;padding:10px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand b{display:block;color:var(--navy);font-size:21px;font-weight:900;line-height:1.3}.brand small{font-size:15px;color:#577}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:100%}
+nav a{white-space:nowrap;text-decoration:none;color:var(--navy);font-weight:800;font-size:17px;padding:7px 13px;border-radius:12px;background:var(--sky)}
+nav a:hover{background:var(--teal);color:#fff}
+.btn{border:0;border-radius:14px;padding:10px 20px;font-weight:800;background:var(--teal);color:#fff;font-size:18px;box-shadow:0 5px 0 #00000025}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.amber{background:var(--amber);color:#201500}.btn.navy{background:var(--navy)}.btn.ghost{background:#fff;color:var(--navy);border:2px solid #cbdde8}
+.hero{background:linear-gradient(225deg,#0c2c47,#1b6a99 55%,#117a65);color:#fff;padding:44px 18px}
+.hero .in{max-width:1280px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,76px);font-weight:900;line-height:1.2}
+.hero p{font-size:23px;margin:10px 0 20px;color:#e0f2fe}.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.stage3d{perspective:900px}.tilt{transition:transform .15s;transform-style:preserve-3d;border-radius:22px;filter:drop-shadow(0 18px 22px #0004)}
+main{max-width:1280px;margin:auto;padding:20px 18px}
+section{margin:44px 0;scroll-margin-top:110px}
+h2.sec{font-size:clamp(28px,4vw,42px);font-weight:900;color:var(--navy);display:flex;gap:14px;align-items:center;margin-bottom:8px;line-height:1.35}
+h2.sec i{font-style:normal;background:var(--teal);color:#fff;border-radius:16px;min-width:58px;height:58px;display:grid;place-items:center}
+h3.sub{font-size:30px;color:var(--teal);margin:30px 0 14px;font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:24px}
+.card{background:#fff;border-radius:26px;padding:16px;box-shadow:0 10px 28px -10px #0f3a5435;display:flex;flex-direction:column;gap:12px;border:2px solid #e1eef3}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.card.wide .body{display:flex;flex-direction:column;gap:12px}
+.tag{align-self:flex-start;background:var(--sky);color:var(--blue);font-weight:800;font-size:16px;border-radius:99px;padding:2px 14px}
+.card h4{font-size:27px;font-weight:900;color:var(--navy);line-height:1.4}
+.verb{font-size:21px;font-weight:700}
+.simple{background:#fff7e0;border-right:6px solid var(--amber);border-radius:12px;padding:8px 14px;font-size:19px}
+.minis{display:flex;gap:10px;flex-wrap:wrap}
+.mini{flex:1 1 92px;max-width:150px;border:2px solid #d5e7ee;background:#fff;border-radius:16px;padding:5px;font-size:15px;font-weight:800;line-height:1.3;transition:transform .25s}
+.mini:hover{transform:translateY(-6px) scale(1.05);border-color:var(--teal)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.acts .btn{font-size:17px;padding:7px 15px}
+.pledge.on{background:#16a34a}
+.panel{background:#fff;border-radius:26px;padding:18px;box-shadow:0 10px 28px -10px #0f3a5435;margin-top:18px}
+/* المحاكاة */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:2px solid #cbdde8;background:#fff;border-radius:14px;padding:8px 16px;font-weight:800}
+.tab.on,.stage-btn-active,.energy-tab-active{background:var(--teal)!important;color:#fff!important;border-color:var(--teal)!important}
+.sim{display:grid;grid-template-columns:1.75fr 1fr;gap:18px;align-items:start}
+.sim canvas{width:100%;height:auto;aspect-ratio:1000/560;border-radius:20px;border:3px solid #bae6fd;display:block;background:#e0f2fe}
+.simctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.step{display:block;width:100%;text-align:right;border:2px solid #dbe9f0;background:#fff;border-radius:16px;padding:10px 14px;margin-bottom:10px;opacity:.65;transition:.3s}
+.step b{display:block;font-size:21px;color:var(--navy)}.step span{font-size:18px}
+.step.on{opacity:1;border-color:var(--teal);background:var(--mint);transform:scale(1.02)}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.facts div{border-radius:16px;padding:10px 14px;background:var(--sky);font-weight:700}.facts small{display:block;color:var(--blue);font-weight:900}
+.meter{height:18px;background:#e2e8f0;border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(to left,#a16207,#38bdf8);transition:width .8s}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-weight:800;margin-top:10px;font-size:17px}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;margin-left:6px;vertical-align:middle}
+.verbbig{font-size:23px;font-weight:800;background:var(--mint);border-radius:16px;padding:12px 18px;margin-bottom:14px}
+.journey{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:8px 0}
+.journey button{min-width:150px;flex:1;border:3px solid #cbdde8;background:#fff;border-radius:18px;padding:6px;font-weight:800;font-size:16px}.journey button.on{border-color:var(--teal);background:var(--mint)}
+.journey span{font-size:30px;color:var(--blue);animation:nudge 1s infinite}
+.canvas-wrapper{position:relative;width:100%;height:460px;border-radius:18px;overflow:hidden;background:#e6f5fb;touch-action:none;cursor:grab}
+.canvas-wrapper canvas{display:block;width:100%!important;height:100%!important}
+.slide>*{min-width:0}
+.ov{position:absolute;bottom:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}.ov button,.topbtn button{border:1px solid #cbd5e1;background:#fffffff0;border-radius:12px;padding:3px 14px;font-weight:900}
+.topbtn{position:absolute;top:10px;left:10px}.tip{position:absolute;top:10px;right:10px;background:#133a54cc;color:#fff;border-radius:99px;padding:2px 14px;font-size:15px;pointer-events:none}
+.info{background:var(--mint);border-radius:18px;padding:14px 18px;margin-top:14px}.info h3{color:var(--navy)}.info p{font-weight:700}
+.ans{background:var(--mint);border:2px solid #99e0cd;border-radius:16px;padding:12px 18px;font-weight:800;margin-top:10px}
+/* الشرائح */
+#show{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 80% 10%,#1b6a99,#0a2236 70%);display:flex;flex-direction:column;padding:12px;gap:10px}
+.shead,.sfoot{display:flex;gap:10px;align-items:center;justify-content:space-between;color:#fff;flex-wrap:wrap}
+.shead .btn,.sfoot .btn{font-size:17px;padding:6px 15px}
+#sbody{flex:1;min-height:0;overflow:auto;background:#fff;border-radius:26px;padding:clamp(14px,2.4vw,34px);font-size:calc(clamp(18px,1.55vw,26px)*var(--z,1));animation:slidein .5s}
+.slide{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:start;min-height:100%}
+.slide h2{font-size:1.9em;color:var(--navy);font-weight:900;line-height:1.35;margin:.2em 0}
+.slide .verb{font-size:1.2em;line-height:1.85}.slide .simple{font-size:1em;margin-top:14px}.slide .step b{font-size:1.1em}.slide .step span{font-size:.95em}
+.slide .vis{position:sticky;top:0}.slide .vis>.stage3d svg{max-height:52vh}
+.slide .mini{font-size:.7em}
+.life{background:var(--mint);border:3px dashed #5cc9ae;border-radius:16px;padding:10px 16px;margin:12px 0;font-weight:800}
+.slide.simslide{grid-template-columns:1.8fr 1fr}.slide.simslide h2{grid-column:1/-1;font-size:1.15em;margin:0;line-height:1.5}.slide.simslide h2 .verb{font-size:.95em;line-height:1.5}
+.slide.simslide{gap:12px 20px;align-content:start}.slide.simslide canvas{width:auto;max-width:100%;max-height:calc(100vh - 340px);min-height:220px;margin:auto}
+.slide.simslide .step{padding:6px 12px;margin-bottom:8px}.slide.simslide .simctl{justify-content:center;margin-top:8px}
+.cover{text-align:center;max-width:900px;margin:auto}.cover svg{max-height:45vh;margin:auto}
+.ring{height:min(52vh,420px);perspective:1100px;position:relative;overflow:hidden;touch-action:none;cursor:grab}
+.ringin{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.face{position:absolute;width:230px;margin:-110px 0 0 -115px;background:#fff;border:3px solid var(--teal);border-radius:20px;padding:6px;text-align:center;font-weight:900}
+.progress{height:8px;background:#ffffff33;border-radius:9px;flex:1;min-width:80px}.progress i{display:block;height:100%;background:var(--amber);border-radius:9px}
+/* التدريب */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:20px}
+.qcard{background:#f8fcfd;border:2px solid #dbe9f0;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:9px}
+.qart{max-width:230px;width:100%;margin:auto}.qcard h4{font-size:21px}
+.opt{border:2px solid #cbdde8;background:#fff;border-radius:14px;padding:9px 14px;text-align:right;font-weight:800;font-size:19px}
+.opt:hover:not(:disabled){border-color:var(--blue);background:var(--sky)}.opt:disabled{cursor:default}
+.opt.right{background:#dcfce7;border-color:#16a34a}.opt.wrong{background:#fee2e2;border-color:#dc2626;animation:shake .35s 2}.opt.dim{opacity:.5}
+.tfrow{display:flex;gap:8px;flex-wrap:wrap}.tfrow .opt{flex:1;text-align:center}
+.fb{border-radius:14px;padding:10px 14px;font-size:18px;margin-top:6px;animation:slidein .4s}.fb.good{background:#dcfce7;color:#14532d}.fb.bad{background:#fef2f2;color:#7f1d1d}
+.link{border:0;background:#fff;border-radius:9px;padding:0 10px;font-weight:900;color:var(--blue);text-decoration:underline}
+.hint{font-weight:800;color:var(--blue);margin-bottom:10px}
+.matchwrap{display:grid;grid-template-columns:1fr 1fr;gap:18px}.mpics{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.mpic{border:3px solid #dbe9f0;border-radius:18px;background:#fff;padding:6px;font-weight:800;font-size:16px}.mpic.sel{border-color:var(--amber);box-shadow:0 0 0 5px #fde68a}.mpic.locked{border-color:#16a34a;opacity:.65}
+.mtxt{display:flex;flex-direction:column;gap:10px}
+.slots{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.slot{width:180px;min-height:170px;border:3px dashed #9cc;border-radius:18px;text-align:center;font-weight:800;padding:6px;display:flex;flex-direction:column;justify-content:center}.slot.full{border:3px solid #16a34a;background:#f0fdf4}
+.arr{font-size:28px}.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+#score{font-size:28px;font-weight:900;color:var(--teal)}
+#report{background:linear-gradient(225deg,#133a54,#117a65);color:#fff;border-radius:24px;padding:24px;text-align:center;margin-top:20px}
+#report h3{font-size:32px}.big{font-size:40px;font-weight:900}.parts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0}.parts div{background:#ffffff22;border-radius:14px;padding:8px 18px}.parts b{display:block}
+#report .chip{color:var(--ink)}
+footer{background:var(--navy);color:#fff;text-align:center;padding:28px;margin-top:40px}
+/* الحركات */
+svg g[class]{transform-box:fill-box;transform-origin:center}
+.spin{animation:spin 7s linear infinite}g.spin{transform-box:view-box!important}.spin.slow{animation-duration:14s}
+g g.spin:not([style]){transform-origin:0 0}
+.float{animation:float 3.5s ease-in-out infinite}.smoke{opacity:0;animation:smoke 3s linear infinite}.drip{opacity:0;animation:drip 1.35s linear infinite}
+.pulse{animation:pulse 1.8s ease-in-out infinite}.wind{animation:wind 1.6s ease-in-out infinite}.wind2{animation:windx 2s ease-in-out infinite}.spray{opacity:0;animation:spray 1.8s linear infinite}
+.shake{animation:shake .5s infinite}.swing,.sway{animation:swing 2.4s ease-in-out infinite}.wiggle{animation:swing .8s ease-in-out infinite}.ray{animation:ray 1.5s linear infinite}
+.flicker{animation:pulse .5s infinite}.toFilter{opacity:0;animation:toFilter 3s linear infinite}.pop{animation:pop 3s infinite both}.flow{animation:flow 1s linear infinite}
+body.still *,.offscreen *{animation-play-state:paused!important}
+body.still .smoke,body.still .drip,body.still .spray,body.still .toFilter{opacity:.7}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes smoke{0%{opacity:.85;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-30px,-75px) scale(1.6)}}
+@keyframes drip{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(85px)}}
+@keyframes pulse{50%{transform:scale(1.07);opacity:.8}}@keyframes wind{0%{opacity:0;transform:translateY(-10px)}50%{opacity:1}100%{opacity:0;transform:translateY(30px)}}
+@keyframes windx{0%{opacity:0;transform:translateX(30px)}50%{opacity:1}100%{opacity:0;transform:translateX(-40px)}}
+@keyframes spray{0%{opacity:1;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-110px,-35px) scale(1.8)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes ray{0%,100%{opacity:.25}50%{opacity:1}}@keyframes toFilter{0%{opacity:1;transform:translateX(0)}85%{opacity:1}100%{opacity:0;transform:translateX(-115px)}}
+@keyframes pop{0%{opacity:0;transform:translateY(20px)}20%,100%{opacity:1;transform:none}}@keyframes flow{to{stroke-dashoffset:28}}
+@keyframes slidein{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}@keyframes nudge{50%{transform:translateX(-7px)}}
+@media(max-width:900px){body{font-size:18px}.hero .in,.sim,.slide,.slide.simslide,.card.wide,.matchwrap,.facts{grid-template-columns:1fr}.slide .vis{position:static}header{position:static}.canvas-wrapper{height:380px}}
+/* المخطط الجامع والملخص */
+.plantscroll{overflow-x:auto}.plantscroll svg{min-width:860px}
+.halo{stroke:transparent;stroke-width:7}.pstage{transition:opacity .4s}.plant.focus .pstage{opacity:.22}.plant.focus .pstage.lit{opacity:1}.plant.focus .lit .halo{stroke:#f59e0b}
+.ordercap{text-align:center;font-weight:900;font-size:1.15em;color:var(--navy);background:var(--mint);border-radius:16px;padding:10px 16px;margin-top:10px}
+.sumline{display:flex;gap:8px;align-items:stretch}
+.sumcard{flex:1;border:4px solid var(--c);border-radius:22px;padding:10px;text-align:center;background:#fff}
+.sumcard .num{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 8px;border-radius:50%;background:var(--c);color:#fff;font-size:28px}
+.sumcard h4{font-size:1.6em;color:var(--c);font-weight:900}.sumcard p{font-size:.85em;font-weight:700;margin-top:4px}
+.sumarr{align-self:center;font-size:30px;color:var(--teal);animation:nudge 1s infinite}
+.memo{margin-top:16px;text-align:center;font-weight:900;font-size:1.2em;background:#fff7e0;border-radius:20px;padding:14px}
+.memo div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px;align-items:center}.memo span{color:#fff;border-radius:99px;padding:5px 22px}.memo i{font-style:normal}
+.slide.wide{display:block}.slide.wide h2{text-align:center;margin-top:0}.slide.wide .plantscroll svg{max-height:calc(100vh - 360px)}
+@media(max-width:900px){.sumline{flex-direction:column}.sumarr{transform:rotate(-90deg);animation:none}}
+.slide.wide .sumcard svg{max-height:19vh}.slide.wide .sumcard .num{width:42px;height:42px;font-size:24px;margin-bottom:4px}.slide.wide .sumcard p{font-size:.75em;line-height:1.6}.slide.wide .memo{margin-top:10px;padding:8px;font-size:1em}.slide.wide h2{font-size:1.5em;margin-bottom:6px}
+
+</style>
+</head>
+<body>
+<header><div class="bar">
+ <div class="brand"><b>🌍 درس (5-2): حماية موارد الأرض</b><small>إعداد: أ/ صبري محمد حمد — معلم العلوم</small></div>
+ <nav><a href="#air">الهواء</a><a href="#water">الماء</a><a href="#station">محطة التنقية</a><a href="#energy">الطاقة</a><a href="#rules">القواعد الثلاث</a><a href="#training">التدريب</a></nav>
+ <div><button class="btn amber" onclick="openSlide('@cover')">📽 ابدأ العرض</button> <button class="btn ghost" onclick="this.textContent=document.body.classList.toggle('still')?'▶ شغّل الرسوم':'⏸ أوقف الرسوم'">⏸ أوقف الرسوم</button></div>
+</div></header>
+
+<div class="hero"><div class="in">
+ <div><span>فصل (5): موارد الأرض والحفاظ عليها • الكتاب المدرسي ص 113</span><h1>حماية موارد الأرض</h1>
+ <p>رحلة علمية بالصور المتحركة والمجسمات: نحمي الهواء والماء، ونزور محطة التنقية، ونكتشف الطاقة البديلة، ونتعلم القواعد الثلاث.</p>
+ <div class="row"><button class="btn amber" onclick="openSlide('@cover')">📽 العرض كشرائح</button><a href="#training"><button class="btn ghost">🎯 التدريب</button></a></div></div>
+ <div class="stage3d"><div class="tilt" data-art="earth"></div></div>
+</div></div>
+
+<main>
+<section id="air"><h2 class="sec"><i>1</i>أنظرُ وأتساءل — المحافظة على الهواء</h2>
+ <div class="cards" data-cards="look*"></div>
+ <h3 class="sub">🌬️ أولاً: المحافظةُ على الهواء — من أهم الإجراءات الكفيلة بالحد من تلوث الهواء</h3>
+ <div class="cards" data-cards="air1*,air2,air3"></div>
+</section>
+
+<section id="water"><h2 class="sec"><i>2</i>ثانيًا: المحافظةُ على الماءِ</h2>
+ <p class="hint">ويكون من خلال:</p>
+ <div class="cards" data-cards="water,bahrain"></div>
+ <h3 class="sub">💧 قواعدُ ترشيدِ استهلاكِ الماءِ</h3>
+ <div class="cards" data-cards="r1,r2,r3,r4"></div>
+</section>
+
+<section id="station"><h2 class="sec"><i>3</i>داخل محطة تنقية المياه</h2>
+ <h3 class="sub">أولًا: المراحل الأربع معًا — تعرّف على الترتيب</h3>
+ <div class="panel" id="plant-all"></div>
+ <h3 class="sub">ثانيًا: شرح كل مرحلة</h3>
+ <p class="hint">يسير الماء من اليمين إلى اليسار. اضغط على مرحلة لترى ما يحدث داخل حوضها، واضغط على أي خطوة لإعادتها.</p>
+ <div class="journey" id="journey"></div>
+ <div class="panel">
+  <div class="verbbig" id="stage-verb"></div>
+  <div class="sim" id="psim"></div>
+  <div class="facts" id="stage-facts" style="margin-top:14px"></div>
+  <div class="acts" style="margin-top:14px"><button class="btn navy" id="stage-zoom">🔍 اعرض المرحلة كشريحة</button><button class="btn ghost" id="stage-speak">🔊 استمع للشرح</button></div>
+ </div>
+
+ <h3 class="sub">ثالثًا: 📌 ملخص المراحل بالترتيب</h3>
+ <div class="panel"><div id="plant-sum"></div><div class="acts" style="justify-content:center;margin-top:14px"><button class="btn navy" onclick="openSlide('@summary')">🔍 اعرض الملخص كشريحة</button><button class="btn" onclick="Q.part='order';Q.msg='';renderTraining();document.getElementById('training').scrollIntoView()">🎯 اختبر ترتيبك للمراحل</button></div></div>
+
+ <h3 class="sub">🧊 المحطة المجسّمة ثلاثية الأبعاد</h3>
+ <div class="panel">
+  <div class="tabs">
+   <button id="wbtn-0" class="tab stage-btn-active" onclick="focusWaterStage(0)">المحطة كاملة</button>
+   <button id="wbtn-1" class="tab" onclick="focusWaterStage(1)">1: المعالجة الكيميائية</button>
+   <button id="wbtn-2" class="tab" onclick="focusWaterStage(2)">2: الترشيح</button>
+   <button id="wbtn-3" class="tab" onclick="focusWaterStage(3)">3: ضخ الهواء</button>
+   <button id="wbtn-4" class="tab" onclick="focusWaterStage(4)">4: الكلور</button>
+   <button id="btn-water-autotour" class="btn amber" onclick="toggleWaterAutoTour()">▶ <span id="autotour-label">تشغيل تلقائي للمراحل</span></button>
+  </div>
+  <div class="canvas-wrapper" id="waterCanvasContainer"><canvas id="waterCanvas"></canvas><span class="tip">اسحب للتدوير • قرّب بالعجلة أو بإصبعين</span>
+   <div class="ov"><button onclick="waterOrbit&&waterOrbit.zoomBy(-2.5)">＋</button><button onclick="waterOrbit&&waterOrbit.zoomBy(2.5)">－</button><button onclick="focusWaterStage(0)">إعادة</button><button class="rot" onclick="toggleRotate()">🔄 دوران 3D</button></div></div>
+  <div class="info"><span class="tag" id="water-stage-badge">المحطة الكاملة</span><h3 id="water-stage-title">مراحل تنقية المياه في محطات المعالجة</h3><p id="water-stage-desc">يمر الماء الملوث عبر 4 أحواض متتالية من اليمين إلى اليسار.</p></div>
+ </div>
+
+ <div class="panel"><p><span class="tag">سؤال الكتاب</span> <b>كيفَ تستخدمُ محطات تنقيةِ المياهِ الحَصى والرملَ لجعلِ الماءِ صالحًا للشرب؟</b></p><p class="simple">💡 إرشادٌ: ما دورُ الرملِ في عمليةِ التنقيةِ؟</p><br><button class="btn navy" onclick="toggleAnswer('ans-water-filter',this)">إظهار الإجابة</button><div id="ans-water-filter" class="ans hidden">يرشحُ كلٌّ من الحصى والرملِ الكتلَ الصغيرةَ والشوائبَ من الماء.</div></div>
+</section>
+
+<section id="energy"><h2 class="sec"><i>4</i>المصادرُ البديلةُ للطاقة</h2>
+ <div class="cards" data-cards="fossil,pop"></div>
+ <h3 class="sub">🧊 مختبر الطاقة المجسّم</h3>
+ <div class="panel">
+  <div class="tabs">
+   <button id="etab-1" class="tab energy-tab-active" onclick="selectEnergyModel(1)">1. الحرارية الجوفية</button>
+   <button id="etab-2" class="tab" onclick="selectEnergyModel(2)">2. الكتلة الحيوية</button>
+   <button id="etab-3" class="tab" onclick="selectEnergyModel(3)">3. الكهرومائية والرياح</button>
+   <button id="etab-4" class="tab" onclick="selectEnergyModel(4)">4. الخلايا الشمسية</button>
+  </div>
+  <div class="canvas-wrapper" id="energyCanvasContainer"><canvas id="energyCanvas"></canvas><span class="tip">اسحب للتدوير</span>
+   <div id="solar-daynight-bar" class="topbtn hidden"><button onclick="toggleSolarDayNight()" id="btn-daynight"><span id="daynight-icon">🌙</span> <span id="daynight-text">تبديل إلى الليل (شاهد الإضاءة المخزنة!)</span></button></div>
+   <div class="ov"><button onclick="energyOrbit&&energyOrbit.zoomBy(-2)">＋</button><button onclick="energyOrbit&&energyOrbit.zoomBy(2)">－</button><button onclick="resetEnergyCamera()">إعادة</button><button class="rot" onclick="toggleRotate()">🔄 دوران 3D</button></div></div>
+  <div class="info"><span class="tag" id="energy-badge">المصدر البديل (1)</span><h3 id="energy-title">أولاً: الطاقةُ الحراريةُ الجوفيةُ</h3><p id="energy-desc">الطاقة الحرارية الجوفية هي الطاقة الحرارية التي مصدرُها باطنُ الأرضِ. ويمكنُ استعمالُ هذهِ الطاقةِ في بعضِ المناطقِ لتدفئةِ المنازلِ وإنتاجِ الكهرباءِ.</p></div>
+ </div>
+ <h3 class="sub">🖼️ كل مصدر بالصورة</h3>
+ <div class="cards" data-cards="e1,e2,e3,e3b,e4"></div>
+</section>
+
+<section id="rules"><h2 class="sec"><i>5</i>طرائق تقليل التلوث — القواعد الثلاث</h2>
+ <div class="cards" data-cards="three*"></div>
+ <h3 class="sub">⚡ أولاً: الترشيد</h3><div class="cards" data-cards="red1,red2"></div>
+ <h3 class="sub">🔁 ثانيًا: إعادة الاستخدام</h3><div class="cards" data-cards="reuse*"></div>
+ <h3 class="sub">♻️ ثالثًا: التدوير</h3><div class="cards" data-cards="rec1,rec2,rec3"></div>
+</section>
+
+<section id="training"><h2 class="sec"><i>6</i>التدريب الشامل مع التغذية الراجعة</h2>
+ <div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><span id="score"></span><button class="btn ghost" onclick="resetTraining()">🔄 إعادة التدريب</button></div>
+ <div class="meter" style="margin:10px 0 16px"><i id="bar" style="width:0;background:var(--teal)"></i></div>
+ <div class="tabs" id="train-tabs"></div><div id="train-body"></div><div id="report" hidden></div></div>
+</section>
+</main>
+<footer><b>درس (5-2): حماية موارد الأرض</b><br>أ/ صبري محمد حمد — معلم العلوم — مملكة البحرين</footer>
+
+<div id="show" hidden role="dialog" aria-modal="true" aria-label="عرض الشرائح">
+ <div class="shead"><b>🌍 حماية موارد الأرض</b><div><button class="btn ghost" onclick="fontZoom(.1)">أ＋</button> <button class="btn ghost" onclick="fontZoom(-.1)">أ－</button> <button class="btn ghost" id="say">🔊</button> <button class="btn ghost" onclick="fullscreen()">⛶ ملء الشاشة</button> <button class="btn amber" onclick="closeShow()">✖ إغلاق</button></div></div>
+ <div id="sbody"></div>
+ <div class="sfoot"><button class="btn ghost" onclick="go(-1)">➡ السابق</button><div class="progress"><i id="sbar"></i></div><span id="count"></span><button class="btn amber" id="next" onclick="go(1)">التالي ⬅</button></div>
+</div>
+
+<script>
+/* ===== رسومات توضيحية أصلية (SVG متحركة) ===== */
+const S=(inner,bg='#e8f6fd')=>`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="400" height="300" rx="22" fill="${bg}"/>${inner}</svg>`;
+const R=(x,y,w,h,f,r=6,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+const C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const P=(d,f='none',s='none',w=0,e='')=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
+const T=(x,y,t,sz=18,f='#12384f',e='')=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="800" font-family="Tajawal,sans-serif" fill="${f}" text-anchor="middle" direction="rtl" ${e}>${t}</text>`;
+const G=(c,inner,d=0)=>`<g class="${c}" style="animation-delay:${d}s">${inner}</g>`;
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const smoke=(x,y,col='#6b7280',n=4,r=14)=>many(n,i=>G('smoke',C(x,y,r,col),i*.75));
+const drops=(x,y,n=3,col='#1e90e0')=>many(n,i=>G('drip',P(`M${x} ${y}q8 12 0 18q-8-6 0-18z`,col),i*.45));
+const no=(x,y,r=34)=>G('pulse',C(x,y,r,'none','stroke="#dc2626" stroke-width="9"')+P(`M${x-r*.7} ${y-r*.7}L${x+r*.7} ${y+r*.7}`,'none','#dc2626',9));
+const ok=(x,y,r=30)=>G('pulse',C(x,y,r,'#16a34a')+P(`M${x-14} ${y}l10 11 19-22`,'none','#fff',8));
+const sun=(x,y,r=32)=>`<g class="spin" style="transform-origin:${x}px ${y}px">${many(10,i=>{const a=i*Math.PI/5;return P(`M${x+Math.cos(a)*(r+7)} ${y+Math.sin(a)*(r+7)}L${x+Math.cos(a)*(r+20)} ${y+Math.sin(a)*(r+20)}`,'none','#f59e0b',6)})}</g>`+C(x,y,r,'#fbbf24');
+const cloud=(x,y,f='#fff')=>G('float',C(x,y,18,f)+C(x+22,y-10,23,f)+C(x+46,y,18,f)+R(x,y,46,18,f,0));
+const house=(x,y,win='#bae6fd')=>P(`M${x} ${y+50}L${x+55} ${y}L${x+110} ${y+50}Z`,'#b45309')+R(x+10,y+48,90,72,'#fde8c8',2)+R(x+22,y+62,24,24,win,3)+R(x+62,y+70,24,50,'#92400e',3);
+const person=(x,y,c='#2874a6',sc=1)=>`<g transform="translate(${x} ${y}) scale(${sc})">${C(0,0,15,'#f1c27d')}${R(-17,17,34,48,c,12)}${R(-13,62,10,34,'#334155',4)}${R(3,62,10,34,'#334155',4)}</g>`;
+const wheel=(x,y,r=22)=>`<g class="spin" style="transform-origin:${x}px ${y}px">${C(x,y,r,'#1f2937')}${C(x,y,r*.45,'#cbd5e1')}${P(`M${x-r*.4} ${y}H${x+r*.4}M${x} ${y-r*.4}V${y+r*.4}`,'none','#475569',3)}</g>`;
+const car=(x,y,c='#2874a6')=>P(`M${x} ${y+40}q0-18 20-20l30-30q6-6 16-6h66q10 0 16 8l22 28q28 4 28 24v20H${x}z`,c)+P(`M${x+42} ${y+20}l26-25h28v25zM${x+106} ${y-5}h25l18 25h-43z`,'#dbeafe')+wheel(x+45,y+66)+wheel(x+155,y+66);
+const factory=(x,y)=>R(x,y+60,170,90,'#9a6b4f',3)+P(`M${x} ${y+62}l40-30v30l40-30v30l40-30v30z`,'#7c5340')+R(x+128,y-10,28,72,'#6b7280',2)+many(4,i=>R(x+16+i*38,y+90,24,26,'#fde68a',3));
+const turbine=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${P('M-4 0L-9 130H9L4 0z','#cbd5e1')}<g class="spin">${[0,120,240].map(a=>`<path transform="rotate(${a})" d="M-5 0Q-12 -45 0 -78Q9 -40 5 0z" fill="#fff" stroke="#64748b" stroke-width="2"/>`).join('')}<circle r="1" cx="0" cy="78" fill="none"/><circle r="1" cx="0" cy="-78" fill="none"/></g>${C(0,0,8,'#475569')}</g>`;
+const panel=(x,y)=>`<g transform="translate(${x} ${y}) skewX(-18)">${R(0,0,100,60,'#1e3a8a',3,'stroke="#e2e8f0" stroke-width="3"')}${P('M25 0V60M50 0V60M75 0V60M0 20H100M0 40H100','none','#93c5fd',2)}</g>`;
+const tap=(x,y)=>R(x,y,80,22,'#94a3b8',8)+R(x,y,24,42,'#94a3b8',8)+R(x+46,y-20,10,22,'#64748b',2)+R(x+32,y-28,38,10,'#475569',5);
+const trash=(x,y,c='#64748b')=>R(x,y,60,70,c,8)+R(x-6,y-12,72,12,'#334155',5)+P(`M${x+18} ${y+12}v46M${x+30} ${y+12}v46M${x+42} ${y+12}v46`,'none','#ffffff88',4);
+const bottle=(x,y,c='#7dd3fc')=>R(x+10,y,16,16,'#2563eb',3)+P(`M${x+10} ${y+16}q-10 8-10 22v50q0 8 8 8h20q8 0 8-8v-50q0-14-10-22z`,c,'#0369a1',2);
+const recyc=(x,y,r=46,c='#15803d')=>`<g class="spin slow" style="transform-origin:${x}px ${y}px">${[0,120,240].map(a=>`<g transform="rotate(${a} ${x} ${y})">${P(`M${x-r*.75} ${y-r*.45}A${r*.88} ${r*.88} 0 0 1 ${x+r*.45} ${y-r*.75}`,'none',c,13)}${P(`M${x+r*.33} ${y-r*1.08}L${x+r*.83} ${y-r*.57}L${x+r*.18} ${y-r*.43}z`,c)}</g>`).join('')}</g>`;
+const bacteria=(x,y,c='#65a30d')=>G('wiggle',R(x,y,30,14,c,7)+P(`M${x} ${y+7}q-10-8-16 2M${x+30} ${y+7}q10 8 16-2`,'none',c,2));
+const bulb=(x,y,on=true)=>(on?G('pulse',C(x,y,34,'#fde04766')):'')+C(x,y,20,on?'#facc15':'#cbd5e1')+R(x-9,y+17,18,16,'#64748b',3);
+const plant=(x,y,c='#16a34a')=>G('sway',P(`M${x} ${y}v-40`,'none','#166534',6)+P(`M${x} ${y-22}q-32-2-34-30q30 2 34 30M${x} ${y-32}q30-2 34-30q-30 2-34 30`,c));
+const flow=(d,c='#38bdf8',w=10)=>P(d,'none',c,w,'class="flow" stroke-dasharray="14 14"');
+
+const ART={
+ fridge:()=>S(R(130,30,140,240,'#f8fafc',14,'stroke="#475569" stroke-width="4"')+P('M130 112H270','none','#475569',4)+R(146,60,9,34,'#475569')+R(146,130,9,56,'#475569')+G('float',T(228,85,'❄',44,'#38bdf8'))+smoke(298,170,'#a78bfa',3,11)+T(336,120,'فريون',18,'#6d28d9')),
+ ac:()=>S(R(60,60,280,80,'#f8fafc',18,'stroke="#475569" stroke-width="4"')+R(80,116,240,10,'#94a3b8')+C(305,88,6,'#22c55e')+many(5,i=>G('wind',P(`M${100+i*48} 150q16 22 0 44t0 44`,'none','#38bdf8',6),i*.2))+T(200,100,'المكيّف',22)),
+ perfume:()=>S(R(140,120,100,150,'#f9a8d4',22,'stroke="#9d174d" stroke-width="4"')+R(166,86,48,36,'#cbd5e1',6)+R(150,70,40,18,'#64748b',5)+many(14,i=>G('spray',C(140,80,5,'#a855f7'),i*.13))+T(190,200,'عطر بخّاخ',20,'#831843')),
+ spray:()=>S(R(220,110,90,160,'#fbbf24',16,'stroke="#92400e" stroke-width="4"')+R(245,80,40,32,'#374151',6)+many(14,i=>G('spray',C(235,92,5,'#64748b'),i*.13))+G('wiggle',C(80,150,16,'#1f2937')+P('M66 140l-18-14M94 140l18-14M64 155H42M96 155h22M68 168l-14 18M92 168l14 18','none','#1f2937',4))+T(265,195,'مبيد',24,'#78350f')+T(265,225,'حشري',24,'#78350f')),
+ sponge:()=>S(P('M70 130q20-30 60-24l140 8q50 4 52 44v50q-4 30-44 30H110q-42-2-42-34z','#facc15','#a16207',4)+many(26,i=>C(100+(i*53)%200,140+(i*37)%88,5+i%5,'#ca8a04'))+smoke(190,100,'#a78bfa',3,11)+T(200,270,'بعض أنواع الإسفنج الصناعي',20)),
+ ozone:()=>S(sun(340,55)+C(150,350,170,'#38bdf8')+P('M20 215Q150 105 290 215','none','#818cf8',20,'stroke-dasharray="90 55 200"')+many(3,i=>G('ray',P(`M${300-i*34} ${80+i*8}L${190-i*30} ${200+i*4}`,'none','#f97316',5),i*.4))+T(110,80,'طبقة الأوزون',24,'#4338ca')+T(110,112,'درع يحمي الأرض',18)+T(150,262,'كوكب الأرض',20,'#fff')),
+ factoryDirty:()=>S(factory(100,100)+smoke(242,70,'#374151',6,20)+no(70,80)+T(200,282,'دخان بلا مصافٍ = هواء ملوّث',20),'#e5e7eb'),
+ factoryClean:()=>S(factory(100,100)+R(121+100,76,42,20,'#16a34a',4)+T(242,91,'مصفاة',13,'#fff')+smoke(242,55,'#e2e8f0',3,10)+ok(70,80)+T(200,282,'المصفاة تحجز الملوثات',20)),
+ filterZoom:()=>S(R(185,30,30,240,'#475569')+many(11,i=>R(185,38+i*21,30,7,'#e2e8f0',2))+many(12,i=>G('toFilter',C(340,50+(i*61)%200,9,'#4b5563'),i*.25))+many(5,i=>G('float',C(80+(i*41)%80,60+i*45,8,'#fff','stroke="#38bdf8" stroke-width="3"'),i*.3))+T(310,285,'دخان متسخ',18)+T(90,285,'هواء أنظف',18,'#15803d')),
+ carSmoke:()=>S(R(0,225,400,75,'#64748b',0)+car(110,140)+smoke(98,200,'#111827',6,15)+no(60,60)+T(260,70,'عادم تالف = غازات سامّة',20)),
+ carService:()=>S(R(0,225,400,75,'#94a3b8',0)+car(130,140,'#15803d')+smoke(115,200,'#e2e8f0',2,7)+G('swing',P('M70 70l55 55','none','#475569',16)+C(65,65,22,'none','stroke="#475569" stroke-width="13" stroke-dasharray="100 40"'))+ok(335,65)+T(220,285,'صيانة دورية في الورشة',20,'#fff')),
+ treatment:()=>S(many(3,i=>R(25+i*125,130,100,100,['#a16207','#60a5fa','#22d3ee'][i],10,'stroke="#1b4f72" stroke-width="5"'))+flow('M390 120H325V145M280 180H250M155 180H125M30 215H5')+tap(150,40)+drops(158,85,3)+T(325,260,'ماء ملوث',18)+T(200,260,'تنقية',18)+T(75,260,'صالح للشرب',18,'#15803d')),
+ bahrain:()=>S(R(0,215,400,85,'#38bdf8',0)+G('float',P('M0 235q50-16 100 0t100 0t100 0t100 0','none','#fff',4))+R(40,35,90,65,'#fff',3,'stroke="#999" stroke-width="2"')+P('M130 35H98l-16 6.5 16 6.5-16 6.5 16 6.5-16 6.5 16 6.5-16 6.5 16 6.5-16 6.5 16 6.5H130z','#ce1126')+P('M40 35v140','none','#78716c',6)+R(175,110,190,105,'#e2e8f0',8)+many(2,i=>`<ellipse cx="${220+i*95}" cy="110" rx="40" ry="14" fill="#0ea5e9" stroke="#1b4f72" stroke-width="4"/>`)+T(270,165,'محطة توبلي',23)+T(270,196,'ومحطة المحرق',18)+flow('M175 190H100V225')),
+ leak:()=>S(tap(150,80)+G('shake',P('M175 98l12 8-10 8 12 8','none','#1d4ed8',5))+drops(188,128,4)+drops(165,128,4)+P('M110 255h150l-14 34H124z','#94a3b8')+G('swing',P('M300 190l-55-55','none','#475569',15)+C(305,196,20,'none','stroke="#475569" stroke-width="12" stroke-dasharray="95 35"'))+T(90,45,'تسريب!',28,'#dc2626')),
+ brush:()=>S(person(280,85,'#0d9488',1.6)+G('shake',R(215,112,62,9,'#f472b6',4)+R(268,104,16,9,'#fff',2,'stroke="#999"'))+tap(60,150)+R(55,235,150,30,'#e2e8f0',14)+ok(90,70)+T(130,285,'الصنبور مغلق أثناء تنظيف الأسنان',18)),
+ shower:()=>S(P('M330 40H250v40','none','#64748b',12)+P('M215 100q35-40 70 0z','#475569')+many(5,i=>drops(222+i*14,108,3))+person(250,170,'#38bdf8',1.1)+C(95,110,55,'#fff','stroke="#1b4f72" stroke-width="8"')+`<g class="spin" style="transform-origin:95px 110px">${P('M95 110V68','none','#dc2626',6)}</g>`+C(95,110,7,'#1b4f72')+T(95,205,'وقت قصير',22)+T(95,235,'⏱ 5 دقائق مثلاً',18)),
+ garden:()=>S(R(0,0,400,215,'#fed7aa',22)+C(330,185,40,'#f97316')+R(0,200,400,100,'#a3784e',0)+plant(60,235)+plant(135,240,'#65a30d')+G('float',R(215,205,18,42,'#15803d',9)+R(198,213,14,22,'#15803d',7)+P('M224 210v25M205 218v10','none','#bbf7d0',2))+G('swing',R(265,90,70,50,'#0284c7',10)+P('M265 105l-50 28','none','#0284c7',11)+P('M335 100q30 15 0 35','none','#0284c7',8))+drops(208,140,4)+T(200,285,'السقي بعد غروب الشمس',22,'#fff')+T(110,60,'صبّار: يحتاج ماءً قليلاً',17)),
+ solarLook:()=>S(sun(320,65)+many(3,i=>G('ray',P(`M${285-i*18} ${95+i*10}L${180-i*30} 170`,'none','#f59e0b',5),i*.3))+panel(100,175)+panel(220,175)+P('M130 235v35M270 235v35','none','#475569',8)+T(150,60,'ألواح شمسية',26)),
+ fossil:()=>S(many(2,i=>R(40+i*45,150,40,90,'#1f2937',8)+P(`M${40+i*45} 175h40M${40+i*45} 215h40`,'none','#9ca3af',4))+T(85,275,'النفط',22)+R(165,150,70,90,'#0ea5e9',34)+G('flicker',P('M200 70q35 40 0 70q-35-25 0-70z','#f97316')+P('M200 100q16 20 0 36q-16-14 0-36z','#fde047'))+T(200,275,'الغاز الطبيعي',20)+P('M265 240l18-55 35-15 40 28 12 42z','#111827')+C(305,205,6,'#6b7280')+C(335,222,8,'#4b5563')+T(320,275,'الفحم',22)+T(200,40,'الوقود الأحفوري',28)),
+ usesFuel:()=>S(car(15,45,'#dc2626')+house(265,20,'#fbbf24')+factory(110,150)+smoke(252,140,'#6b7280',4,12)+T(100,155,'السيارات',20)+T(320,165,'تدفئة المنازل',20)+T(335,260,'توليد',20)+T(335,285,'الكهرباء',20)),
+ population:()=>S(many(9,i=>G('pop',person(35+i*41,185-(i%3)*8,['#2874a6','#117a65','#b45309'][i%3],.85),i*.25))+P('M40 140L140 110L230 85L340 35','none','#dc2626',9)+P('M310 30l35 3-15 32z','#dc2626')+smoke(70,90,'#6b7280',5,15)+T(220,285,'ناس أكثر ← وقود أكثر ← تلوث أكثر',19)),
+ geothermal:()=>S(R(0,150,400,150,'#a16207',0)+R(0,215,400,85,'#7c2d12',0)+G('pulse',`<ellipse cx="200" cy="285" rx="150" ry="34" fill="#f97316"/>`)+flow('M290 150V265H235','#38bdf8',11)+flow('M165 265H110V150','#ef4444',11)+R(65,95,90,55,'#cbd5e1',4)+smoke(95,80,'#fff',4,13)+house(260,32,'#fde047')+flow('M155 118H262','#facc15',6)+T(200,248,'حرارة باطن الأرض',22,'#fff')),
+ biomass:()=>S(P('M22 190q20-70 55-20q40-20 40 25z','#65a30d')+C(55,170,13,'#f59e0b')+C(85,178,11,'#dc2626')+T(68,225,'بقايا نبات وحيوان',16)+flow('M120 175H150','#15803d')+R(155,110,100,105,'#94a3b8',18,'stroke="#334155" stroke-width="4"')+`<g class="spin" style="transform-origin:205px 160px">${P('M180 160h50M205 135v50','none','#fff',9)}</g>`+T(205,240,'محطة معالجة',18)+flow('M258 175H292','#15803d')+R(300,135,48,80,'#bef264',8)+T(324,122,'كحول',20)+bulb(324,55)+T(200,282,'← من النفايات إلى طاقة',20)),
+ hydro:()=>S(R(0,225,400,75,'#38bdf8',0)+P('M200 80h45l35 150H200z','#9ca3af')+R(40,105,160,125,'#0ea5e9',0)+flow('M242 115Q285 150 295 225','#bae6fd',16)+`<g class="spin" style="transform-origin:315px 220px">${C(315,220,30,'#475569')}${P('M285 220h60M315 190v60M294 199l42 42M336 199l-42 42','none','#e2e8f0',5)}</g>`+bulb(355,95)+flow('M345 195L355 130','#facc15',5)+T(120,80,'السدّ يحتجز الماء',20)+T(200,280,'طاقة الماء ← كهرباء',22,'#fff')),
+ wind:()=>S(R(0,240,400,60,'#4ade80',0)+turbine(110,110)+turbine(240,135,.8)+many(3,i=>G('wind2',P(`M330 ${60+i*55}q-30-16-60 0t-60 0`,'none','#7dd3fc',6),i*.35))+bulb(350,185)+cloud(30,50)+T(200,280,'الرياح تدير المراوح والمولدات',20)),
+ solarHouse:()=>S(sun(65,60)+house(180,110,'#fde047')+panel(195,100)+many(3,i=>G('ray',P(`M${100+i*10} ${75+i*12}L${200+i*24} ${125}`,'none','#f59e0b',4),i*.3))+R(310,170,45,62,'#16a34a',6)+R(322,160,20,10,'#334155',2)+T(333,208,'⚡',24,'#fff')+T(333,260,'بطارية',18)+T(160,275,'نخزن الكهرباء لليل',20)),
+ thermostat:()=>S(C(135,150,92,'#fff','stroke="#1b4f72" stroke-width="12"')+T(135,150,'24°',58,'#117a65')+T(135,188,'مناسبة',20)+`<g class="swing" style="transform-origin:135px 150px">${P('M135 150L135 75','none','#ea580c',6)}</g>`+C(135,64,6,'#ea580c')+house(255,90,'#fde047')+ok(310,240)+T(150,282,'نضبط حرارة المنزل',22)),
+ ecoCar:()=>S(R(0,225,400,75,'#86efac',0)+car(90,140,'#16a34a')+plant(40,225)+R(300,40,55,85,'#e2e8f0',6,'stroke="#334155" stroke-width="3"')+R(308,100,39,17,'#22c55e',2)+T(328,150,'وقود أقل',18)+T(180,70,'مسافة أطول',26)),
+ plates:()=>S(G('float',`<ellipse cx="290" cy="130" rx="75" ry="40" fill="#fff" stroke="#0e7490" stroke-width="7"/><ellipse cx="290" cy="130" rx="40" ry="20" fill="none" stroke="#67e8f9" stroke-width="5"/>`)+ok(290,220)+T(290,275,'نغسله ونعيد استخدامه',17,'#15803d')+`<ellipse cx="105" cy="105" rx="60" ry="30" fill="#e7d3b0" stroke="#a16207" stroke-width="3"/>`+trash(75,170)+no(105,105)+T(105,275,'طبق ورقي يُرمى',17,'#b91c1c')),
+ bag:()=>S(P('M120 110h160l18 160H102z','#0d9488')+P('M155 125V90q45-50 90 0v35','none','#134e4a',10)+recyc(200,195,36,'#fff')+T(200,45,'حقيبة قماشية بدل أكياس البلاستيك',19)),
+ jar:()=>S(R(150,90,100,170,'#cffafe',22,'stroke="#0e7490" stroke-width="5"')+R(162,66,76,26,'#b45309',6)+plant(180,235)+plant(220,240,'#65a30d')+T(200,40,'مرطبان فارغ ← إناء جديد',22)),
+ recycle:()=>S(recyc(200,140,70)+G('float',bottle(45,90))+G('float',R(305,90,55,72,'#fff',3,'stroke="#64748b" stroke-width="3"')+P('M315 108h35M315 124h35M315 140h25','none','#94a3b8',4),.8)+T(72,225,'بلاستيك',20)+T(332,200,'ورق',20)+T(200,270,'نصنع منها أشياء جديدة',22,'#15803d')),
+ energySave:()=>S(bulb(110,120)+P('M250 90v110','none','#15803d',22)+P('M215 180l35 45 35-45z','#15803d')+T(110,230,'طاقة أقل',24)+T(110,262,'لصنع الأشياء',18)+recyc(330,90,34)),
+ waste:()=>S(trash(90,150)+trash(250,190,'#15803d')+many(7,i=>C(75+i*15,128-(i%3)*18,15,['#a16207','#64748b','#0369a1'][i%3]))+T(120,260,'قبل: نفايات كثيرة',18,'#b91c1c')+T(285,285,'بعد التدوير: أقل',18,'#15803d')),
+ ewaste:()=>S(R(45,60,150,105,'#111827',8)+R(55,70,130,85,'#38bdf8',3)+R(105,165,30,22,'#475569')+T(120,215,'تلفاز',20)+R(235,85,110,75,'#334155',6)+R(243,93,94,59,'#a7f3d0',2)+P('M215 175h150l-12 12H227z','#64748b')+T(290,215,'حاسوب',20)+recyc(200,255,25)+G('pulse',P('M355 35l28 48h-56z','#facc15','#a16207',3)+T(355,76,'!',28,'#111'))+T(200,35,'فيها مواد خطرة على البيئة',20,'#b91c1c')),
+ rules3:()=>S(recyc(200,150,85)+T(200,158,'3',54,'#1b4f72')+T(80,50,'الترشيد',24)+T(320,50,'إعادة الاستخدام',22,'#117a65')+T(200,285,'التدوير',24,'#15803d')),
+ earth:()=>S(`<g class="float">${C(200,150,105,'#38bdf8')}${P('M130 100q40-35 70-5q-5 35-40 35t-30-30M215 160q55-18 70 20q-25 55-55 38q5-28-15-58M125 175q35 5 35 45q-28-8-35-45','#22c55e')}</g>`+sun(345,55,22)+plant(60,275)+plant(335,280,'#65a30d'),'#dbeafe'),
+ drinking:()=>S(person(285,90,'#7c3aed',1.8)+G('float',P('M140 110h80l-12 130h-56z','#e0f2fe','#0369a1',4)+P('M147 150h66l-9 85h-48z','#38bdf8'))+tap(30,50)+drops(40,95,3)+ok(75,230)+T(200,285,'ماء صالح للشرب',24,'#15803d')),
+ germs:()=>S(C(150,140,100,'#fff','stroke="#334155" stroke-width="14"')+P('M222 212l75 65','none','#334155',24)+bacteria(100,100)+bacteria(165,135,'#a21caf')+bacteria(110,185,'#b45309')+T(315,70,'بكتيريا',24)+T(315,102,'لا نراها بالعين',16)),
+ tooth:()=>S(P('M130 80q35-30 70 0q35-30 70 0q30 35-5 100q-8 90-30 88q-14-3-18-58q-17-22-34 0q-4 55-18 58q-22 2-30-88q-35-65-5-100z','#fff','#0284c7',6)+C(175,125,8,'#111')+C(228,125,8,'#111')+P('M175 160q27 28 53 0','none','#111',6)+many(4,i=>G('pulse',T(70+i*88,60+(i%2)*190,'✦',34,'#06b6d4'),i*.3))),
+ aeration:()=>S(R(90,60,220,180,'#7dd3fc',8,'stroke="#1b4f72" stroke-width="6"')+many(18,i=>G('wind',C(115+(i*47)%170,95+(i*31)%115,6+i%4*2,'#ffffffcc','stroke="#fff" stroke-width="2"'),i*.09))+P('M360 220V225H120','none','#475569',10)+C(358,190,28,'#334155')+T(358,198,'هواء',17,'#fff')+T(200,278,'فقاعات الهواء تحسّن الطعم',20)),
+ chlorine:()=>S(R(70,90,260,160,'#7dd3fc',10,'stroke="#1b4f72" stroke-width="6"')+R(175,25,50,45,'#4d7c0f',8)+T(200,55,'كلور',18,'#fff')+drops(185,78,3,'#4d7c0f')+drops(212,78,3,'#4d7c0f')+bacteria(110,160)+bacteria(250,190,'#a21caf')+no(125,166,28)+no(265,196,28)+T(200,285,'الكلور يقتل البكتيريا',21)),
+ sandGravel:()=>S(R(90,30,220,250,'#e0f2fe',8,'stroke="#1b4f72" stroke-width="6"')+R(93,110,214,70,'#eab308',0)+many(90,i=>C(100+(i*47)%200,116+(i*29)%58,3,'#a16207'))+many(21,i=>C(108+(i%7)*29+(Math.floor(i/7)%2)*8,196+Math.floor(i/7)*28,14,['#78716c','#a8a29e','#57534e'][i%3]))+many(5,i=>drops(120+i*38,45,3))+many(7,i=>C(112+(i*31)%180,105,6,'#713f12'))+T(352,150,'رمل',24)+T(352,230,'حصى',24))
+};
+
+/* ===== محتوى الدرس: كل عنصر = بطاقة في الصفحة + شريحة عرض =====
+   text: نص الدرس. simple: تبسيط. items: [رسم, اسم, ربط بالحياة] */
+const SL={
+look:{tag:'أنظرُ وأتساءل',title:'من أين نأتي بالطاقة؟',art:'solarLook',
+ text:'تلتقطُ الألواحُ الشمسيةُ أشعةَ الشمسِ لكي تستخدمَ مصدرًا للطاقةِ. يستخدمُ الناسُ مصادرَ عديدةً للطاقةِ، منها الوقودُ الأحفوري، والماءُ والرياحُ.',
+ items:[['solarLook','الشمس','ألواح فوق أسطح المنازل وأعمدة الإنارة تأخذ طاقتها من الشمس.'],['fossil','الوقود الأحفوري','البنزين الذي نضعه في السيارة يُستخرج من النفط.'],['hydro','الماء','الماء المندفع من السد يدير آلات تولّد الكهرباء.'],['wind','الرياح','مثل المروحة الورقية التي تدور عندما تنفخ فيها.']],
+ qa:['كيف يمكنُ استخدامُ مواردِ الأرضِ بفاعليةٍ أكبر؟','التقليل من استعمالِ الوقودِ الأحفوري، والتقليل من استعمالِ الطاقةِ بصورة عامة والبحث عن مصادر بديلة للوقود الأحفوري.']},
+air1:{tag:'المحافظة على الهواء — 1',title:'لا لغاز الفريون',art:'ozone',
+ text:'عَدمُ استعمالِ الموادِّ والأجهزةِ التي يدخلُ في صناعتِها غازُ الفريونِ.',
+ simple:'غاز الفريون إذا تسرّب إلى الجو يصعد ويُضعف طبقة الأوزون، وهي درعٌ يحمينا من أشعة الشمس الضارة.',
+ items:[['fridge','الثلاجة','استُخدم الفريون قديمًا في تبريدها. نختار ثلاجة مكتوبًا عليها «خالية من الفريون».'],['ac','المكيّف','بعض المكيفات القديمة فيها فريون. نصلحها عند فني مختص حتى لا يتسرّب الغاز.'],['perfume','العطور البخّاخة','بعض البخّاخات القديمة استخدمت الفريون لدفع العطر. نقرأ الملصق.'],['spray','المبيدات الحشرية','بعض علب المبيدات القديمة احتوت الفريون. ولا يستعمل المبيد إلا الكبار.'],['sponge','الإسفنج الصناعي','استُخدم الفريون قديمًا في صنع فقاعات بعض أنواع الإسفنج.']],
+ note:'معلومة: كثير من المنتجات الحديثة أصبحت خالية من الفريون، لذلك نقرأ الملصق قبل الشراء.'},
+air2:{tag:'المحافظة على الهواء — 2',title:'مصافٍ للمصانع',art:'factoryClean',
+ text:'تَقيُّدُ المصانعِ بالقوانينِ للحدِّ من التلوثِ، بوَضْعِ مصافٍ أو مُرشحاتٍ لتقليلِ انبعاثِ ملوثاتِ الهواءِ.',
+ simple:'المصفاة تشبه المنخل: تمسك الأوساخ وتترك الهواء الأنظف يمرّ.',
+ items:[['factoryDirty','بلا مصفاة','دخان أسود كثيف يسبب السعال وصعوبة التنفس.'],['filterZoom','داخل المصفاة','مثل مصفاة المكيّف التي يتجمع عليها الغبار فننظفها.'],['factoryClean','مع مصفاة','دخان أقل، وهواء أنظف لسكان المنطقة.']]},
+air3:{tag:'المحافظة على الهواء — 3',title:'صيانة السيارات',art:'carService',
+ text:'صيانةُ السياراتِ بشكلٍ دوريٍّ، والتأكدُ من سلامةِ العوادمِ التي تنفُثُ الغازاتِ في الهواءِ.',
+ simple:'السيارة السليمة تُخرج ملوثات أقل.',
+ items:[['carSmoke','سيارة مهملة','إذا رأيت دخانًا كثيفًا من العادم فالسيارة تحتاج إلى فحص.'],['carService','سيارة مصانة','ذكّر أسرتك بموعد صيانة السيارة وفحصها.']]},
+water:{tag:'المحافظة على الماء',title:'كيف يصبح الماء الملوث صالحًا للشرب؟',art:'treatment',
+ text:'تنقية الماءِ منَ الشوائبِ بعدَ تلوّثِه في محطات خاصة للتنقيةِ أو معالجته بالمواد الكيميائيةِ، ثم يُرشحُ لإزالةِ الشوائب ويعالج بمواد كيميائية مرة أخرى مثل الكلور لقتل البكتيريا ليصبح صالحًا للشرب.',
+ items:[['germs','الشوائب والبكتيريا','قد يبدو الماء صافيًا وفيه كائنات دقيقة لا نراها.'],['sandGravel','الترشيح','مثل المصفاة التي تفصل الأرز عن الماء.'],['drinking','ماء صالح للشرب','نشربه بأمان بعد اكتمال جميع المراحل.']]},
+bahrain:{tag:'جهود مملكة البحرين 🇧🇭',title:'البحرين تحافظ على المياه',art:'bahrain',
+ text:'تُولي مملكة البحرين أهمية خاصة للحفاظِ على المياه، وذلكَ بسنِّ القوانينِ والتشريعاتِ المتعلقةِ بذلك، إضافةً إلى إنشاءِ محطاتِ معالجةِ مياهِ الصرفِ الصحيِّ، منها محطةُ توبلي، ومشروعُ محطةِ المحرق.',
+ simple:'مياه الصرف الصحي هي المياه المستعملة الخارجة من البيوت، وتُعالج في هذه المحطات بدل رميها ملوّثة.',
+ items:[['bahrain','محطة توبلي ومحطة المحرق','محطات لمعالجة مياه الصرف الصحي في مملكة البحرين.'],['garden','فائدة المعالجة','يمكن الاستفادة من المياه المعالجة في أعمال مثل ريّ المزروعات، وليست للشرب.']]},
+r1:{tag:'ترشيد الماء — 1',title:'أصلح التسريب',art:'leak',pledge:1,text:'أسارعُ بإصلاح الصنابيرِ والمواسيرِ في حالة تسرب الماء منها.',simple:'القطرة الصغيرة المستمرة تتحول مع الأيام إلى كمية كبيرة من الماء المهدر.',items:[['leak','في البيت','أخبر والديك فورًا إذا رأيت صنبورًا يقطر.']]},
+r2:{tag:'ترشيد الماء — 2',title:'أغلق الصنبور',art:'brush',pledge:1,text:'أفتحُ الصنبورَ في أثناءِ استعمالِ الماءِ فقط.',simple:'لا نترك الماء يجري ونحن لا نستعمله.',items:[['brush','عند تنظيف الأسنان','أغلق الصنبور، وافتحه للمضمضة فقط.']]},
+r3:{tag:'ترشيد الماء — 3',title:'استحمام قصير',art:'shower',pledge:1,text:'أقتصدُ في استهلاكِ الماءِ عند الاستحمام، بتقليل الوقت وعدم فتح الدش أكثر من اللازم.',simple:'كلما قلّ الوقت وقلّ فتح الدش قلّ الماء المستهلك.',items:[['shower','تحدَّ نفسك','استعمل ساعة أو أنشودة قصيرة لتعرف وقت استحمامك.']]},
+r4:{tag:'ترشيد الماء — 4',title:'حديقة ذكية',art:'garden',pledge:1,text:'أختارُ لحديقتي النباتاتِ التي لا تحتاجُ إلى ماءٍ كثيرٍ، وأجعلُ سقيَها بعد غروب الشمس لتقليل التبخر.',simple:'في النهار تُبخّر حرارةُ الشمس الماء بسرعة، وبعد الغروب يصل ماء أكثر إلى الجذور.',items:[['garden','في حديقتك','الصبّار مثال على نبات يتحمّل قلة الماء.']]},
+fossil:{tag:'الطاقة',title:'الوقود الأحفوري',art:'usesFuel',text:'يستعملُ الناسُ مُشتقاتِ الوقودِ الأحفوريِّ (النفطِ والغازِ الطبيعيِّ والفحمِ) في السياراتِ، وتدفئةِ المنازلِ، وتشغيلِ محطاتِ توليدِ الكهرباءِ.',items:[['fossil','أنواعه','النفط والغاز الطبيعي والفحم.'],['carSmoke','في السيارات','البنزين من مشتقات النفط.'],['usesFuel','في البيوت والمحطات','للتدفئة ولتوليد الكهرباء.']]},
+pop:{tag:'الطاقة',title:'لماذا نبحث عن بدائل؟',art:'population',text:'ومع ازديادِ أعدادِ الناسِ يزدادُ استعمالُ الوقودِ الأحفوريِّ، ويزدادُ مقدارُ تلوثِ البيئةِ. فكان لابدَّ من البحثِ عن مصادرَ أخرى بديلةٍ للطاقةِ غيرِ الوقودِ الأحفوريِّ.',items:[['population','زيادة السكان','بيوت وسيارات أكثر تعني استهلاك وقود أكثر.'],['solarHouse','الحل','نبحث عن مصادر بديلة للطاقة.']]},
+e1:{tag:'المصدر البديل (1)',title:'الطاقة الحرارية الجوفية',art:'geothermal',model:1,text:'الطاقة الحرارية الجوفية هي الطاقة الحرارية التي مصدرُها باطنُ الأرضِ. ويمكنُ استعمالُ هذهِ الطاقةِ في بعضِ المناطقِ لتدفئةِ المنازلِ وإنتاجِ الكهرباءِ.',simple:'باطن الأرض ساخن جدًا، ونستفيد من حرارته.',items:[['geothermal','من باطن الأرض','العيون الساخنة في بعض البلدان دليل على حرارة باطن الأرض.']]},
+e2:{tag:'المصدر البديل (2)',title:'الكتلة الحيوية',art:'biomass',model:2,text:'تُعدُّ الكتلةُ الحيويةُ مصدرًا بديلاً آخرَ للطاقةِ، وتتكونُ الكتلةُ الحيويةُ من فضلاتِ النباتاتِ والحيواناتِ وبقاياها، ويمكن معالجتُها لإنتاجِ الوقودِ. وتتمُّ في محطاتٍ خاصةٍ لمعالجةِ النفاياتِ الحيويةِ، لإنتاجِ الكحولِ الذي يُعدُّ مصدرًا نظيفًا نسبيًّا للطاقةِ، ويُستعملُ أساسًا في إنتاجِ الكهرباءِ، والحرارةِ.',simple:'بقايا النبات والحيوان لا تضيع، بل تتحول إلى وقود.',items:[['biomass','من حياتك','بقايا الطعام النباتية وأوراق الأشجار أمثلة على الكتلة الحيوية.']]},
+e3:{tag:'المصدر البديل (3)',title:'الطاقة الكهرومائية',art:'hydro',model:3,text:'تستعملُ طاقةُ المياهِ الجاريةِ لإنتاجِ الطاقةِ الكهربائيةِ. وتسمى هذه الطاقةُ الناتجةُ باسمِ الطاقةِ الكهرومائيةِ، حيث توضعُ عند قواعدِ السدودِ محطاتٌ لتوليدِ الكهرباءِ للإفادةِ من طاقةِ المياهِ التي يحتجزُها السدُّ.',simple:'اندفاع الماء يدير عجلة (توربينًا) متصلة بمولد كهرباء.',items:[['hydro','السد','يحتجز الماء، وعند اندفاعه تدور التوربينات.']]},
+e3b:{tag:'المصدر البديل (3)',title:'طاقة الرياح',art:'wind',model:3,text:'الشمسُ تزودُ الأرضَ بكميةٍ كبيرةٍ من الطاقةِ تسبب تسخينَ هواءِ الغلافِ الجويِّ، وتكوينَ الرياحِ، وتحفيزَ دورةِ الماءِ في الطبيعةِ، ويمكنُ أن تستعملَ طاقةُ الرياحِ لتحريكِ مراوحَ ضخمةٍ مرتبطةٍ بمولداتِ الكهرباءِ.',items:[['wind','المراوح الضخمة','في مبنى مركز البحرين التجاري العالمي ثلاث مراوح رياح كبيرة بين البرجين.']]},
+e4:{tag:'المصدر البديل (4)',title:'الخلايا الشمسية',art:'solarHouse',model:4,text:'هي أدواتٌ تحوِّلُ أشعةَ الشمسِ إلى طاقةٍ كهربائيةٍ. وتستعملُ الطاقةُ الكهربائيةُ التي تخزن في سلسلةٍ من الخلايا الشمسيةِ في إضاءةِ المنازلِ وتدفئتِها طوالَ الليلِ.',simple:'في النهار تُنتج الكهرباء ونخزن منها لنستعملها في الليل.',items:[['solarHouse','من حياتك','بعض الآلات الحاسبة ومصابيح الحدائق تعمل بخلايا شمسية.']]},
+three:{tag:'طرائق تقليل التلوث',title:'القواعدُ الثلاثُ في المحافظةِ على مواردِ البيئةِ',art:'rules3',text:'الترشيد، وإعادة الاستخدام، والتدوير.',items:[['thermostat','الترشيد','نستهلك أقل.'],['plates','إعادة الاستخدام','نستعمل الشيء أكثر من مرة.'],['recycle','التدوير','نصنع من القديم شيئًا جديدًا.']]},
+red1:{tag:'القاعدة الأولى: الترشيد',title:'نضبط حرارة المنزل',art:'thermostat',text:'يمكننا ترشيدُ كميةِ المواردِ الطبيعيةِ التي نستعملُها من خلال: تقليل كمياتِ الوقودِ المستعملةِ في التدفئةِ والتكييفِ وذلك بضبطِ درجةِ الحرارةِ الداخليةِ في المنازلِ.',items:[['thermostat','في بيتك','اضبط المكيّف على درجة معتدلة وأغلق الأبواب والنوافذ أثناء تشغيله.'],['ac','المكيّف','أطفئه عندما تغادر الغرفة.']]},
+red2:{tag:'القاعدة الأولى: الترشيد',title:'سيارات موفّرة',art:'ecoCar',text:'ويمكنُ كذلك تصميمُ سياراتٍ أكثرَ كفاءةً في استهلاكِ الوقودِ.',simple:'السيارة الأكثر كفاءة تقطع المسافة نفسها بوقود أقل.',items:[['ecoCar','من حياتك','ركوب الحافلة أو مشاركة السيارة يوفر الوقود أيضًا.']]},
+reuse:{tag:'القاعدة الثانية: إعادة الاستخدام',title:'نستخدمه مرة بعد مرة',art:'plates',text:'تساعدُ عمليةُ إعادةِ الاستخدامِ للموادِّ على المحافظةِ على مواردِ البيئةِ بإعادةِ استخدامِ العديدِ من المنتجاتِ، بدلاً من استعمالِ المنتجاتِ المصممةِ للاستعمالِ مرةً واحدةً، ثم يتم التخلصُ منها في صورةِ نفاياتٍ.',items:[['plates','مثال الكتاب','استعمالُ الأطباقِ التي يمكنُ غسلُها بدلاً من الأطباقِ الورقيةِ.'],['bag','حقيبة التسوق','نأخذها معنا في كل مرة.'],['jar','المرطبان','نحوّله إلى حافظة أو إناء للزرع.']]},
+rec1:{tag:'القاعدة الثالثة: التدوير',title:'طاقة أقل',art:'energySave',text:'تقللُ عملياتُ التدويرِ من كميةِ الطاقةِ التي نحتاجُ إليها لصنعِ الأشياءِ.',items:[['energySave','مثال','صنع علبة ألمنيوم من علب قديمة يحتاج طاقة أقل بكثير من صنعها من الخام.']]},
+rec2:{tag:'القاعدة الثالثة: التدوير',title:'نفايات أقل',art:'recycle',text:'وتقللُ كميةَ النفاياتِ الناتجةِ أيضًا، ومن ذلك إعادةُ تدويرِ الورقِ والبلاستيكِ.',items:[['recycle','حاويات التدوير','ضع الورق والبلاستيك في الحاويات المخصصة لهما.'],['waste','النتيجة','نفايات أقل تصل إلى المكبّ.']]},
+rec3:{tag:'القاعدة الثالثة: التدوير',title:'تدوير الأجهزة الإلكترونية',art:'ewaste',text:'يمكنُ إعادةُ تدويرِ المعداتِ الإلكترونيةِ مثل أجهزةِ الحواسيبِ والتلفازِ وغيرها لأنها تحتوي موادَّ خطرةً على البيئةِ.',items:[['ewaste','ماذا أفعل؟','لا نرمي الأجهزة القديمة والبطاريات مع القمامة، بل نسلمها لجهة تدوير.']]}
+};
+const STAGES=[
+ {n:1,short:'المعالجة الكيميائية',title:'حوض المعالجة الكيميائية والترسيب',art:'germs',
+  text:'تحولُ المعالجةُ الكيميائيةُ للماءِ الشوائبَ الموجودةَ فيهِ إلى كتلٍ حيث تترسب الكتلُ الكبيرةُ الحجمِ في القاعِ.',
+  steps:[['يدخل الماء العكر','يدخل من اليمين ماءٌ فيه طين وفتات وبكتيريا.'],['نضيف المادة الكيميائية','تنزل القطرات البنفسجية ويُحرَّك الماء، فتلتصق الشوائب الصغيرة بعضها ببعض وتصير كتلًا.'],['تترسّب الكتل الكبيرة','الكتل الثقيلة تهبط إلى القاع، ويخرج الماء الأنقى من الأعلى.']],
+  removed:'الكتل الكبيرة (تبقى في القاع)',left:'كتل صغيرة وبكتيريا',life:'مثل كوب ماء وطين تتركه فيهبط الطين إلى القاع.',clean:30},
+ {n:2,short:'الترشيح',title:'حوض الترشيح بالحصى والرمل',art:'sandGravel',
+  text:'تمررُ المياهُ عبرَ طبقاتٍ من الحصى والرملِ لترشيحِ الكتلِ الصغيرةِ منها وإزالتِها.',
+  steps:[['ينزل الماء من الأعلى','الماء القادم من الحوض الأول ما زال يحمل كتلًا صغيرة.'],['الرمل يحجز الكتل','الفراغات بين حبيبات الرمل ضيقة جدًا، فتعلق فيها الكتل الصغيرة.'],['يمرّ عبر الحصى','طبقة الحصى تسند الرمل وتسمح للماء بالنزول، فيخرج أصفى. لكن البكتيريا الدقيقة قد تبقى!']],
+  removed:'الكتل الصغيرة والشوائب',left:'بكتيريا دقيقة',life:'مثل المصفاة في المطبخ: تحجز الأشياء الصلبة ويمرّ الماء.',clean:65},
+ {n:3,short:'ضخ الهواء',title:'حوض ضخ الهواء (التهوية)',art:'aeration',
+  text:'يمكنُ ضخُّ الهواءِ عبرَ الماءِ من أجلِ تحسينِ طعمهِ لاحقًا.',
+  steps:[['تعمل مضخة الهواء','تدفع المضخة الهواء من أسفل الحوض.'],['تصعد الفقاعات','تتحرك الفقاعات خلال الماء وتختلط به.'],['يتحسن الطعم','تخرج مع الفقاعات بعض الغازات المسببة للرائحة، ويذوب في الماء أكسجين، فيتحسن طعمه.']],
+  removed:'بعض الغازات ذات الرائحة غير المرغوبة',left:'بكتيريا دقيقة',life:'مثل مضخة الهواء في حوض أسماك الزينة.',clean:80},
+ {n:4,short:'إضافة الكلور',title:'حوض إضافة الكلور والفلور',art:'chlorine',
+  text:'يضافُ الكلورُ لقتلِ البكتيريا وأحيانًا يضافُ الفلورُ أيضًا للمساعدةِ على حمايةِ الأسنانِ من التسوسِ.',
+  steps:[['نضيف الكلور','تنزل قطرات الكلور (الصفراء المخضرة) بمقدار محسوب.'],['تموت البكتيريا','يقضي الكلور على البكتيريا التي بقيت في الماء.'],['الفلور أحيانًا ثم إلى البيوت','قد يضاف الفلور (النجوم البيضاء) لحماية الأسنان، ويصبح الماء صالحًا للشرب.']],
+  removed:'البكتيريا (تُقتل)',left:'ماء صالح للشرب',life:'في المحطة يضيف المختصون الكلور بمقادير دقيقة. لا تضف أي مادة كيميائية بنفسك.',clean:100}
+];
+const BOOKQ=['كيفَ تستخدمُ محطات تنقيةِ المياهِ الحَصى والرملَ لجعلِ الماءِ صالحًا للشرب؟','يرشحُ كلٌّ من الحصى والرملِ الكتلَ الصغيرةَ والشوائبَ من الماء.','ما دورُ الرملِ في عمليةِ التنقيةِ؟'];
+const DECK=['@cover','look','air1','air2','air3','water','@plant','#1','#2','#3','#4','@summary','@book','bahrain','r1','r2','r3','r4','fossil','pop','e1','e2','e3','e3b','e4','three','red1','red2','reuse','rec1','rec2','rec3','@end'];
+
+/* ===== محاكاة مراحل تنقية المياه (Canvas) ===== */
+const PHASE=5.5;
+class StageSim{
+ constructor(canvas,onStep){this.c=canvas;this.x=canvas.getContext('2d');this.onStep=onStep;this.playing=true;this.speed=1;this.set(1);}
+ set(n){this.n=n;this.reset();}
+ reset(){this.t=0;this.last=-1;const r=(a,b)=>a+Math.random()*(b-a);
+  const mk=(k,count)=>Array.from({length:count},(_,i)=>({k,i,x:r(250,750),y:r(170,420),p:r(0,6.28),cx:0,r:r(.7,1.25),dead:0}));
+  const n=this.n;
+  this.dirt=n==1?mk('mud',90).concat(mk('leaf',10)):n==2?mk('floc',45):n==3?mk('smell',22):[];
+  this.bac=mk('bac',n==4?22:10);
+  this.dirt.forEach((d,i)=>{d.cx=i%7;d.ox=r(-24,24);d.oy=r(-17,17);if(n==2){d.stop=i%4==3?r(398,445):r(272,355);d.x=270+(i*97)%460;}});
+  this.extra=Array.from({length:60},(_,i)=>({x:r(260,740),y:r(0,1),p:r(0,6.28),i}));
+ }
+ jump(s){this.reset();const target=s*PHASE+.01;while(this.t<target)this.tick(.05,false);this.playing=true;}
+ get step(){return Math.min(2,Math.floor(this.t/PHASE));}
+ tick(dt,draw=true){
+  this.t+=dt;if(this.t>PHASE*3+2.5){this.reset();}
+  const s=this.step;if(s!==this.last){this.last=s;this.onStep&&this.onStep(s);}
+  this.update(dt);if(draw)this.draw();
+ }
+ update(dt){const t=this.t,s=this.step,n=this.n;
+  const ease=(o,k,v,a=2)=>o[k]+=(v-o[k])*Math.min(1,dt*a);
+  this.dirt.forEach(d=>{
+   if(n==1){if(s==0){d.x+=Math.sin(t*1.5+d.p)*.5;d.y+=Math.cos(t+d.p)*.4;}
+    else{const settled=s==2,cx=300+d.cx*67,cy=settled?425+(d.cx%2)*8:230+(d.cx%3)*55+Math.sin(t*2+d.cx)*15;ease(d,'x',cx+d.ox,1.4);ease(d,'y',cy+d.oy*(settled?.7:1),settled?.9:1.4);}}
+   if(n==2){const target=t<2?190+(d.i%5)*8:d.stop;if(d.y>target+3&&t<2)d.y=target;else ease(d,'y',target+(t<2?Math.sin(t*3+d.p)*4:0),.55);}
+   if(n==3){if(s<1){d.x+=Math.sin(t+d.p)*.4;}else{d.y-=dt*(35+d.r*22);d.x+=Math.sin(t*3+d.p)*.8;}}
+  });
+  this.bac.forEach(b=>{b.x+=Math.sin(t*2+b.p)*(b.dead?0:.7);b.y+=Math.cos(t*1.7+b.p)*(b.dead?0:.5);
+   if(n==4&&s>=1&&!b.dead&&t>PHASE+b.i*.2)b.dead=t;
+   if(n==1&&s==2&&b.i%2==0)ease(b,'y',430,.8);
+   if(n==2&&b.i)ease(b,'y',t<3?200+(b.i*13)%40:446,.3);});
+ }
+ txt(s,x,y,sz=24,col='#12384f',bg){const g=this.x;g.font=`800 ${sz}px Tajawal, Cairo, sans-serif`;g.textAlign='center';g.textBaseline='middle';g.direction='rtl';
+  if(bg){const w=g.measureText(s).width+22;g.fillStyle=bg;g.beginPath();g.roundRect?g.roundRect(x-w/2,y-sz*.8,w,sz*1.6,12):g.rect(x-w/2,y-sz*.8,w,sz*1.6);g.fill();}
+  g.fillStyle=col;g.fillText(s,x,y);}
+ circ(x,y,r,f,st){const g=this.x;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);if(f){g.fillStyle=f;g.fill();}if(st){g.strokeStyle=st;g.lineWidth=2.5;g.stroke();}}
+ line(pts,col,w,dash){const g=this.x;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.setLineDash(dash||[]);g.lineDashOffset=this.t*60*(dash?1:0);g.stroke();g.setLineDash([]);}
+ arrow(x,y,label,col){this.line([[x+45,y],[x-35,y]],col,8);const g=this.x;g.fillStyle=col;g.beginPath();g.moveTo(x-55,y);g.lineTo(x-30,y-16);g.lineTo(x-30,y+16);g.fill();this.txt(label,x,y+36,20);}
+ draw(){const g=this.x,t=this.t,s=this.step,n=this.n;
+  g.clearRect(0,0,1000,560);const bg=g.createLinearGradient(0,0,0,560);bg.addColorStop(0,'#e0f2fe');bg.addColorStop(1,'#f0fdfa');g.fillStyle=bg;g.fillRect(0,0,1000,560);
+  const prog=Math.min(1,t/(PHASE*3));
+  const mix=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')})`;
+  const cols=[[[165,128,82],[150,190,200]],[[150,190,200],[125,205,235]],[[125,205,235],[103,214,245]],[[103,214,245],[140,225,255]]][n-1];
+  const wc=mix(cols[0],cols[1],n==1?Math.max(0,(t-PHASE*2)/PHASE>1?1:(t-PHASE*2)/PHASE):prog);
+  /* أنابيب الدخول (يمين) والخروج (يسار) */
+  const outY=n==2?500:200;
+  this.line([[1000,130],[780,130],[780,170]],'#64748b',34);this.line([[1000,130],[780,130],[780,170]],mix(cols[0],cols[0],0),16,[18,14]);
+  const outPath=n==2?[[500,462],[500,505],[0,505]]:[[240,200],[0,200]];this.line(outPath,'#64748b',34);if(s==2)this.line(outPath,wc,16,[18,14]);
+  /* الحوض */
+  g.fillStyle=wc;g.fillRect(240,155,520,305);
+  g.beginPath();g.moveTo(240,155);for(let x=240;x<=760;x+=10)g.lineTo(x,152+Math.sin(x/28+t*3)*4);g.lineTo(760,165);g.lineTo(240,165);g.fill();
+  if(n==2){g.fillStyle='#fde68a';g.fillRect(240,265,520,110);for(let i=0;i<330;i++)this.circ(247+(i*73)%506,272+(i*41)%98,4.5,['#d97706','#eab308','#ca8a04'][i%3]);
+   g.fillStyle='#cbd5e1';g.fillRect(240,375,520,85);for(let i=0;i<52;i++)this.circ(256+(i%18)*29+(Math.floor(i/18)%2)*9,390+Math.floor(i/18)*27,14,['#78716c','#a8a29e','#57534e'][i%3]);
+   this.txt('رمل',850,320,28,'#713f12','#fef3c7');this.txt('حصى',850,418,28,'#292524','#e7e5e4');this.line([[815,320],[765,320]],'#713f12',3);this.line([[815,418],[765,418]],'#292524',3);
+   for(let i=0;i<36;i++){const e=this.extra[i],y=165+((t*60+e.y*290)%290);this.circ(e.x,y,3.5,'#0284c7');}}
+  this.line([[240,130],[240,462],[760,462],[760,130]],'#1b4f72',10);
+  /* أدوات كل مرحلة */
+  if(n==1){this.line([[400,60],[400,115]],'#7c3aed',30);this.txt('مادة كيميائية',400,40,24,'#fff','#7c3aed');
+   if(s>=1){for(let i=0;i<14;i++){const e=this.extra[i],y=120+((t*150+e.y*210)%210);this.circ(400+Math.sin(e.p+i)*(y-120)*.5,y,6,'#a855f7');}}
+   this.line([[560,90],[560,290]],'#334155',9);const w=s==1?Math.cos(t*9)*55:35;this.line([[560-w,290],[560+w,290]],'#334155',16);this.txt('محرّك',560,75,20);
+   if(s==2){this.txt('⬇ الكتل تهبط إلى القاع',500,360,24,'#fff','#78350f');}}
+  if(n==3){this.line([[870,300],[870,442],[290,442]],'#475569',12);g.fillStyle='#334155';g.fillRect(822,235,100,70);this.circ(872,270,22,'#e2e8f0');this.line([[872+Math.cos(t*9)*18,270+Math.sin(t*9)*18],[872-Math.cos(t*9)*18,270-Math.sin(t*9)*18]],'#0f172a',6);this.txt('مضخة الهواء',872,210,22);
+   this.extra.forEach((e,i)=>{const y=438-((t*(70+i%5*18)+e.y*280)%280);this.circ(300+(i*67)%400+Math.sin(t*4+e.p)*6,y,5+i%4*2.5,'rgba(255,255,255,.65)','#fff');});}
+  if(n==4){this.line([[620,60],[620,115]],'#4d7c0f',30);this.txt('الكلور',620,40,26,'#fff','#4d7c0f');
+   for(let i=0;i<14;i++){const e=this.extra[i],y=120+((t*130+e.y*300)%300);this.circ(620+Math.sin(e.p+i)*(y-120)*.55,y,7,'#a3e635','#4d7c0f');}
+   if(s==2){this.line([[370,60],[370,115]],'#0891b2',30);this.txt('الفلور (أحيانًا)',370,40,24,'#fff','#0891b2');for(let i=14;i<34;i++){const e=this.extra[i];this.txt('✦',e.x,170+((t*70+e.y*270)%270),22,'#fff');}
+    this.txt('🦷',110,300,70);this.txt('أسنان محمية',110,365,22);this.txt('🏠🚰',110,105,48);}}
+  /* الشوائب */
+  this.dirt.forEach(d=>{
+   if(n==1){if(d.k=='leaf'){g.save();g.translate(d.x,d.y);g.rotate(d.p+(s==0?Math.sin(t+d.p)*.5:0));g.fillStyle='#4d7c0f';g.beginPath();g.ellipse(0,0,14,6,0,0,7);g.fill();g.restore();}else this.circ(d.x,d.y,6*d.r+(s>0?2:0),['#78350f','#92400e','#5b3410'][d.i%3]);}
+   if(n==2){this.circ(d.x,d.y,7*d.r,'#78350f');this.circ(d.x+6,d.y+3,5*d.r,'#92400e');}
+   if(n==3&&d.y>110){g.globalAlpha=d.y<160?.5:.9;this.circ(d.x,d.y,8,'#facc15','#a16207');this.txt('≈',d.x,d.y,15,'#713f12');g.globalAlpha=1;}
+  });
+  this.bac.forEach(b=>{const age=b.dead?t-b.dead:0;if(age>2.2)return;g.save();g.translate(b.x,b.y+age*12);g.rotate(b.p+(b.dead?0:Math.sin(t*5+b.p)*.4));g.globalAlpha=1-age/2.2;
+   g.fillStyle=b.dead?'#94a3b8':'#16a34a';g.strokeStyle=g.fillStyle;g.lineWidth=2;g.beginPath();g.ellipse(0,0,15,8,0,0,7);g.fill();g.beginPath();g.moveTo(-15,0);g.quadraticCurveTo(-24,-9,-30,2);g.stroke();
+   g.fillStyle='#fff';g.beginPath();g.arc(5,-2,2.5,0,7);g.arc(-4,-2,2.5,0,7);g.fill();g.restore();if(b.dead&&age<1.2)this.txt('✖',b.x,b.y,26,'#dc2626');});
+  /* العدسة المكبرة في الترشيح */
+  if(n==2&&s>=1){this.line([[250,310],[185,300]],'#334155',4);this.circ(110,290,88,'#e0f2fe','#334155');[[70,262],[135,250],[62,325],[148,318],[103,345]].forEach(p=>this.circ(p[0],p[1],30,'#eab308','#a16207'));this.circ(103,290,15,'#78350f');this.circ(115,297,10,'#92400e');const y=215+((t*50)%150);this.circ(103+Math.sin(y/14)*30,y,6,'#0284c7');this.txt('🔍 صورة مكبرة',110,402,21);this.txt('الكتلة تعلق والماء يمرّ',110,432,19);}
+  this.arrow(900,80,'دخول الماء','#b45309');this.arrow(100,n==2?540-22:150,'خروج الماء',s==2?'#0369a1':'#94a3b8');
+  this.txt(`المرحلة ${n}: ${STAGES[n-1].steps[s][0]}`,500,n==2?540:520,28,'#fff','#1b4f72');
+ }
+}
+
+/* ===== المخطط الجامع للمراحل الأربع (من اليمين إلى اليسار) ===== */
+const KEYS=[['نجمّع','المعالجة الكيميائية','الشوائب تصير كتلًا','والكبيرة تترسب','#7c3aed'],
+ ['نرشّح','الترشيح بالرمل والحصى','نزيل الكتل','الصغيرة والشوائب','#b45309'],
+ ['نهوّي','ضخ الهواء','لتحسين','طعم الماء','#0369a1'],
+ ['نعقّم','إضافة الكلور','لقتل البكتيريا','(والفلور أحيانًا)','#15803d']];
+function plantSVG(){
+ const water=['#b08a5a','#8fc3d6','#6fd0f0','#7fe3ff'];
+ const bug=(x,y)=>bacteria(x,y,'#15803d');
+ const inside=[
+  x=>many(5,i=>G('float',C(x+35+(i*41)%140,230+(i*23)%55,11,'#6b3f14'),i*.3))+many(7,i=>C(x+30+i*25,322-(i%2)*8,14,'#5b3410'))+drops(x+105,170,3,'#7c3aed')+bug(x+60,205),
+  x=>R(x+12,245,186,45,'#facc15',0)+many(40,i=>C(x+20+(i*37)%170,250+(i*13)%36,3,'#a16207'))+many(14,i=>C(x+27+(i%7)*26+(i>6?10:0),304+(i>6?22:0),13,['#78716c','#a8a29e'][i%2]))+many(5,i=>C(x+35+i*34,247,7,'#6b3f14'))+drops(x+70,180,3)+drops(x+140,180,3)+bug(x+90,215),
+  x=>many(20,i=>G('wind',C(x+30+(i*43)%150,215+(i*29)%100,5+i%4*2,'#ffffffcc','stroke="#fff" stroke-width="2"'),i*.11))+P(`M${x+25} 325H${x+185}`,'none','#475569',9)+bug(x+110,230),
+  x=>drops(x+75,170,3,'#4d7c0f')+drops(x+135,170,3,'#4d7c0f')+bug(x+45,240)+bug(x+130,285)+no(x+60,246,24)+no(x+145,291,24)+T(x+150,235,'✦',24,'#fff')+T(x+55,310,'✦',24,'#fff')];
+ const body=KEYS.map((k,i)=>{const x=1000-i*270;return `<g class="pstage" data-p="${i+1}" onclick="openSlide('#${i+1}')" style="cursor:pointer">
+  ${R(x-8,18,226,500,'transparent',24,'class="halo"')}
+  ${C(x+105,62,36,k[4])}${T(x+105,76,i+1,40,'#fff')}
+  ${T(x+105,137,k[1],i==1?20:24,k[4])}
+  ${R(x+10,195,190,148,water[i],4)}${inside[i](x)}
+  ${P(`M${x+10} 165V343H${x+200}V165`,'none','#12384f',9)}
+  ${R(x+8,365,194,140,'#fff',18,`stroke="${k[4]}" stroke-width="4"`)}
+  ${T(x+105,408,k[0],36,k[4])}${T(x+105,449,k[2],21)}${T(x+105,481,k[3],21)}</g>`}).join('');
+ const pipes=[[1270,1200],[1000,930],[730,660],[460,390],[190,100]].map(([a,b],i)=>P(`M${a} 262H${b}`,'none','#64748b',24)+flow(`M${a} 262H${b}`,i?water[i-1]:'#8b5a2b',12)+P(`M${b+4} 262l24-20v40z`,'#12384f')).join('');
+ return `<svg viewBox="0 0 1340 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ترتيب مراحل تنقية المياه: المعالجة الكيميائية ثم الترشيح ثم ضخ الهواء ثم إضافة الكلور"><rect width="1340" height="540" rx="26" fill="#eaf7fd"/>${pipes}${body}
+ ${T(1272,205,'ماء ملوث',23,'#8b5a2b')}${T(1272,325,'🟤',34)}${T(62,205,'ماء صالح',21,'#15803d')}${T(62,232,'للشرب',21,'#15803d')}${T(62,285,'🚰',52)}${T(62,345,'🏠',44)}</svg>`;}
+function plantHTML(){return `<div class="plant"><div class="plantscroll">${plantSVG()}</div><div class="acts" style="justify-content:center;margin-top:12px"><button class="btn amber" onclick="playOrder(this)">▶ شاهد الترتيب خطوة خطوة</button></div><p class="ordercap" aria-live="polite">اتجاه الماء: من اليمين إلى اليسار ⬅</p></div>`;}
+let orderTimer=null;
+function playOrder(btn){clearInterval(orderTimer);const box=btn.closest('.plant'),cap=box.querySelector('.ordercap'),first=['أولًا','ثانيًا','ثالثًا','رابعًا'];let k=0;
+ const next=()=>{k++;if(k>4){clearInterval(orderTimer);box.classList.remove('focus');cap.textContent='✅ الترتيب: نجمّع ⬅ نرشّح ⬅ نهوّي ⬅ نعقّم';return;}
+  box.classList.add('focus');box.querySelectorAll('.pstage').forEach(g=>g.classList.toggle('lit',+g.dataset.p===k));cap.textContent=`${first[k-1]}: ${STAGES[k-1].text}`;};
+ next();orderTimer=setInterval(next,4500);}
+function summaryHTML(){return `<div class="sumline">${KEYS.map((k,i)=>`<div class="sumcard" style="--c:${k[4]}"><b class="num">${i+1}</b>${ART[STAGES[i].art]()}<h4>${k[0]}</h4><strong>${k[1]}</strong><p>${STAGES[i].text}</p></div>`).join('<span class="sumarr">⬅</span>')}</div>
+ <div class="memo">🧠 احفظ الترتيب بأربع كلمات:<div>${KEYS.map((k,i)=>`<span style="background:${k[4]}">${i+1}. ${k[0]}</span>`).join('<i>⬅</i>')}</div></div>`;}
+
+/* ===== التدريب الختامي مع التغذية الراجعة ===== */
+const MCQ=[
+['أي من الإجراءات التالية يُعدّ من أهم طرائق الحد من تلوث الهواء؟',['عدم استعمال المواد والأجهزة التي يدخل في صناعتها غاز الفريون','زيادة استهلاك الوقود الأحفوري في السيارات','إزالة المرشحات والمصافي من مداخن المصانع','سقي النباتات وقت الظهيرة'],0,'عدم استعمال غاز الفريون، ووضع مصافٍ للمصانع، وصيانة عوادم السيارات من أهم إجراءات حماية الهواء.','air1','ozone'],
+['من أبرز محطات معالجة مياه الصرف الصحي التي أنشأتها مملكة البحرين للحفاظ على المياه:',['محطة السد العالي','محطة توبلي ومشروع محطة المحرق','محطة الفريون المركزية','محطة الكتلة الحيوية'],1,'تُولي مملكة البحرين اهتمامًا كبيرًا بالمياه بسن القوانين وإنشاء محطة توبلي ومشروع محطة المحرق.','bahrain','bahrain'],
+['ما دور طبقات الحصى والرمل في المرحلة الثانية من محطات تنقية المياه؟',['قتل البكتيريا الموجودة في الماء','تحسين طعم الماء عبر ضخ الهواء','ترشيح الكتل الصغيرة والشوائب من الماء وإزالتها','حماية الأسنان من التسوس'],2,'تُمرر المياه عبر طبقات الحصى والرمل لترشيح الكتل الصغيرة والشوائب وإزالتها.','#2','sandGravel'],
+['لماذا يُضاف الكلور وأحيانًا الفلور في المرحلة الرابعة من تنقية المياه؟',['الكلور لترسيب الكتل الكبيرة والفلور لتلوين الماء','الكلور لقتل البكتيريا والفلور للمساعدة على حماية الأسنان من التسوس','الكلور لتحسين طعم الماء والفلور لتبريد الماء','الكلور لتسريع التبخر والفلور لإزالة الرمل'],1,'يُضاف الكلور لقتل البكتيريا، وأحيانًا الفلور للمساعدة على حماية الأسنان من التسوس.','#4','tooth'],
+['الطاقة الحرارية التي يكون مصدرها باطن الأرض وتُستخدم لتدفئة المنازل وإنتاج الكهرباء تسمى:',['الكتلة الحيوية','الطاقة الكهرومائية','الطاقة الحرارية الجوفية','الخلايا الشمسية'],2,'الطاقة الحرارية الجوفية مصدرها باطن الأرض.','e1','geothermal'],
+['تتكون الكتلة الحيوية من فضلات النباتات والحيوانات وبقاياها، وتُعالج في محطات خاصة لإنتاج:',['غاز الفريون','الفحم الحجري','الكحول الذي يُعد مصدرًا نظيفًا نسبيًا للطاقة','الرمال والحصى'],2,'تُعالج النفايات الحيوية لإنتاج الكحول، وهو مصدر نظيف نسبيًا لإنتاج الكهرباء والحرارة.','e2','biomass'],
+['أي مما يلي يصف دور الخلايا الشمسية وصفًا صحيحًا؟',['تستعمل طاقة المياه الجارية عند قواعد السدود','تحوِّل أشعة الشمس إلى طاقة كهربائية تُخزن لإضاءة المنازل وتدفئتها طوال الليل','تحول فضلات الحيوانات إلى وقود سائل','تستخرج الحرارة من باطن الأرض'],1,'الخلايا الشمسية تحوِّل أشعة الشمس إلى طاقة كهربائية تُخزن لاستعمالها ليلاً.','e4','solarHouse'],
+['استعمال الأطباق التي يمكن غسلها بدلاً من الأطباق الورقية يُعد مثالاً على قاعدة:',['الترشيد','إعادة الاستخدام','التدوير','المعالجة الكيميائية'],1,'إعادة الاستخدام تعني استعمال المنتج أكثر من مرة بدلاً من منتجات الاستعمال الواحد.','reuse','plates'],
+['ما أفضل وقت لسقي نباتات الحديقة لتقليل تبخر الماء؟',['وقت الظهيرة','بعد غروب الشمس','في أشد ساعات الحر','لا فرق بين الأوقات'],1,'بعد غروب الشمس تقل الحرارة فيقل التبخر.','r4','garden'],
+['ماذا يحدث للشوائب في مرحلة المعالجة الكيميائية؟',['تتحول إلى كتل وتترسب الكبيرة منها في القاع','تتحول إلى فقاعات هواء','تصبح ماءً صافيًا','تبقى كما هي'],0,'المعالجة الكيميائية تجمع الشوائب في كتل، والكبيرة منها تترسب.','#1','germs'],
+['تُسمى الطاقة الكهربائية الناتجة من المياه الجارية:',['الطاقة الشمسية','طاقة الرياح','الطاقة الكهرومائية','الطاقة الحرارية الجوفية'],2,'طاقة المياه الجارية تنتج الطاقة الكهرومائية.','e3','hydro'],
+['لماذا نعيد تدوير الأجهزة الإلكترونية؟',['لأنها خفيفة الوزن','لأنها تحتوي موادَّ خطرة على البيئة','لأنها تنتج الفريون دائمًا','لأنها لا تتعطل'],1,'فيها مواد خطرة على البيئة، فلا تُرمى مع القمامة.','rec3','ewaste']];
+const TF=[
+['صيانة السيارات دوريًا وسلامة العوادم تساعد على تقليل تلوث الهواء.',true,'العادم السليم والصيانة يقللان الملوثات.','air3','carService'],
+['المصافي في المصانع تزيد انبعاث ملوثات الهواء.',false,'المصافي والمرشحات تقلل انبعاث الملوثات.','air2','factoryClean'],
+['ضخ الهواء في الماء يساعد على تحسين طعمه.',true,'هذا هو هدف مرحلة التهوية.','#3','drinking'],
+['ترك الصنبور مفتوحًا أثناء تنظيف الأسنان من ترشيد الماء.',false,'نفتح الصنبور أثناء استعمال الماء فقط.','r2','brush'],
+['يزداد تلوث البيئة مع ازدياد استعمال الوقود الأحفوري.',true,'لذلك نبحث عن مصادر بديلة.','pop','population'],
+['النفط والغاز الطبيعي والفحم من المصادر البديلة النظيفة.',false,'هي أنواع الوقود الأحفوري.','fossil','fossil'],
+['طاقة الرياح تستطيع تحريك مراوح ضخمة مرتبطة بمولدات الكهرباء.',true,'دوران المراوح يشغل المولدات.','e3b','wind'],
+['التدوير يقلل كمية النفايات والطاقة اللازمة لصنع الأشياء.',true,'وهذه من أهم فوائد التدوير.','rec2','recycle']];
+const MATCH=[['fridge','جهاز استُخدم الفريون قديمًا في تبريده','air1'],['factoryClean','مصفاة تقلل ملوثات الهواء','air2'],['geothermal','طاقة من باطن الأرض','e1'],['biomass','طاقة من فضلات النباتات والحيوانات','e2'],['hydro','طاقة من المياه الجارية','e3'],['solarHouse','تحويل أشعة الشمس إلى كهرباء','e4']];
+const NAMES={fridge:'الثلاجة',factoryClean:'المصنع',geothermal:'الحرارية الجوفية',biomass:'الكتلة الحيوية',hydro:'الكهرومائية',solarHouse:'الخلايا الشمسية'};
+const SORT=[['thermostat','ضبط درجة حرارة المنزل لتقليل استهلاك الوقود',0,'red1'],['plates','استعمال أطباق تُغسل بدل الورقية',1,'reuse'],['recycle','إعادة تدوير الورق والبلاستيك',2,'rec2'],['ecoCar','تصميم سيارات تستهلك وقودًا أقل',0,'red2'],['bag','استعمال الحقيبة القماشية مرات عديدة',1,'reuse'],['ewaste','إعادة تدوير الحواسيب والتلفاز',2,'rec3'],['jar','استعمال المرطبان الفارغ لحفظ الأشياء',1,'reuse'],['ac','إطفاء المكيّف عند مغادرة الغرفة',0,'red1']];
+const RULES=['الترشيد','إعادة الاستخدام','التدوير'];
+const WHY=['الترشيد يعني أن نستهلك كمية أقل من الموارد.','إعادة الاستخدام تعني استعمال الشيء نفسه مرة أخرى دون إعادة تصنيعه.','التدوير يعني تحويل المادة القديمة لصنع أشياء جديدة.'];
+const PARTS=[['mcq','اختيار من متعدد',MCQ.length],['tf','صح أم خطأ',TF.length],['match','وصّل بالصورة',MATCH.length],['order','رتّب المحطة',4],['sort','صنّف حسب القواعد',SORT.length]];
+const TOTAL=PARTS.reduce((a,p)=>a+p[2],0);
+let Q;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function resetTraining(){Q={part:'mcq',done:{},score:{},review:new Set(),sel:null,miss:{},orderNext:1,mopt:shuffle(MATCH.map((_,i)=>i)),oopt:shuffle([2,4,1,3])};PARTS.forEach(p=>{Q.done[p[0]]={};Q.score[p[0]]=0;});renderTraining();}
+function mark(part,key,right,ref,val){if(Q.done[part][key]!==undefined)return;Q.done[part][key]=val===undefined?right:val;if(right)Q.score[part]++;else Q.review.add(ref);}
+const fb=(ok,msg,ref)=>`<div class="fb ${ok?'good':'bad'}"><b>${ok?'✅ أحسنت! إجابة صحيحة.':'❌ ليست الإجابة الصحيحة.'}</b> ${msg}${ok?'':` <button class="link" onclick="openSlide('${ref}')">📽 راجع الشرح</button>`}</div>`;
+function renderTraining(){
+ const p=Q.part,box=document.getElementById('train-body');
+ document.getElementById('train-tabs').innerHTML=PARTS.map(([id,name,n],i)=>`<button class="tab ${id==p?'on':''}" onclick="Q.part='${id}';Q.msg='';renderTraining()">${i+1}. ${name} <small>${Object.keys(Q.done[id]).length}/${n}</small></button>`).join('');
+ let h='';
+ if(p=='mcq')h='<div class="qgrid">'+MCQ.map(([q,o,c,e,ref,art],i)=>{const a=Q.done.mcq[i];return `<article class="qcard"><div class="qart">${ART[art]()}</div><h4>${i+1}. ${q}</h4>${o.map((x,j)=>`<button class="opt ${a!==undefined?(j==c?'right':j==a?'wrong':'dim'):''}" ${a!==undefined?'disabled':''} onclick="mark('mcq',${i},${j==c},'${ref}',${j});renderTraining()">${'أبجد'[j]}) ${x}</button>`).join('')}${a!==undefined?fb(a==c,e,ref):''}</article>`}).join('')+'</div>';
+ if(p=='tf')h='<div class="qgrid">'+TF.map(([q,c,e,ref,art],i)=>{const a=Q.done.tf[i];return `<article class="qcard"><div class="qart">${ART[art]()}</div><h4>${i+1}. ${q}</h4><div class="tfrow">${[true,false].map(v=>`<button class="opt ${a!==undefined?(v==c?'right':v==a?'wrong':'dim'):''}" ${a!==undefined?'disabled':''} onclick="mark('tf',${i},${v==c},'${ref}',${v});renderTraining()">${v?'👍 صح':'👎 خطأ'}</button>`).join('')}</div>${a!==undefined?fb(a==c,e,ref):''}</article>`}).join('')+'</div>';
+ if(p=='match')h=`<p class="hint">اضغط على صورة، ثم اضغط على العبارة التي تناسبها.</p><div class="matchwrap"><div class="mpics">${MATCH.map(([art],i)=>`<button class="mpic ${Q.sel==i?'sel':''} ${Q.done.match[i]!==undefined?'locked':''}" onclick="pickMatch(${i})">${ART[art]()}<span>${NAMES[art]}</span></button>`).join('')}</div><div class="mtxt">${Q.mopt.map(i=>`<button class="opt ${Q.done.match[i]!==undefined?'right':''}" onclick="dropMatch(${i})">${MATCH[i][1]}${Q.done.match[i]!==undefined?` ← <b>${NAMES[MATCH[i][0]]}</b>`:''}</button>`).join('')}</div></div>${Q.msg||''}`;
+ if(p=='order')h=`<p class="hint">اضغط على مراحل تنقية المياه بالترتيب الصحيح من الأولى إلى الرابعة.</p><div class="slots">${[1,2,3,4].map(n=>`<div class="slot ${n<Q.orderNext?'full':''}"><b>${n}</b>${n<Q.orderNext?ART[STAGES[n-1].art]()+STAGES[n-1].short:'؟'}</div>`).join('<span class="arr">⬅</span>')}</div><div class="chips">${Q.oopt.filter(n=>n>=Q.orderNext).map(n=>`<button class="opt chip" onclick="pickOrder(${n})">${STAGES[n-1].short}</button>`).join('')}</div>${Q.msg||''}`;
+ if(p=='sort')h='<div class="qgrid">'+SORT.map(([art,q,c,ref],i)=>{const a=Q.done.sort[i];return `<article class="qcard"><div class="qart">${ART[art]()}</div><h4>${q}</h4><div class="tfrow">${RULES.map((r,j)=>`<button class="opt ${a!==undefined?(j==c?'right':j==a?'wrong':'dim'):''}" ${a!==undefined?'disabled':''} onclick="mark('sort',${i},${j==c},'${ref}',${j});renderTraining()">${r}</button>`).join('')}</div>${a!==undefined?fb(a==c,WHY[c],ref):''}</article>`}).join('')+'</div>';
+ box.innerHTML=h;updateScore();
+}
+function pickMatch(i){if(Q.done.match[i]!==undefined)return;Q.sel=i;Q.msg='';renderTraining();}
+function dropMatch(i){if(Q.done.match[i]!==undefined)return;if(Q.sel===null){Q.msg='<div class="fb bad">اختر صورة أولًا 👆</div>';return renderTraining();}
+ if(Q.sel===i){const first=!Q.miss['m'+i];mark('match',i,first,MATCH[i][2]);Q.msg=`<div class="fb good"><b>✅ توصيل صحيح!</b> ${NAMES[MATCH[i][0]]}: ${MATCH[i][1]}.</div>`;Q.sel=null;}
+ else{Q.miss['m'+Q.sel]=1;Q.msg=`<div class="fb bad"><b>❌ حاول مرة أخرى.</b> انظر إلى الصورة جيدًا. <button class="link" onclick="openSlide('${MATCH[Q.sel][2]}')">📽 راجع الشرح</button></div>`;}
+ renderTraining();}
+function pickOrder(n){const k=Q.orderNext;if(n===k){mark('order',k,!Q.miss['o'+k],'#'+k);Q.orderNext++;Q.msg=`<div class="fb good"><b>✅ صحيح!</b> المرحلة ${k}: ${STAGES[k-1].text}</div>`;}
+ else{Q.miss['o'+k]=1;const hint=['نبدأ بجمع الشوائب في كتل.','بعد ترسب الكتل الكبيرة نتخلص من الصغيرة.','بعد الترشيح نحسّن الطعم.','في النهاية نقتل البكتيريا.'][k-1];Q.msg=`<div class="fb bad"><b>❌ ليس الآن.</b> تلميح: ${hint}</div>`;}
+ renderTraining();}
+function updateScore(){
+ const done=PARTS.reduce((a,p)=>a+Object.keys(Q.done[p[0]]).length,0),sc=PARTS.reduce((a,p)=>a+Q.score[p[0]],0);
+ document.getElementById('score').textContent=`⭐ نقاطك: ${sc} من ${TOTAL}`;document.getElementById('bar').style.width=(done/TOTAL*100)+'%';
+ const rep=document.getElementById('report');if(done<TOTAL){rep.hidden=true;return;}
+ const pct=Math.round(sc/TOTAL*100),title=pct>=90?'🏆 ممتاز! أنت بطل حماية موارد الأرض':pct>=75?'🌟 جيد جدًا! بقي القليل':pct>=50?'👏 جيد، راجع ثم حاول مجددًا':'💪 لا بأس، التعلّم يحتاج محاولة ثانية';
+ rep.hidden=false;rep.innerHTML=`<h3>${title}</h3><p class="big">${sc} من ${TOTAL} (${pct}%)</p><div class="parts">${PARTS.map(([id,name,n])=>`<div><span>${name}</span><b>${Q.score[id]}/${n}</b></div>`).join('')}</div>${Q.review.size?`<p>📌 تغذية راجعة: راجع هذه الشرائح:</p><div class="chips">${[...Q.review].map(r=>`<button class="opt chip" onclick="openSlide('${r}')">${r[0]=='#'?STAGES[r[1]-1].short:SL[r].title}</button>`).join('')}</div>`:'<p>لا توجد أخطاء، أحسنت!</p>'}<button class="btn amber" onclick="resetTraining()">🔄 محاولة جديدة</button>`;
+}
+
+/* ===== بناء الصفحة + وضع العرض ===== */
+const $=id=>document.getElementById(id);
+function speak(t){if(!window.speechSynthesis)return;if(speechSynthesis.speaking)return speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.85;speechSynthesis.speak(u);}
+function cardHTML(id,wide){const s=SL[id];return `<article class="card ${wide?'wide':''}"><div class="stage3d"><div class="tilt" onclick="openSlide('${id}')">${ART[s.art]()}</div></div><div class="body" style="display:flex;flex-direction:column;gap:12px;flex:1"><span class="tag">${s.tag}</span><h4>${s.title}</h4><p class="verb">${s.text}</p>${s.simple?`<p class="simple">💡 ${s.simple}</p>`:''}<div class="minis">${s.items.map(([a,n],i)=>`<button class="mini" onclick="openSlide('${id}',${i})">${ART[a]()}${n}</button>`).join('')}</div>${s.note?`<p class="simple">ℹ️ ${s.note}</p>`:''}${s.qa?`<div><p><b>س: ${s.qa[0]}</b></p><button class="btn ghost" onclick="toggleAnswer('qa-${id}',this)">إظهار الإجابة</button><div id="qa-${id}" class="ans hidden">ج: ${s.qa[1]}</div></div>`:''}<div class="acts"><button class="btn navy" onclick="openSlide('${id}')">🔍 كبّر الشرح</button><button class="btn ghost" onclick="speak(SL['${id}'].text)">🔊 استمع</button>${s.pledge?`<button class="btn ghost pledge" onclick="this.classList.toggle('on');this.classList.toggle('ghost');this.textContent=this.classList.contains('on')?'✓ ألتزم بالتطبيق':'🤝 أتعهد بتطبيقها'">🤝 أتعهد بتطبيقها</button>`:''}</div></div></article>`;}
+function stepsHTML(n){return STAGES[n-1].steps.map(([a,b],i)=>`<button class="step" data-i="${i}"><b>${i+1}. ${a}</b><span>${b}</span></button>`).join('');}
+const factsHTML=s=>`<div><small>🗑 ماذا تخلّصنا منه؟</small>${s.removed}</div><div><small>🔎 ماذا يخرج من الحوض؟</small>${s.left}</div><div><small>🏠 من حياتك</small>${s.life}</div>`;
+const legendHTML=n=>({1:[['#78350f','طين وشوائب'],['#4d7c0f','فتات نبات'],['#a855f7','مادة كيميائية'],['#16a34a','بكتيريا']],2:[['#78350f','كتل صغيرة'],['#eab308','رمل'],['#78716c','حصى'],['#16a34a','بكتيريا']],3:[['#fff;border:2px solid #38bdf8','فقاعات هواء'],['#facc15','غازات ذات رائحة'],['#16a34a','بكتيريا']],4:[['#a3e635','كلور'],['#16a34a','بكتيريا حية'],['#94a3b8','بكتيريا ميتة'],['#0891b2','فلور ✦']]})[n].map(([c,t])=>`<span><i class="dot" style="background:${c}"></i>${t}</span>`).join('');
+
+/* محاكاة قابلة لإعادة الاستخدام */
+function makeSim(root,n){
+ root.innerHTML=`<div><canvas width="1000" height="560" aria-label="رسم متحرك لمرحلة التنقية"></canvas><div class="simctl"><button class="btn" data-a="play">⏸ إيقاف</button><button class="btn ghost" data-a="slow">🐢 بطيء</button><button class="btn ghost" data-a="again">🔁 من البداية</button></div><div class="legend"></div><p style="font-weight:800;margin-top:8px">نقاء الماء (رسم تقريبي للتوضيح)</p><div class="meter"><i></i></div></div><div class="steps"></div>`;
+ const q=s=>root.querySelector(s);
+ const sim=new StageSim(q('canvas'),st=>{root.querySelectorAll('.step').forEach((e,i)=>e.classList.toggle('on',i===st));const prev=sim.n>1?STAGES[sim.n-2].clean:5;q('.meter i').style.width=(prev+(STAGES[sim.n-1].clean-prev)*(st+1)/3)+'%';});
+ sim.root=root;
+ sim.load=k=>{q('.steps').innerHTML=stepsHTML(k);q('.legend').innerHTML=legendHTML(k);root.querySelectorAll('.step').forEach(b=>b.onclick=()=>{sim.jump(+b.dataset.i);sim.draw();play(true);});sim.set(k);sim.draw();};
+ const play=v=>{sim.playing=v;q('[data-a=play]').textContent=v?'⏸ إيقاف':'▶ تشغيل';};
+ q('[data-a=play]').onclick=()=>play(!sim.playing);
+ q('[data-a=slow]').onclick=e=>{sim.speed=sim.speed===1?.45:1;e.target.textContent=sim.speed===1?'🐢 بطيء':'🐇 عادي';};
+ q('[data-a=again]').onclick=()=>{sim.reset();play(true);};
+ sim.load(n);return sim;
+}
+let pageSim,slideSim,lastT=0;
+function simLoop(ts){const dt=Math.min(.05,(ts-lastT)/1000||0);lastT=ts;
+ const open=!$('show').hidden;
+ const s=open?slideSim:pageSim;
+ if(s&&s.playing&&s.root.isConnected){const r=s.c.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)s.tick(dt*s.speed);}
+ if(autoRotate&&typeof THREE!=='undefined'){[typeof waterOrbit!=='undefined'&&waterOrbit,typeof energyOrbit!=='undefined'&&energyOrbit].forEach(o=>{if(o&&!o.isDragging)o.desiredTheta+=.0035;});}
+ requestAnimationFrame(simLoop);}
+let autoRotate=false;
+function toggleRotate(){autoRotate=!autoRotate;document.querySelectorAll('.rot').forEach(b=>b.textContent=autoRotate?'⏸ أوقف الدوران':'🔄 دوران 3D');}
+function pickStage(n){pageSim.load(n);pageSim.playing=true;const s=STAGES[n-1];$('stage-verb').innerHTML=`<span class="tag">المرحلة ${n}</span> <b>${s.title}</b><br>${s.text}`;$('stage-facts').innerHTML=factsHTML(s);$('stage-zoom').onclick=()=>openSlide('#'+n);$('stage-speak').onclick=()=>speak(s.text+' '+s.steps.map(x=>x[1]).join(' '));document.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on',+b.dataset.st===n));}
+
+/* ===== وضع الشرائح ===== */
+let cur=0,zoom=1,moved=null,ringRAF=0,opener=null;
+function openSlide(id,item){const i=DECK.indexOf(String(id));cur=i<0?0:i;if($('show').hidden)opener=document.activeElement;$('show').hidden=false;document.body.style.overflow='hidden';renderSlide(item);$('next').focus();}
+function restore3D(){if(moved){const c=$('energyCanvasContainer');moved.after(c);moved.remove();moved=null;selectEnergyModel(activeModelBefore);handleResize();}}
+let activeModelBefore=1;
+function closeShow(){clearInterval(orderTimer);document.querySelectorAll('.plant').forEach(p=>p.classList.remove('focus'));cancelAnimationFrame(ringRAF);restore3D();slideSim=null;$('show').hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen();window.speechSynthesis&&speechSynthesis.cancel();opener&&opener.focus&&opener.focus();}
+function go(d){const n=cur+d;if(n<0||n>=DECK.length)return;cur=n;renderSlide();}
+function renderSlide(item){
+ clearInterval(orderTimer);cancelAnimationFrame(ringRAF);restore3D();slideSim=null;window.speechSynthesis&&speechSynthesis.cancel();
+ const id=DECK[cur],b=$('sbody');b.style.animation='none';b.offsetWidth;b.style.animation='';b.scrollTop=0;
+ $('count').textContent=`شريحة ${cur+1} من ${DECK.length}`;$('sbar').style.width=((cur+1)/DECK.length*100)+'%';$('say').onclick=()=>{};
+ if(id==='@cover'){b.innerHTML=`<div class="slide" style="display:block"><div class="cover"><h2>درس (5-2): حماية موارد الأرض</h2>${ART.earth()}<p class="verb">فصل (5): موارد الأرض والحفاظ عليها<br>أ/ صبري محمد حمد — معلم العلوم</p></div></div>`;return;}
+ if(id==='@end'){b.innerHTML=`<div class="slide" style="display:block"><div class="cover"><h2>أحسنتم! حان وقت التدريب 🎯</h2>${ART.rules3()}<button class="btn amber" onclick="closeShow();location.hash='';location.hash='training'">ابدأ التدريب</button></div></div>`;return;}
+ if(id==='@plant'||id==='@summary'){const p=id==='@plant';b.innerHTML=`<div class="slide wide"><h2>${p?'مراحل تنقية المياه الأربع معًا':'📌 ملخص مراحل تنقية المياه بالترتيب'}</h2>${p?plantHTML():summaryHTML()}</div>`;$('say').onclick=()=>speak(STAGES.map((s,i)=>`المرحلة ${i+1}. ${s.title}. ${s.text}`).join(' '));return;}
+ if(id==='@book'){b.innerHTML=`<div class="slide"><div><span class="tag">سؤال الكتاب</span><h2>${BOOKQ[0]}</h2><p class="simple">💡 إرشادٌ: ${BOOKQ[2]}</p><br><button class="btn" onclick="toggleAnswer('s-book',this)">إظهار الإجابة</button><div id="s-book" class="ans hidden">${BOOKQ[1]}</div></div><div class="vis">${ART.sandGravel()}</div></div>`;$('say').onclick=()=>speak(BOOKQ[0]);return;}
+ if(id[0]==='#'){const n=+id[1],s=STAGES[n-1];b.innerHTML=`<div class="slide simslide"><h2>المرحلة ${n}: ${s.title}<br><span class="verb">${s.text}</span></h2><div class="sim" id="ssim" style="display:contents"></div><div class="facts">${factsHTML(s)}</div></div>`;slideSim=makeSim($('ssim'),n);$('say').onclick=()=>speak(s.text+' '+s.steps.map(x=>x[1]).join(' '));return;}
+ const s=SL[id],has3d=s.model&&typeof THREE!=='undefined'&&energyRenderer;
+ b.innerHTML=`<div class="slide"><div><span class="tag">${s.tag}</span><h2>${s.title}</h2><p class="verb">${s.text}</p>${s.simple?`<p class="simple">💡 ${s.simple}</p>`:''}${s.note?`<p class="simple">ℹ️ ${s.note}</p>`:''}<div class="life" id="life">👇 اضغط على أي صورة صغيرة لتكبيرها وربطها بحياتك</div>${s.qa?`<p><b>س: ${s.qa[0]}</b></p><button class="btn" onclick="toggleAnswer('s-qa',this)">إظهار الإجابة</button><div id="s-qa" class="ans hidden">${s.qa[1]}</div>`:''}</div><div class="vis"><div id="big" class="stage3d"><div class="tilt">${ART[s.art]()}</div></div><div class="minis" style="margin-top:12px">${s.items.map(([a,n],i)=>`<button class="mini" data-k="${i}">${ART[a]()}${n}</button>`).join('')}</div><div class="acts" style="margin-top:12px">${s.items.length>2?'<button class="btn amber" id="ringbtn">🎡 عرض دوّار 3D</button>':''}${has3d?'<button class="btn amber" id="m3d">🧊 النموذج المجسّم 3D</button>':''}</div></div></div>`;
+ const show=k=>{cancelAnimationFrame(ringRAF);restore3D();const[a,n,t]=s.items[k];$('big').innerHTML=`<div class="tilt" style="animation:slidein .45s">${ART[a]()}</div>`;$('life').innerHTML=`🏠 <b>${n}:</b> ${t}`;b.querySelectorAll('.mini').forEach((m,i)=>m.style.borderColor=i===k?'#f59e0b':'');};
+ b.querySelectorAll('.mini').forEach(m=>m.onclick=()=>show(+m.dataset.k));
+ if($('ringbtn'))$('ringbtn').onclick=()=>ring(s);
+ if($('m3d'))$('m3d').onclick=()=>{if(moved)return;cancelAnimationFrame(ringRAF);const c=$('energyCanvasContainer');moved=document.createElement('div');c.before(moved);activeModelBefore=activeEnergyModel;$('big').innerHTML='';$('big').appendChild(c);selectEnergyModel(s.model);handleResize();if(!autoRotate)toggleRotate();};
+ if(item!==undefined)show(item);
+ $('say').onclick=()=>speak(s.text);
+}
+/* حلقة دوّارة ثلاثية الأبعاد قابلة للسحب */
+function ring(s){restore3D();cancelAnimationFrame(ringRAF);const n=s.items.length,rad=Math.max(190,n*55);
+ $('big').innerHTML=`<div class="ring"><div class="ringin">${s.items.map(([a,t],i)=>`<div class="face" style="transform:rotateY(${i*360/n}deg) translateZ(${rad}px)">${ART[a]()}${t}</div>`).join('')}</div></div>`;
+ const el=$('big').querySelector('.ring'),inner=el.firstChild;let ang=0,drag=null;
+ el.onpointerdown=e=>{drag=e.clientX;el.setPointerCapture(e.pointerId);};el.onpointermove=e=>{if(drag!==null){ang+=(e.clientX-drag)*.5;drag=e.clientX;}};el.onpointerup=el.onpointercancel=()=>drag=null;
+ const loop=()=>{if(drag===null&&!document.body.classList.contains('still'))ang+=.35;inner.style.transform=`translateZ(${-rad}px) rotateY(${ang}deg)`;ringRAF=requestAnimationFrame(loop);};loop();}
+function fontZoom(d){zoom=Math.min(1.5,Math.max(.8,zoom+d));$('sbody').style.setProperty('--z',zoom);}
+function fullscreen(){document.fullscreenElement?document.exitFullscreen():$('show').requestFullscreen&&$('show').requestFullscreen();}
+document.addEventListener('keydown',e=>{if($('show').hidden)return;if(['ArrowLeft','PageDown'].includes(e.key))go(1);else if(['ArrowRight','PageUp'].includes(e.key))go(-1);else if(e.key==='Escape')closeShow();});
+/* إمالة ثلاثية الأبعاد للرسومات */
+document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.tilt');if(!t)return;const r=t.parentNode.getBoundingClientRect();t.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*22}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*18}deg)`;});
+document.addEventListener('pointerout',e=>{const t=e.target.closest&&e.target.closest('.tilt');if(t&&!t.contains(e.relatedTarget))t.style.transform='';});
+
+function buildPage(){
+ document.querySelectorAll('[data-art]').forEach(e=>e.innerHTML=ART[e.dataset.art]());
+ document.querySelectorAll('[data-cards]').forEach(e=>e.innerHTML=e.dataset.cards.split(',').map(x=>cardHTML(x.replace('*',''),x.endsWith('*'))).join(''));
+ $('journey').innerHTML=STAGES.map(s=>`<button data-st="${s.n}" onclick="pickStage(${s.n})">${ART[s.art]()}${s.n}. ${s.short}</button>`).join('<span>⬅</span>')+'<span>⬅</span><button onclick="openSlide(\'water\',2)">'+ART.drinking()+'🏠 إلى البيوت</button>';
+ $('plant-all').innerHTML=plantHTML();$('plant-sum').innerHTML=summaryHTML();
+ pageSim=makeSim($('psim'),1);pickStage(1);
+ if(window.IntersectionObserver){const io=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('offscreen',!x.isIntersecting)),{rootMargin:'150px'});document.querySelectorAll('.card,.hero').forEach(c=>io.observe(c));}
+}
+
+</script>
+<script>
+/* ===== المشاهد ثلاثية الأبعاد ===== */
+        /* =========================================================
+           2. وحدة التحكم المخصصة بالكاميرا ثلاثية الأبعاد (Orbit & Zoom)
+              تدعم السحب بالفأرة، اللمس، عجلة الفأرة، والانتقال السلس
+           ========================================================= */
+        class SmoothOrbitController {
+            constructor(camera, domElement, initialTarget, initialRadius, initialTheta, initialPhi) {
+                this.camera = camera;
+                this.domElement = domElement;
+                this.target = initialTarget.clone();
+                this.desiredTarget = initialTarget.clone();
+
+                this.radius = initialRadius;
+                this.desiredRadius = initialRadius;
+                this.theta = initialTheta;
+                this.desiredTheta = initialTheta;
+                this.phi = initialPhi;
+                this.desiredPhi = initialPhi;
+
+                this.minRadius = 4;
+                this.maxRadius = 32;
+                this.isDragging = false;
+                this.prevX = 0;
+                this.prevY = 0;
+                this.lastPinchDist = 0;
+
+                this.bindEvents();
+                this.update(true);
+            }
+
+            bindEvents() {
+                const el = this.domElement;
+
+                el.addEventListener('mousedown', (e) => {
+                    this.isDragging = true;
+                    this.prevX = e.clientX;
+                    this.prevY = e.clientY;
+                });
+
+                window.addEventListener('mousemove', (e) => {
+                    if (!this.isDragging) return;
+                    const dx = e.clientX - this.prevX;
+                    const dy = e.clientY - this.prevY;
+                    this.prevX = e.clientX;
+                    this.prevY = e.clientY;
+                    this.desiredTheta -= dx * 0.008;
+                    this.desiredPhi = Math.max(0.22, Math.min(Math.PI / 2.05, this.desiredPhi - dy * 0.008));
+                });
+
+                window.addEventListener('mouseup', () => {
+                    this.isDragging = false;
+                });
+
+                el.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    this.zoomBy(e.deltaY * 0.01);
+                }, { passive: false });
+
+                // دعم اللمس والتقريب بإصبعين للأجهزة اللوحية والهواتف
+                el.addEventListener('touchstart', (e) => {
+                    if (e.touches.length === 1) {
+                        this.isDragging = true;
+                        this.prevX = e.touches[0].clientX;
+                        this.prevY = e.touches[0].clientY;
+                    } else if (e.touches.length === 2) {
+                        this.isDragging = false;
+                        const dx = e.touches[0].clientX - e.touches[1].clientX;
+                        const dy = e.touches[0].clientY - e.touches[1].clientY;
+                        this.lastPinchDist = Math.hypot(dx, dy);
+                    }
+                }, { passive: false });
+
+                el.addEventListener('touchmove', (e) => {
+                    e.preventDefault();
+                    if (e.touches.length === 1 && this.isDragging) {
+                        const dx = e.touches[0].clientX - this.prevX;
+                        const dy = e.touches[0].clientY - this.prevY;
+                        this.prevX = e.touches[0].clientX;
+                        this.prevY = e.touches[0].clientY;
+                        this.desiredTheta -= dx * 0.009;
+                        this.desiredPhi = Math.max(0.22, Math.min(Math.PI / 2.05, this.desiredPhi - dy * 0.009));
+                    } else if (e.touches.length === 2) {
+                        const dx = e.touches[0].clientX - e.touches[1].clientX;
+                        const dy = e.touches[0].clientY - e.touches[1].clientY;
+                        const dist = Math.hypot(dx, dy);
+                        this.zoomBy((this.lastPinchDist - dist) * 0.04);
+                        this.lastPinchDist = dist;
+                    }
+                }, { passive: false });
+
+                el.addEventListener('touchend', () => {
+                    this.isDragging = false;
+                });
+            }
+
+            zoomBy(delta) {
+                this.desiredRadius = Math.max(this.minRadius, Math.min(this.maxRadius, this.desiredRadius + delta));
+            }
+
+            flyTo(targetVec, radius, theta, phi) {
+                this.desiredTarget.copy(targetVec);
+                this.desiredRadius = radius;
+                this.desiredTheta = theta;
+                this.desiredPhi = phi;
+            }
+
+            update(instant = false) {
+                const factor = instant ? 1 : 0.085;
+                this.target.lerp(this.desiredTarget, factor);
+                this.radius += (this.desiredRadius - this.radius) * factor;
+                this.theta += (this.desiredTheta - this.theta) * factor;
+                this.phi += (this.desiredPhi - this.phi) * factor;
+
+                const x = this.target.x + this.radius * Math.sin(this.phi) * Math.sin(this.theta);
+                const y = this.target.y + this.radius * Math.cos(this.phi);
+                const z = this.target.z + this.radius * Math.sin(this.phi) * Math.cos(this.theta);
+
+                this.camera.position.set(x, y, z);
+                this.camera.lookAt(this.target);
+            }
+        }
+
+        /* أداة لإنشاء لوحات نصية عربية ثلاثية الأبعاد (Sprites) فوق الأحواض والنماذج */
+        function createArabicLabelSprite(text, bgColor = '#1B4F72', textColor = '#FFFFFF') {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 128;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = bgColor;
+            ctx.beginPath();
+            ctx.roundRect(16, 18, 480, 92, 26);
+            ctx.fill();
+
+            ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+            ctx.lineWidth = 5;
+            ctx.stroke();
+
+            ctx.fillStyle = textColor;
+            ctx.font = 'bold 38px Cairo, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.direction = 'rtl';
+            let size = 38;
+            while (ctx.measureText(text).width > 450 && size > 18) { size -= 2; ctx.font = 'bold ' + size + 'px Tajawal, Cairo, sans-serif'; }
+            ctx.fillText(text, 256, 66);
+
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.needsUpdate = true;
+            const material = new THREE.SpriteMaterial({ map: texture, transparent: true });
+            const sprite = new THREE.Sprite(material);
+            sprite.scale.set(3.4, 0.85, 1);
+            return sprite;
+        }
+
+        /* =========================================================
+           3. المشهد الأول ثلاثي الأبعاد: محطة تنقية المياه (4 أحواض)
+           ========================================================= */
+        let waterScene, waterCamera, waterRenderer, waterOrbit;
+        let waterHighlightRing;
+        let waterImpurityParticles = [];
+        let waterFilterDrops = [];
+        let waterAirBubbles = [];
+        let waterChlorineDrops = [];
+        let waterFlowBeads = [];
+        let currentWaterStage = 0;
+        let waterAutoTourInterval = null;
+
+        // بيانات المراحل الأربع (من اليمين +6.6 إلى اليسار -6.6)
+        const waterStageData = {
+            0: {
+                badge: 'المحطة الكاملة',
+                title: 'مراحل تنقية المياه في محطات المعالجة',
+                desc: 'يمر الماء الملوث عبر 4 أحواض متتالية من اليمين إلى اليسار: (1) المعالجة الكيميائية والترسيب، ثم (2) الترشيح عبر الحصى والرمل، ثم (3) ضخ الهواء لتحسين الطعم، وأخيرًا (4) إضافة الكلور لقتل البكتيريا ليصبح صالحًا للشرب.',
+                camTarget: new THREE.Vector3(0, 1.3, 0),
+                camRadius: 19.5,
+                camTheta: 0.0,
+                camPhi: 1.18
+            },
+            1: {
+                badge: 'المرحلة (1) — يمين المحطة',
+                title: 'حوض المعالجة الكيميائية والترسيب',
+                desc: 'تحولُ المعالجةُ الكيميائيةُ للماءِ الشوائبَ الموجودةَ فيهِ إلى كتلٍ حيث تترسب الكتلُ الكبيرةُ الحجمِ في القاعِ.',
+                camTarget: new THREE.Vector3(6.6, 1.6, 0),
+                camRadius: 7.2,
+                camTheta: 0.25,
+                camPhi: 1.15
+            },
+            2: {
+                badge: 'المرحلة (2)',
+                title: 'حوض الترشيح بالحصى والرمل',
+                desc: 'تمررُ المياهُ عبرَ طبقاتٍ من الحصى والرملِ لترشيحِ الكتلِ الصغيرةِ منها وإزالتِها.',
+                camTarget: new THREE.Vector3(2.2, 1.6, 0),
+                camRadius: 7.2,
+                camTheta: 0.15,
+                camPhi: 1.15
+            },
+            3: {
+                badge: 'المرحلة (3)',
+                title: 'حوض ضخ الهواء (التهوية)',
+                desc: 'يمكنُ ضخُّ الهواءِ عبرَ الماءِ من أجلِ تحسينِ طعمهِ لاحقًا.',
+                camTarget: new THREE.Vector3(-2.2, 1.6, 0),
+                camRadius: 7.2,
+                camTheta: -0.15,
+                camPhi: 1.15
+            },
+            4: {
+                badge: 'المرحلة (4) — يسار المحطة',
+                title: 'حوض إضافة الكلور والفلور',
+                desc: 'يضافُ الكلورُ لقتلِ البكتيريا وأحيانًا يضافُ الفلورُ أيضًا للمساعدةِ على حمايةِ الأسنانِ من التسوسِ.',
+                camTarget: new THREE.Vector3(-6.6, 1.7, 0),
+                camRadius: 7.2,
+                camTheta: -0.25,
+                camPhi: 1.15
+            }
+        };
+
+        function initWaterPlant3D() {
+            const container = document.getElementById('waterCanvasContainer');
+            const canvas = document.getElementById('waterCanvas');
+            if (!container || !canvas || typeof THREE === 'undefined') return;
+
+            waterScene = new THREE.Scene();
+            waterScene.background = new THREE.Color(0xe6f5fb);
+
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+            waterCamera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+
+            waterRenderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+            waterRenderer.setSize(width, height);
+            waterRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // إضاءة مشرقة ونظيفة للمحطة
+            const hemiLight = new THREE.HemisphereLight(0xffffff, 0xb2d8d8, 0.95);
+            waterScene.add(hemiLight);
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.85);
+            dirLight.position.set(10, 18, 12);
+            waterScene.add(dirLight);
+            const backLight = new THREE.DirectionalLight(0xd6eaf8, 0.45);
+            backLight.position.set(-10, 8, -10);
+            waterScene.add(backLight);
+
+            // أرضية محطة التنقية
+            const baseGeo = new THREE.BoxGeometry(19.5, 0.5, 6.2);
+            const baseMat = new THREE.MeshStandardMaterial({ color: 0xd5e5ec, roughness: 0.7 });
+            const baseMesh = new THREE.Mesh(baseGeo, baseMat);
+            baseMesh.position.set(0, -0.25, 0);
+            waterScene.add(baseMesh);
+
+            // شريط أرضي ملون يحدد مسار المحطة
+            const stripGeo = new THREE.BoxGeometry(18.6, 0.06, 0.4);
+            const stripMat = new THREE.MeshStandardMaterial({ color: 0x117A65 });
+            const strip = new THREE.Mesh(stripGeo, stripMat);
+            strip.position.set(0, 0.03, 2.3);
+            waterScene.add(strip);
+
+            // مواد مشتركة للأحواض الزجاجية الشفافة
+            const glassMat = new THREE.MeshPhysicalMaterial({
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.24,
+                roughness: 0.1,
+                metalness: 0.05,
+                side: THREE.DoubleSide
+            });
+            const rimMat = new THREE.MeshStandardMaterial({ color: 0x1B4F72, metalness: 0.4, roughness: 0.35 });
+            const pipeMat = new THREE.MeshStandardMaterial({ color: 0x5D6D7E, metalness: 0.5, roughness: 0.3 });
+
+            // دالة مساعدة لبناء هيكل الحوض الزجاجي
+            function buildTankShell(xPos, labelText) {
+                const group = new THREE.Group();
+                group.position.set(xPos, 0, 0);
+
+                // قاعدة معدنية للحوض
+                const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.65, 0.28, 32), rimMat);
+                ped.position.y = 0.14;
+                group.add(ped);
+
+                // جدار الحوض الشفاف
+                const wall = new THREE.Mesh(new THREE.CylinderGeometry(1.48, 1.48, 3.1, 32, 1, true), glassMat);
+                wall.position.y = 1.8;
+                group.add(wall);
+
+                // حلقة علوية للحوض
+                const topRim = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.08, 12, 36), rimMat);
+                topRim.rotation.x = Math.PI / 2;
+                topRim.position.y = 3.35;
+                group.add(topRim);
+
+                // لوحة التسمية العربية فوق الحوض
+                const lbl = createArabicLabelSprite(labelText, '#1B4F72');
+                lbl.position.set(0, 4.35, 0);
+                group.add(lbl);
+
+                waterScene.add(group);
+                return group;
+            }
+
+            // -------- الحوض 1 (يمين X = +6.6): المعالجة الكيميائية والترسيب --------
+            const tank1 = buildTankShell(6.6, '1. المعالجة الكيميائية');
+            // ماء عكر
+            const water1 = new THREE.Mesh(
+                new THREE.CylinderGeometry(1.4, 1.4, 2.55, 32),
+                new THREE.MeshStandardMaterial({ color: 0x8d7b5d, transparent: true, opacity: 0.58 })
+            );
+            water1.position.y = 1.65;
+            tank1.add(water1);
+
+            // طبقة الرواسب المترسبة في القاع
+            const sediment = new THREE.Mesh(
+                new THREE.CylinderGeometry(1.38, 1.38, 0.42, 32),
+                new THREE.MeshStandardMaterial({ color: 0x5c4028, roughness: 0.95 })
+            );
+            sediment.position.y = 0.48;
+            tank1.add(sediment);
+
+            // جسيمات الشوائب المتحركة التي تتكتل وتترسب نحو القاع
+            const impGeo = new THREE.DodecahedronGeometry(0.08, 0);
+            const impMat = new THREE.MeshStandardMaterial({ color: 0x4e342e, roughness: 0.9 });
+            for (let i = 0; i < 36; i++) {
+                const p = new THREE.Mesh(impGeo, impMat);
+                const angle = Math.random() * Math.PI * 2;
+                const r = Math.random() * 1.1;
+                p.position.set(Math.cos(angle) * r, 0.7 + Math.random() * 2.1, Math.sin(angle) * r);
+                p.userData = { speed: 0.008 + Math.random() * 0.012, baseX: p.position.x, baseZ: p.position.z, phase: Math.random() * 6 };
+                tank1.add(p);
+                waterImpurityParticles.push(p);
+            }
+
+            // -------- الحوض 2 (X = +2.2): الترشيح بالحصى والرمل --------
+            const tank2 = buildTankShell(2.2, '2. الترشيح (حصى ورمل)');
+            // ماء علوي قبل الترشيح
+            const water2Top = new THREE.Mesh(
+                new THREE.CylinderGeometry(1.4, 1.4, 0.75, 32),
+                new THREE.MeshStandardMaterial({ color: 0x7fb3d5, transparent: true, opacity: 0.55 })
+            );
+            water2Top.position.y = 2.65;
+            tank2.add(water2Top);
+
+            // طبقة الحصى (Gravel)
+            const gravelLayer = new THREE.Mesh(
+                new THREE.CylinderGeometry(1.42, 1.42, 0.75, 32),
+                new THREE.MeshStandardMaterial({ color: 0x7f8c8d, roughness: 0.95 })
+            );
+            gravelLayer.position.y = 1.9;
+            tank2.add(gravelLayer);
+
+            // حصى ثلاثي الأبعاد بارز على حافة الطبقة لتوضيح الحصى بصريًا
+            const pebbleGeo = new THREE.IcosahedronGeometry(0.11, 0);
+            const pebbleMat = new THREE.MeshStandardMaterial({ color: 0x566573, roughness: 0.9 });
+            for (let i = 0; i < 24; i++) {
+                const a = (i / 24) * Math.PI * 2;
+                const peb = new THREE.Mesh(pebbleGeo, pebbleMat);
+                peb.position.set(Math.cos(a) * 1.32, 1.65 + (i % 3) * 0.22, Math.sin(a) * 1.32);
+                tank2.add(peb);
+            }
+
+            // طبقة الرمل (Sand)
+            const sandLayer = new THREE.Mesh(
+                new THREE.CylinderGeometry(1.42, 1.42, 0.78, 32),
+                new THREE.MeshStandardMaterial({ color: 0xe5c17b, roughness: 0.9 })
+            );
+            sandLayer.position.y = 1.13;
+            tank2.add(sandLayer);
+
+            // ماء نقي مرشح في الأسفل
+            const water2Bot = new THREE.Mesh(
+                new THREE.CylinderGeometry(1.4, 1.4, 0.45, 32),
+                new THREE.MeshStandardMaterial({ color: 0x3498db, transparent: true, opacity: 0.65 })
+            );
+            water2Bot.position.y = 0.51;
+            tank2.add(water2Bot);
+
+            // قطرات ماء تتخلل طبقة الترشيح
+            const dropGeo = new THREE.SphereGeometry(0.055, 8, 8);
+            const dropMat = new THREE.MeshBasicMaterial({ color: 0x5dade2 });
+            for (let i = 0; i < 18; i++) {
+                const d = new THREE.Mesh(dropGeo, dropMat);
+                const a = Math.random() * Math.PI * 2;
+                d.position.set(Math.cos(a) * 1.36, 0.5 + Math.random() * 2.1, Math.sin(a) * 1.36);
+                d.userData = { speed: 0.015 + Math.random() * 0.01 };
+                tank2.add(d);
+                waterFilterDrops.push(d);
+            }
+
+            // -------- الحوض 3 (X = -2.2): ضخ الهواء (التهوية) --------
+            const tank3 = buildTankShell(-2.2, '3. ضخ الهواء (التهوية)');
+            const water3 = new THREE.Mesh(
+                new THREE.CylinderGeometry(1.4, 1.4, 2.65, 32),
+                new THREE.MeshStandardMaterial({ color: 0x2980b9, transparent: true, opacity: 0.55 })
+            );
+            water3.position.y = 1.62;
+            tank3.add(water3);
+
+            // مضخة هواء سفلية (ناشر فقاعات)
+            const diffuser = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.95, 1.0, 0.16, 24),
+                new THREE.MeshStandardMaterial({ color: 0x34495e })
+            );
+            diffuser.position.y = 0.36;
+            tank3.add(diffuser);
+
+            // فقاعات الهواء الصاعدة باستمرار
+            const bubbleGeo = new THREE.SphereGeometry(0.065, 10, 10);
+            const bubbleMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xaed6f1, emissiveIntensity: 0.5, transparent: true, opacity: 0.85 });
+            for (let i = 0; i < 55; i++) {
+                const b = new THREE.Mesh(bubbleGeo, bubbleMat);
+                const a = Math.random() * Math.PI * 2;
+                const r = Math.random() * 1.05;
+                b.position.set(Math.cos(a) * r, 0.45 + Math.random() * 2.4, Math.sin(a) * r);
+                const s = 0.6 + Math.random() * 0.9;
+                b.scale.set(s, s, s);
+                b.userData = { speed: 0.02 + Math.random() * 0.025, phase: Math.random() * 6, bx: b.position.x, bz: b.position.z };
+                tank3.add(b);
+                waterAirBubbles.push(b);
+            }
+
+            // -------- الحوض 4 (يسار X = -6.6): إضافة الكلور والفلور --------
+            const tank4 = buildTankShell(-6.6, '4. إضافة الكلور والفلور');
+            const water4 = new THREE.Mesh(
+                new THREE.CylinderGeometry(1.4, 1.4, 2.65, 32),
+                new THREE.MeshStandardMaterial({ color: 0x00bcd4, transparent: true, opacity: 0.52 })
+            );
+            water4.position.y = 1.62;
+            tank4.add(water4);
+
+            // خزان الكلور العلوي الصغير
+            const clTank = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.45, 0.45, 0.75, 20),
+                new THREE.MeshStandardMaterial({ color: 0x117A65, metalness: 0.3, roughness: 0.4 })
+            );
+            clTank.position.set(0, 3.65, 0);
+            tank4.add(clTank);
+
+            const clNozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.45, 12), pipeMat);
+            clNozzle.position.set(0, 3.15, 0);
+            tank4.add(clNozzle);
+
+            // قطرات الكلور والفلور المتساقطة داخل الماء
+            const clDropGeo = new THREE.SphereGeometry(0.08, 10, 10);
+            const clDropMat = new THREE.MeshBasicMaterial({ color: 0x2ecc71 });
+            for (let i = 0; i < 10; i++) {
+                const cd = new THREE.Mesh(clDropGeo, clDropMat);
+                cd.position.set((Math.random() - 0.5) * 0.15, 1.2 + (i / 10) * 1.8, (Math.random() - 0.5) * 0.15);
+                cd.userData = { speed: 0.032 };
+                tank4.add(cd);
+                waterChlorineDrops.push(cd);
+            }
+
+            // -------- الأنابيب الواصلة بين الأحواض (من اليمين إلى اليسار) --------
+            function createPipeSegment(x1, y1, x2, y2) {
+                const len = Math.hypot(x2 - x1, y2 - y1);
+                const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, len, 16), pipeMat);
+                pipe.position.set((x1 + x2) / 2, (y1 + y2) / 2, 0);
+                pipe.rotation.z = Math.atan2(y2 - y1, x2 - x1) - Math.PI / 2;
+                waterScene.add(pipe);
+            }
+
+            // أنبوب دخول الماء الخام (يمين حوض 1)
+            createPipeSegment(9.3, 2.7, 8.05, 2.7);
+            // بين حوض 1 و حوض 2
+            createPipeSegment(5.15, 2.5, 3.65, 2.5);
+            // بين حوض 2 (من الأسفل بعد الترشيح) و حوض 3
+            createPipeSegment(0.75, 0.6, -0.75, 2.4);
+            // بين حوض 3 و حوض 4
+            createPipeSegment(-3.65, 2.5, -5.15, 2.5);
+            // أنبوب خروج ماء الشرب النقي (يسار حوض 4)
+            createPipeSegment(-8.05, 1.3, -9.4, 1.3);
+
+            // كرات مضيئة تمثل جريان الماء داخل الأنابيب من اليمين إلى اليسار
+            const flowPaths = [
+                { x1: 9.2, y1: 2.7, x2: 8.1, y2: 2.7, color: 0xa68a64 },
+                { x1: 5.1, y1: 2.5, x2: 3.7, y2: 2.5, color: 0x7fb3d5 },
+                { x1: 0.7, y1: 0.6, x2: -0.7, y2: 2.4, color: 0x3498db },
+                { x1: -3.7, y1: 2.5, x2: -5.1, y2: 2.5, color: 0x2980b9 },
+                { x1: -8.1, y1: 1.3, x2: -9.3, y2: 1.3, color: 0x00e5ff }
+            ];
+            flowPaths.forEach(fp => {
+                for (let k = 0; k < 3; k++) {
+                    const bead = new THREE.Mesh(
+                        new THREE.SphereGeometry(0.11, 10, 10),
+                        new THREE.MeshBasicMaterial({ color: fp.color })
+                    );
+                    bead.userData = { ...fp, t: k / 3 };
+                    waterScene.add(bead);
+                    waterFlowBeads.push(bead);
+                }
+            });
+
+            // حلقة التمييز المضيئة أسفل الحوض المختار
+            waterHighlightRing = new THREE.Mesh(
+                new THREE.TorusGeometry(1.9, 0.1, 12, 48),
+                new THREE.MeshBasicMaterial({ color: 0x1ABC9C, transparent: true, opacity: 0.9 })
+            );
+            waterHighlightRing.rotation.x = Math.PI / 2;
+            waterHighlightRing.position.set(6.6, 0.08, 0);
+            waterHighlightRing.visible = false;
+            waterScene.add(waterHighlightRing);
+
+            // تهيئة متحكم الكاميرا
+            const d0 = waterStageData[0];
+            waterOrbit = new SmoothOrbitController(waterCamera, canvas, d0.camTarget, d0.camRadius, d0.camTheta, d0.camPhi);
+        }
+
+        function focusWaterStage(stageNum, fromAutoTour = false) {
+            if (!fromAutoTour && waterAutoTourInterval) {
+                toggleWaterAutoTour(true); // إيقاف التشغيل التلقائي عند اختيار الطالب يدويًا
+            }
+            currentWaterStage = stageNum;
+            const data = waterStageData[stageNum];
+            if (!data) return;
+
+            // تحديث الأزرار
+            for (let i = 0; i <= 4; i++) {
+                const btn = document.getElementById('wbtn-' + i);
+                if (btn) btn.classList.toggle('stage-btn-active', i === stageNum);
+            }
+
+            // تحديث لوحة الشرح
+            document.getElementById('water-stage-badge').textContent = data.badge;
+            document.getElementById('water-stage-title').textContent = data.title;
+            document.getElementById('water-stage-desc').textContent = data.desc;
+
+            // تحريك الكاميرا بسلاسة
+            if (waterOrbit) {
+                waterOrbit.flyTo(data.camTarget, data.camRadius, data.camTheta, data.camPhi);
+            }
+
+            // إظهار حلقة التمييز تحت الحوض المختار
+            if (waterHighlightRing) {
+                if (stageNum === 0) {
+                    waterHighlightRing.visible = false;
+                } else {
+                    waterHighlightRing.visible = true;
+                    waterHighlightRing.position.x = data.camTarget.x;
+                }
+            }
+        }
+
+        function toggleWaterAutoTour(forceStop = false) {
+            const btn = document.getElementById('btn-water-autotour');
+            const lbl = document.getElementById('autotour-label');
+            if (waterAutoTourInterval || forceStop) {
+                clearInterval(waterAutoTourInterval);
+                waterAutoTourInterval = null;
+                lbl.textContent = 'تشغيل تلقائي للمراحل';
+                btn.classList.remove('bg-red-600', 'hover:bg-red-700');
+                btn.classList.add('bg-amber-500', 'hover:bg-amber-600');
+                return;
+            }
+            lbl.textContent = 'إيقاف التشغيل التلقائي';
+            btn.classList.remove('bg-amber-500', 'hover:bg-amber-600');
+            btn.classList.add('bg-red-600', 'hover:bg-red-700');
+
+            let step = 1;
+            focusWaterStage(step, true);
+            waterAutoTourInterval = setInterval(() => {
+                step = step >= 4 ? 0 : step + 1;
+                focusWaterStage(step, true);
+            }, 4200);
+        }
+
+        /* =========================================================
+           4. المشهد الثاني ثلاثي الأبعاد: المصادر البديلة للطاقة (4 نماذج)
+           ========================================================= */
+        let energyScene, energyCamera, energyRenderer, energyOrbit;
+        let energyGroups = {};
+        let activeEnergyModel = 1;
+        let energyAmbLight, energyDirLight;
+
+        // مراجع العناصر المتحركة في نماذج الطاقة
+        let geoSteamParticles = [];
+        let geoMagmaMesh;
+        let bioFlowParticles = [];
+        let hydroWaterDrops = [];
+        let hydroTurbineWheel;
+        let windRotors = [];
+        let solarSunGroup, solarMoonMesh, solarRayParticles = [];
+        let solarHouseWindows = [], solarLampGlow;
+        let isSolarNight = false;
+
+        const energyModelInfo = {
+            1: {
+                badge: 'المصدر البديل (1)',
+                title: 'أولاً: الطاقةُ الحراريةُ الجوفيةُ',
+                desc: 'الطاقة الحرارية الجوفية هي الطاقة الحرارية التي مصدرُها باطنُ الأرضِ. ويمكنُ استعمالُ هذهِ الطاقةِ في بعضِ المناطقِ لتدفئةِ المنازلِ وإنتاجِ الكهرباءِ.'
+            },
+            2: {
+                badge: 'المصدر البديل (2)',
+                title: 'ثانيًا: الكتلةُ الحيويةُ',
+                desc: 'تُعدُّ الكتلةُ الحيويةُ مصدرًا بديلاً آخرَ للطاقةِ، وتتكونُ الكتلةُ الحيويةُ من فضلاتِ النباتاتِ والحيواناتِ وبقاياها، ويمكن معالجتُها لإنتاجِ الوقودِ. وتتمُّ في محطاتٍ خاصةٍ لمعالجةِ النفاياتِ الحيويةِ، لإنتاجِ الكحولِ الذي يُعدُّ مصدرًا نظيفًا نسبيًّا للطاقةِ، ويُستعملُ أساسًا في إنتاجِ الكهرباءِ، والحرارةِ.'
+            },
+            3: {
+                badge: 'المصدر البديل (3)',
+                title: 'ثالثًا: الطاقة الكهرومائية (وطاقة الرياح)',
+                desc: 'تستعملُ طاقةُ المياهِ الجاريةِ لإنتاجِ الطاقةِ الكهربائيةِ. وتسمى هذه الطاقةُ الناتجةُ باسمِ الطاقةِ الكهرومائيةِ، حيث توضعُ عند قواعدِ السدودِ محطاتٌ لتوليدِ الكهرباءِ للإفادةِ من طاقةِ المياهِ التي يحتجزُها السدُّ. الشمسُ تزودُ الأرضَ بكميةٍ كبيرةٍ من الطاقةِ تسبب تسخينَ هواءِ الغلافِ الجويِّ، وتكوينَ الرياحِ، وتحفيزَ دورةِ الماءِ في الطبيعةِ، ويمكنُ أن تستعملَ طاقةُ الرياحِ لتحريكِ مراوحَ ضخمةٍ مرتبطةٍ بمولداتِ الكهرباءِ.'
+            },
+            4: {
+                badge: 'المصدر البديل (4)',
+                title: 'رابعًا: الخلايا الشمسية',
+                desc: 'هي أدواتٌ تحوِّلُ أشعةَ الشمسِ إلى طاقةٍ كهربائيةٍ. وتستعملُ الطاقةُ الكهربائيةُ التي تخزن في سلسلةٍ من الخلايا الشمسيةِ في إضاءةِ المنازلِ وتدفئتِها طوالَ الليلِ.'
+            }
+        };
+
+        function initEnergySim3D() {
+            const container = document.getElementById('energyCanvasContainer');
+            const canvas = document.getElementById('energyCanvas');
+            if (!container || !canvas || typeof THREE === 'undefined') return;
+
+            energyScene = new THREE.Scene();
+            energyScene.background = new THREE.Color(0xdcf2fc);
+
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+            energyCamera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+
+            energyRenderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+            energyRenderer.setSize(width, height);
+            energyRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            energyAmbLight = new THREE.HemisphereLight(0xffffff, 0x8fb9a8, 0.9);
+            energyScene.add(energyAmbLight);
+            energyDirLight = new THREE.DirectionalLight(0xffffff, 0.95);
+            energyDirLight.position.set(10, 14, 10);
+            energyScene.add(energyDirLight);
+
+            // بناء النماذج الأربعة
+            energyGroups[1] = buildGeothermalModel();
+            energyGroups[2] = buildBiomassModel();
+            energyGroups[3] = buildHydroWindModel();
+            energyGroups[4] = buildSolarHouseModel();
+
+            Object.values(energyGroups).forEach(g => {
+                g.visible = false;
+                energyScene.add(g);
+            });
+            energyGroups[1].visible = true;
+
+            energyOrbit = new SmoothOrbitController(
+                energyCamera,
+                canvas,
+                new THREE.Vector3(0, 1.2, 0),
+                13.5,
+                0.55,
+                1.12
+            );
+        }
+
+        /* --- نموذج 1: الطاقة الحرارية الجوفية --- */
+        function buildGeothermalModel() {
+            const g = new THREE.Group();
+
+            // طبقة الصهارة الساخنة المتوهجة في باطن الأرض
+            geoMagmaMesh = new THREE.Mesh(
+                new THREE.BoxGeometry(8, 1.4, 5),
+                new THREE.MeshStandardMaterial({ color: 0xff4500, emissive: 0xd32f2f, emissiveIntensity: 0.75 })
+            );
+            geoMagmaMesh.position.y = -2.2;
+            g.add(geoMagmaMesh);
+
+            // طبقة الصخور الجوفية
+            const rock = new THREE.Mesh(
+                new THREE.BoxGeometry(8, 1.8, 5),
+                new THREE.MeshStandardMaterial({ color: 0x6d4c41, roughness: 0.95 })
+            );
+            rock.position.y = -0.6;
+            g.add(rock);
+
+            // سطح الأرض الأخضر
+            const grass = new THREE.Mesh(
+                new THREE.BoxGeometry(8.1, 0.45, 5.1),
+                new THREE.MeshStandardMaterial({ color: 0x2ecc71, roughness: 0.8 })
+            );
+            grass.position.y = 0.52;
+            g.add(grass);
+
+            // أنبوب صعود البخار الساخن (أحمر) وأنابيب حقن الماء (أزرق)
+            const hotPipe = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.18, 0.18, 3.8, 16),
+                new THREE.MeshStandardMaterial({ color: 0xe74c3c, metalness: 0.4 })
+            );
+            hotPipe.position.set(-1.2, -0.3, 0.6);
+            g.add(hotPipe);
+
+            const coldPipe = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.16, 0.16, 3.6, 16),
+                new THREE.MeshStandardMaterial({ color: 0x3498db, metalness: 0.4 })
+            );
+            coldPipe.position.set(1.2, -0.3, 0.6);
+            g.add(coldPipe);
+
+            // محطة التوليد الحرارية الجوفية على السطح
+            const station = new THREE.Mesh(
+                new THREE.BoxGeometry(2.6, 1.6, 2.0),
+                new THREE.MeshStandardMaterial({ color: 0xecf0f1 })
+            );
+            station.position.set(-1.0, 1.55, 0);
+            g.add(station);
+
+            // برج تبريد وبخار
+            const tower = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.42, 0.72, 1.9, 20),
+                new THREE.MeshStandardMaterial({ color: 0xbdc3c7 })
+            );
+            tower.position.set(-1.6, 2.5, -0.3);
+            g.add(tower);
+
+            // منزل يتم تدفئته وتزويده بالكهرباء
+            const houseBody = new THREE.Mesh(
+                new THREE.BoxGeometry(1.7, 1.3, 1.6),
+                new THREE.MeshStandardMaterial({ color: 0xfdebd0 })
+            );
+            houseBody.position.set(2.0, 1.4, 0);
+            g.add(houseBody);
+            const roof = new THREE.Mesh(
+                new THREE.ConeGeometry(1.4, 0.95, 4),
+                new THREE.MeshStandardMaterial({ color: 0x1B4F72 })
+            );
+            roof.rotation.y = Math.PI / 4;
+            roof.position.set(2.0, 2.52, 0);
+            g.add(roof);
+
+            // جسيمات البخار المتصاعدة من برج المحطة
+            const steamGeo = new THREE.SphereGeometry(0.24, 10, 10);
+            const steamMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.72 });
+            for (let i = 0; i < 16; i++) {
+                const st = new THREE.Mesh(steamGeo, steamMat);
+                st.position.set(-1.6 + (Math.random() - 0.5) * 0.4, 3.5 + Math.random() * 2.5, -0.3 + (Math.random() - 0.5) * 0.4);
+                st.userData = { speed: 0.02 + Math.random() * 0.015 };
+                g.add(st);
+                geoSteamParticles.push(st);
+            }
+
+            const lbl = createArabicLabelSprite('حرارة باطن الأرض ⬅ كهرباء وتدفئة', '#C0392B');
+            lbl.position.set(0, 4.7, 0);
+            g.add(lbl);
+
+            return g;
+        }
+
+        /* --- نموذج 2: الكتلة الحيوية --- */
+        function buildBiomassModel() {
+            const g = new THREE.Group();
+
+            // أرضية خضراء بيئية
+            const ground = new THREE.Mesh(
+                new THREE.BoxGeometry(9, 0.5, 5.5),
+                new THREE.MeshStandardMaterial({ color: 0x52be80, roughness: 0.85 })
+            );
+            ground.position.y = -0.25;
+            g.add(ground);
+
+            // صومعة تجميع فضلات النباتات والحيوانات
+            const silo = new THREE.Mesh(
+                new THREE.CylinderGeometry(1.0, 1.0, 2.8, 24),
+                new THREE.MeshStandardMaterial({ color: 0xd4ac0d, roughness: 0.6 })
+            );
+            silo.position.set(2.7, 1.4, 0);
+            g.add(silo);
+            const siloTop = new THREE.Mesh(
+                new THREE.SphereGeometry(1.0, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2),
+                new THREE.MeshStandardMaterial({ color: 0x9a7d0a })
+            );
+            siloTop.position.set(2.7, 2.8, 0);
+            g.add(siloTop);
+
+            // أشجار/نباتات صغيرة ترمز للمواد العضوية
+            for (let i = 0; i < 3; i++) {
+                const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.6, 8), new THREE.MeshStandardMaterial({ color: 0x6e2c00 }));
+                trunk.position.set(3.4 - i * 0.5, 0.3, 1.7);
+                const leaves = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.9, 8), new THREE.MeshStandardMaterial({ color: 0x1e8449 }));
+                leaves.position.set(3.4 - i * 0.5, 0.9, 1.7);
+                g.add(trunk, leaves);
+            }
+
+            // قبة المعالجة الحيوية (المفاعل الحيوي لإنتاج الكحول والوقود)
+            const domeBase = new THREE.Mesh(
+                new THREE.CylinderGeometry(1.45, 1.45, 1.2, 28),
+                new THREE.MeshStandardMaterial({ color: 0x117A65 })
+            );
+            domeBase.position.set(0, 0.6, 0);
+            g.add(domeBase);
+
+            const domeTop = new THREE.Mesh(
+                new THREE.SphereGeometry(1.45, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2),
+                new THREE.MeshStandardMaterial({ color: 0x1ABC9C, roughness: 0.4 })
+            );
+            domeTop.position.set(0, 1.2, 0);
+            g.add(domeTop);
+
+            // محطة توليد الكهرباء والحرارة
+            const genBuilding = new THREE.Mesh(
+                new THREE.BoxGeometry(2.1, 1.7, 1.9),
+                new THREE.MeshStandardMaterial({ color: 0x2874A6 })
+            );
+            genBuilding.position.set(-2.9, 0.85, 0);
+            g.add(genBuilding);
+
+            // أنابيب نقل الوقود الحيوي
+            const pMat = new THREE.MeshStandardMaterial({ color: 0x566573, metalness: 0.4 });
+            const pipe1 = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 2.2, 12), pMat);
+            pipe1.rotation.z = Math.PI / 2;
+            pipe1.position.set(1.5, 0.9, 0);
+            g.add(pipe1);
+
+            const pipe2 = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 2.2, 12), pMat);
+            pipe2.rotation.z = Math.PI / 2;
+            pipe2.position.set(-1.5, 0.9, 0);
+            g.add(pipe2);
+
+            // نبضات طاقة خضراء متدفقة من الصومعة ⬅ القبة ⬅ المولد
+            const bioGeo = new THREE.SphereGeometry(0.14, 10, 10);
+            const bioMat = new THREE.MeshBasicMaterial({ color: 0x76ff03 });
+            for (let i = 0; i < 8; i++) {
+                const bp = new THREE.Mesh(bioGeo, bioMat);
+                bp.position.set(2.5 - i * 0.7, 0.9, 0);
+                bp.userData = { xStart: 2.6, xEnd: -2.6 };
+                g.add(bp);
+                bioFlowParticles.push(bp);
+            }
+
+            const lbl = createArabicLabelSprite('نفايات عضوية ⬅ وقود كحولي نظيف ⬅ كهرباء', '#117A65');
+            lbl.scale.set(4.6, 0.85, 1);
+            lbl.position.set(0, 3.9, 0);
+            g.add(lbl);
+
+            return g;
+        }
+
+        /* --- نموذج 3: الطاقة الكهرومائية (السد) + طاقة الرياح --- */
+        function buildHydroWindModel() {
+            const g = new THREE.Group();
+
+            // قاعدة تضاريس
+            const base = new THREE.Mesh(
+                new THREE.BoxGeometry(10, 0.6, 6),
+                new THREE.MeshStandardMaterial({ color: 0x5d6d7e, roughness: 0.9 })
+            );
+            base.position.y = -0.3;
+            g.add(base);
+
+            // خزان المياه المرتفع خلف السد (يمين)
+            const reservoir = new THREE.Mesh(
+                new THREE.BoxGeometry(3.8, 2.8, 4.4),
+                new THREE.MeshStandardMaterial({ color: 0x2980b9, transparent: true, opacity: 0.82 })
+            );
+            reservoir.position.set(2.6, 1.4, 0);
+            g.add(reservoir);
+
+            // جدار السد الخرساني
+            const dam = new THREE.Mesh(
+                new THREE.BoxGeometry(1.1, 3.3, 4.8),
+                new THREE.MeshStandardMaterial({ color: 0x95a5a6, roughness: 0.7 })
+            );
+            dam.position.set(0.5, 1.65, 0);
+            g.add(dam);
+
+            // نهر سفلي بعد التوربين
+            const river = new THREE.Mesh(
+                new THREE.BoxGeometry(4.6, 0.45, 3.2),
+                new THREE.MeshStandardMaterial({ color: 0x3498db, transparent: true, opacity: 0.8 })
+            );
+            river.position.set(-2.3, 0.22, 0.6);
+            g.add(river);
+
+            // محطة التوليد وعجلة التوربين المائي عند قاعدة السد
+            const powerHouse = new THREE.Mesh(
+                new THREE.BoxGeometry(1.6, 1.2, 1.8),
+                new THREE.MeshStandardMaterial({ color: 0x1B4F72 })
+            );
+            powerHouse.position.set(-0.7, 0.6, -1.2);
+            g.add(powerHouse);
+
+            hydroTurbineWheel = new THREE.Group();
+            hydroTurbineWheel.position.set(-0.55, 0.9, 0.4);
+            const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 1.1, 16), new THREE.MeshStandardMaterial({ color: 0xf1c40f }));
+            hub.rotation.x = Math.PI / 2;
+            hydroTurbineWheel.add(hub);
+            for (let i = 0; i < 6; i++) {
+                const blade = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.2, 0.85), new THREE.MeshStandardMaterial({ color: 0xe67e22 }));
+                blade.rotation.z = (i * Math.PI) / 3;
+                hydroTurbineWheel.add(blade);
+            }
+            g.add(hydroTurbineWheel);
+
+            // شلال المياه المتدفقة من السد لتدوير التوربين
+            const dropGeo = new THREE.SphereGeometry(0.12, 8, 8);
+            const dropMat = new THREE.MeshBasicMaterial({ color: 0x85c1e9 });
+            for (let i = 0; i < 30; i++) {
+                const d = new THREE.Mesh(dropGeo, dropMat);
+                d.userData = { t: Math.random() };
+                g.add(d);
+                hydroWaterDrops.push(d);
+            }
+
+            // تلة خضراء بجانب السد تحمل توربينات رياح دوارة
+            const hill = new THREE.Mesh(
+                new THREE.ConeGeometry(2.3, 1.8, 16),
+                new THREE.MeshStandardMaterial({ color: 0x27ae60, roughness: 0.9 })
+            );
+            hill.position.set(-3.2, 0.9, -1.6);
+            g.add(hill);
+
+            // بناء توربينين للرياح
+            const windPositions = [[-3.2, 1.6, -1.6], [-1.7, 0.9, -2.2]];
+            windPositions.forEach(([wx, wy, wz]) => {
+                const mast = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.06, 0.11, 2.5, 12),
+                    new THREE.MeshStandardMaterial({ color: 0xf8f9f9 })
+                );
+                mast.position.set(wx, wy + 1.25, wz);
+                g.add(mast);
+
+                const rotor = new THREE.Group();
+                rotor.position.set(wx, wy + 2.45, wz + 0.12);
+                const nose = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 12), new THREE.MeshStandardMaterial({ color: 0x1B4F72 }));
+                rotor.add(nose);
+                for (let b = 0; b < 3; b++) {
+                    const pivot = new THREE.Group();
+                    pivot.rotation.z = (b * Math.PI * 2) / 3;
+                    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.15, 0.04), new THREE.MeshStandardMaterial({ color: 0xffffff }));
+                    blade.position.y = 0.6;
+                    pivot.add(blade);
+                    rotor.add(pivot);
+                }
+                g.add(rotor);
+                windRotors.push(rotor);
+            });
+
+            const lbl = createArabicLabelSprite('السد الكهرومائي + مراوح طاقة الرياح', '#1B4F72');
+            lbl.scale.set(4.2, 0.85, 1);
+            lbl.position.set(0, 4.8, 0);
+            g.add(lbl);
+
+            return g;
+        }
+
+        /* --- نموذج 4: الخلايا الشمسية (مع تبديل الليل والنهار) --- */
+        function buildSolarHouseModel() {
+            const g = new THREE.Group();
+
+            // حديقة المنزل
+            const lawn = new THREE.Mesh(
+                new THREE.BoxGeometry(8.5, 0.4, 6),
+                new THREE.MeshStandardMaterial({ color: 0x2ecc71, roughness: 0.9 })
+            );
+            lawn.position.y = -0.2;
+            g.add(lawn);
+
+            // جسم المنزل العصري
+            const house = new THREE.Mesh(
+                new THREE.BoxGeometry(4.0, 2.4, 3.2),
+                new THREE.MeshStandardMaterial({ color: 0xfef9e7, roughness: 0.6 })
+            );
+            house.position.set(0, 1.2, 0);
+            g.add(house);
+
+            // سقف مائل يحمل الألواح الشمسية
+            const roof = new THREE.Mesh(
+                new THREE.BoxGeometry(4.4, 0.25, 3.6),
+                new THREE.MeshStandardMaterial({ color: 0x34495e })
+            );
+            roof.position.set(0, 2.7, 0);
+            roof.rotation.x = 0.24;
+            g.add(roof);
+
+            // صفوف الألواح الشمسية الزرقاء على السقف
+            const panelFrameMat = new THREE.MeshStandardMaterial({ color: 0xbdc3c7, metalness: 0.6 });
+            const panelCellMat = new THREE.MeshStandardMaterial({ color: 0x154360, emissive: 0x0b2545, metalness: 0.7, roughness: 0.2 });
+            for (let i = -1; i <= 1; i++) {
+                const panel = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.08, 2.2), panelFrameMat);
+                const cell = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.1, 2.1), panelCellMat);
+                panel.add(cell);
+                panel.position.set(i * 1.32, 2.86, 0);
+                panel.rotation.x = 0.24;
+                g.add(panel);
+            }
+
+            // نوافذ المنزل (تضيء باللون الدافئ في وضع الليل!)
+            const winGeo = new THREE.BoxGeometry(0.95, 0.85, 0.1);
+            const winPositions = [[-1.1, 1.35, 1.61], [1.1, 1.35, 1.61], [0, 1.35, -1.61]];
+            winPositions.forEach(([wx, wy, wz]) => {
+                const winMat = new THREE.MeshStandardMaterial({ color: 0x85c1e9, emissive: 0xffc107, emissiveIntensity: 0.0 });
+                const win = new THREE.Mesh(winGeo, winMat);
+                win.position.set(wx, wy, wz);
+                g.add(win);
+                solarHouseWindows.push(winMat);
+            });
+
+            // باب المنزل
+            const door = new THREE.Mesh(new THREE.BoxGeometry(0.75, 1.3, 0.1), new THREE.MeshStandardMaterial({ color: 0x784212 }));
+            door.position.set(0, 0.65, 1.61);
+            g.add(door);
+
+            // وحدة بطارية تخزين الطاقة الكهربائية بجانب المنزل
+            const battery = new THREE.Mesh(
+                new THREE.BoxGeometry(0.6, 1.1, 0.45),
+                new THREE.MeshStandardMaterial({ color: 0x117A65, emissive: 0x1abc9c, emissiveIntensity: 0.35 })
+            );
+            battery.position.set(2.35, 0.75, 0.6);
+            g.add(battery);
+
+            // مصباح حديقة يضيء ليلاً
+            const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 1.7, 10), new THREE.MeshStandardMaterial({ color: 0x2c3e50 }));
+            pole.position.set(-2.9, 0.85, 1.4);
+            g.add(pole);
+            const lampMat = new THREE.MeshStandardMaterial({ color: 0xf9e79f, emissive: 0xffd54f, emissiveIntensity: 0.1 });
+            const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 14), lampMat);
+            lamp.position.set(-2.9, 1.78, 1.4);
+            g.add(lamp);
+            solarLampGlow = lampMat;
+
+            // الشمس المتوهجة في السماء
+            solarSunGroup = new THREE.Group();
+            const sunSphere = new THREE.Mesh(
+                new THREE.SphereGeometry(0.85, 24, 24),
+                new THREE.MeshBasicMaterial({ color: 0xffca28 })
+            );
+            solarSunGroup.add(sunSphere);
+            solarSunGroup.position.set(3.2, 5.2, 2.2);
+            g.add(solarSunGroup);
+
+            // القمر (يظهر عند التبديل لوضع الليل)
+            solarMoonMesh = new THREE.Mesh(
+                new THREE.SphereGeometry(0.65, 24, 24),
+                new THREE.MeshBasicMaterial({ color: 0xf4f6f7 })
+            );
+            solarMoonMesh.position.set(-3.2, 5.1, -1.5);
+            solarMoonMesh.visible = false;
+            g.add(solarMoonMesh);
+
+            // أشعة الشمس المتحركة نحو الألواح
+            const rayGeo = new THREE.SphereGeometry(0.11, 8, 8);
+            const rayMat = new THREE.MeshBasicMaterial({ color: 0xffd54f });
+            for (let i = 0; i < 12; i++) {
+                const r = new THREE.Mesh(rayGeo, rayMat);
+                r.userData = { t: i / 12, targetX: ((i % 3) - 1) * 1.2 };
+                g.add(r);
+                solarRayParticles.push(r);
+            }
+
+            return g;
+        }
+
+        function selectEnergyModel(num) {
+            activeEnergyModel = num;
+            // تحديث التبويبات
+            for (let i = 1; i <= 4; i++) {
+                const tab = document.getElementById('etab-' + i);
+                if (tab) {
+                    tab.classList.toggle('energy-tab-active', i === num);
+                    if (i !== num) {
+                        tab.classList.add('text-slate-700');
+                    } else {
+                        tab.classList.remove('text-slate-700');
+                    }
+                }
+                if (energyGroups[i]) {
+                    energyGroups[i].visible = (i === num);
+                }
+            }
+
+            // إظهار أو إخفاء زر تبديل الليل والنهار
+            const solarBar = document.getElementById('solar-daynight-bar');
+            if (num === 4) {
+                solarBar.classList.remove('hidden');
+            } else {
+                solarBar.classList.add('hidden');
+                if (isSolarNight) toggleSolarDayNight(true); // العودة للنهار في النماذج الأخرى
+            }
+
+            // تحديث لوحة الشرح
+            const info = energyModelInfo[num];
+            document.getElementById('energy-badge').textContent = info.badge;
+            document.getElementById('energy-title').textContent = info.title;
+            document.getElementById('energy-desc').textContent = info.desc;
+
+            resetEnergyCamera();
+        }
+
+        function resetEnergyCamera() {
+            if (!energyOrbit) return;
+            energyOrbit.flyTo(new THREE.Vector3(0, 1.3, 0), 13.2, 0.55, 1.12);
+        }
+
+        function toggleSolarDayNight(forceDay = false) {
+            isSolarNight = forceDay ? false : !isSolarNight;
+            const btn = document.getElementById('btn-daynight');
+            const icon = document.getElementById('daynight-icon');
+            const text = document.getElementById('daynight-text');
+
+            if (isSolarNight) {
+                energyScene.background = new THREE.Color(0x0c1b33);
+                energyAmbLight.intensity = 0.28;
+                energyDirLight.intensity = 0.25;
+                solarSunGroup.visible = false;
+                solarMoonMesh.visible = true;
+                solarRayParticles.forEach(r => r.visible = false);
+                solarHouseWindows.forEach(mat => mat.emissiveIntensity = 1.25);
+                if (solarLampGlow) solarLampGlow.emissiveIntensity = 1.3;
+
+                icon.textContent = '☀️';
+                text.textContent = 'تبديل إلى النهار (شحن الخلايا)';
+                btn.classList.remove('bg-amber-400', 'text-slate-900');
+                btn.classList.add('bg-indigo-600', 'text-white');
+            } else {
+                energyScene.background = new THREE.Color(0xdcf2fc);
+                energyAmbLight.intensity = 0.9;
+                energyDirLight.intensity = 0.95;
+                solarSunGroup.visible = true;
+                solarMoonMesh.visible = false;
+                solarRayParticles.forEach(r => r.visible = true);
+                solarHouseWindows.forEach(mat => mat.emissiveIntensity = 0.0);
+                if (solarLampGlow) solarLampGlow.emissiveIntensity = 0.1;
+
+                icon.textContent = '🌙';
+                text.textContent = 'تبديل إلى الليل (شاهد الإضاءة المخزنة!)';
+                btn.classList.add('bg-amber-400', 'text-slate-900');
+                btn.classList.remove('bg-indigo-600', 'text-white');
+            }
+        }
+
+        /* =========================================================
+           5. حلقة التحريك الرئيسية (Animation Loop) وتجاوب الشاشة
+           ========================================================= */
+        let clockTime = 0;
+
+        function animateScenes() {
+            requestAnimationFrame(animateScenes);
+            clockTime += 0.025;
+
+            // --- تحديث مشهد محطة تنقية المياه ---
+            if (waterRenderer && waterScene && waterCamera) {
+                if (waterOrbit) waterOrbit.update();
+
+                // نبض حلقة التمييز
+                if (waterHighlightRing && waterHighlightRing.visible) {
+                    const s = 1 + Math.sin(clockTime * 3) * 0.06;
+                    waterHighlightRing.scale.set(s, s, 1);
+                }
+
+                // 1. ترسب الشوائب في حوض 1
+                waterImpurityParticles.forEach(p => {
+                    p.position.y -= p.userData.speed;
+                    p.position.x = p.userData.baseX + Math.sin(clockTime + p.userData.phase) * 0.06;
+                    if (p.position.y < 0.68) p.position.y = 2.75;
+                });
+
+                // 2. ترشيح القطرات في حوض 2
+                waterFilterDrops.forEach(d => {
+                    d.position.y -= d.userData.speed;
+                    if (d.position.y < 0.5) d.position.y = 2.75;
+                });
+
+                // 3. صعود فقاعات الهواء في حوض 3
+                waterAirBubbles.forEach(b => {
+                    b.position.y += b.userData.speed;
+                    b.position.x = b.userData.bx + Math.sin(clockTime * 2 + b.userData.phase) * 0.05;
+                    if (b.position.y > 2.88) b.position.y = 0.42;
+                });
+
+                // 4. سقوط قطرات الكلور في حوض 4
+                waterChlorineDrops.forEach(cd => {
+                    cd.position.y -= cd.userData.speed;
+                    if (cd.position.y < 0.7) cd.position.y = 2.95;
+                });
+
+                // جريان الماء في الأنابيب
+                waterFlowBeads.forEach(b => {
+                    b.userData.t += 0.014;
+                    if (b.userData.t > 1) b.userData.t = 0;
+                    const t = b.userData.t;
+                    b.position.set(
+                        b.userData.x1 + (b.userData.x2 - b.userData.x1) * t,
+                        b.userData.y1 + (b.userData.y2 - b.userData.y1) * t,
+                        0.18
+                    );
+                });
+
+                waterRenderer.render(waterScene, waterCamera);
+            }
+
+            // --- تحديث مشهد المصادر البديلة للطاقة ---
+            if (energyRenderer && energyScene && energyCamera) {
+                if (energyOrbit) energyOrbit.update();
+
+                if (activeEnergyModel === 1) {
+                    if (geoMagmaMesh) {
+                        geoMagmaMesh.material.emissiveIntensity = 0.65 + Math.sin(clockTime * 2.5) * 0.25;
+                    }
+                    geoSteamParticles.forEach(st => {
+                        st.position.y += st.userData.speed;
+                        st.scale.setScalar(0.8 + (st.position.y - 3.4) * 0.25);
+                        if (st.position.y > 5.8) st.position.y = 3.45;
+                    });
+                } else if (activeEnergyModel === 2) {
+                    bioFlowParticles.forEach(bp => {
+                        bp.position.x -= 0.035;
+                        if (bp.position.x < bp.userData.xEnd) bp.position.x = bp.userData.xStart;
+                    });
+                } else if (activeEnergyModel === 3) {
+                    if (hydroTurbineWheel) hydroTurbineWheel.rotation.z += 0.09;
+                    windRotors.forEach(r => r.rotation.z -= 0.065);
+                    hydroWaterDrops.forEach(d => {
+                        d.userData.t += 0.022;
+                        if (d.userData.t > 1) d.userData.t = 0;
+                        const t = d.userData.t;
+                        d.position.set(0.0 - t * 0.65, 2.65 - t * t * 2.1, 0.1 + Math.sin(t * 6) * 0.25);
+                    });
+                } else if (activeEnergyModel === 4 && !isSolarNight) {
+                    solarRayParticles.forEach(r => {
+                        r.userData.t += 0.018;
+                        if (r.userData.t > 1) r.userData.t = 0;
+                        const t = r.userData.t;
+                        r.position.set(
+                            3.2 + (r.userData.targetX - 3.2) * t,
+                            5.2 + (2.9 - 5.2) * t,
+                            2.2 + (0 - 2.2) * t
+                        );
+                    });
+                }
+
+                energyRenderer.render(energyScene, energyCamera);
+            }
+        }
+
+        function handleResize() {
+            const wc = document.getElementById('waterCanvasContainer');
+            if (wc && waterRenderer && waterCamera) {
+                waterCamera.aspect = wc.clientWidth / wc.clientHeight;
+                waterCamera.updateProjectionMatrix();
+                waterRenderer.setSize(wc.clientWidth, wc.clientHeight);
+            }
+            const ec = document.getElementById('energyCanvasContainer');
+            if (ec && energyRenderer && energyCamera) {
+                energyCamera.aspect = ec.clientWidth / ec.clientHeight;
+                energyCamera.updateProjectionMatrix();
+                energyRenderer.setSize(ec.clientWidth, ec.clientHeight);
+            }
+        }
+
+</script>
+<script>
+function toggleAnswer(id,btn){const e=document.getElementById(id);const h=e.classList.toggle('hidden');btn.textContent=h?'إظهار الإجابة':'إخفاء الإجابة';}
+window.addEventListener('load',()=>{
+ buildPage();resetTraining();requestAnimationFrame(simLoop);
+ try{if(typeof THREE==='undefined')throw new Error('no three');initWaterPlant3D();initEnergySim3D();animateScenes();}
+ catch(e){console.warn(e);document.querySelectorAll('.canvas-wrapper').forEach(c=>c.innerHTML='<p style="padding:40px;text-align:center;font-weight:800">تعذّر تشغيل المجسّم ثلاثي الأبعاد على هذا الجهاز. الشرح والرسوم المتحركة تعمل كالمعتاد.</p>');}
+ if(typeof THREE!=='undefined')window.addEventListener('resize',handleResize);
+});
+</script>
+</body></html>
