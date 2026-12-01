@@ -151,11 +151,19 @@ body.still .smoke,body.still .drip,body.still .spray,body.still .toFilter{opacit
 @media(max-width:900px){.sumline{flex-direction:column}.sumarr{transform:rotate(-90deg);animation:none}}
 .slide.wide .sumcard svg{max-height:19vh}.slide.wide .sumcard .num{width:42px;height:42px;font-size:24px;margin-bottom:4px}.slide.wide .sumcard p{font-size:.75em;line-height:1.6}.slide.wide .memo{margin-top:10px;padding:8px;font-size:1em}.slide.wide h2{font-size:1.5em;margin-bottom:6px}
 
+.backs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.gohome{text-decoration:none;font-weight:900;font-size:17px;border-radius:99px;padding:6px 18px;color:#fff;white-space:nowrap}
+.gohome.home{background:linear-gradient(45deg,#2563eb,#1d4ed8)}.gohome.lab{background:linear-gradient(45deg,#7c3aed,#5b21b6)}
+.gohome:hover{filter:brightness(1.15)}.gohome:focus-visible{outline:4px solid var(--amber)}
+footer .backs{margin-bottom:16px}
+.dock{display:none}
+@media(max-width:900px){.dock{display:flex;position:fixed;bottom:10px;left:0;right:0;z-index:50;pointer-events:none}.dock a{pointer-events:auto;box-shadow:0 4px 14px #0006}footer{padding-bottom:90px}}
 </style>
 </head>
 <body>
 <header><div class="bar">
  <div class="brand"><b>🌍 درس (5-2): حماية موارد الأرض</b><small>إعداد: أ/ صبري محمد حمد — معلم العلوم</small></div>
+ <div class="backs"><a class="gohome home" href="index.html">🏠 سحر العلوم</a><a class="gohome lab" href="lab/index.html#menu">🧪 صفحة المختبر</a></div>
  <nav><a href="#air">الهواء</a><a href="#water">الماء</a><a href="#station">محطة التنقية</a><a href="#energy">الطاقة</a><a href="#rules">القواعد الثلاث</a><a href="#training">التدريب</a></nav>
  <div><button class="btn amber" onclick="openSlide('@cover')">📽 ابدأ العرض</button> <button class="btn ghost" onclick="this.textContent=document.body.classList.toggle('still')?'▶ شغّل الرسوم':'⏸ أوقف الرسوم'">⏸ أوقف الرسوم</button></div>
 </div></header>
@@ -247,10 +255,12 @@ body.still .smoke,body.still .drip,body.still .spray,body.still .toFilter{opacit
  <div class="tabs" id="train-tabs"></div><div id="train-body"></div><div id="report" hidden></div></div>
 </section>
 </main>
-<footer><b>درس (5-2): حماية موارد الأرض</b><br>أ/ صبري محمد حمد — معلم العلوم — مملكة البحرين</footer>
+<footer><div class="backs"><a class="gohome home" href="index.html">🏠 سحر العلوم</a><a class="gohome lab" href="lab/index.html#menu">🧪 صفحة المختبر</a></div><b>درس (5-2): حماية موارد الأرض</b><br>أ/ صبري محمد حمد — معلم العلوم — مملكة البحرين</footer>
+
+<div class="backs dock"><a class="gohome home" href="index.html">🏠 سحر العلوم</a><a class="gohome lab" href="lab/index.html#menu">🧪 صفحة المختبر</a></div>
 
 <div id="show" hidden role="dialog" aria-modal="true" aria-label="عرض الشرائح">
- <div class="shead"><b>🌍 حماية موارد الأرض</b><div><button class="btn ghost" onclick="fontZoom(.1)">أ＋</button> <button class="btn ghost" onclick="fontZoom(-.1)">أ－</button> <button class="btn ghost" id="say">🔊</button> <button class="btn ghost" onclick="fullscreen()">⛶ ملء الشاشة</button> <button class="btn amber" onclick="closeShow()">✖ إغلاق</button></div></div>
+ <div class="shead"><b>🌍 حماية موارد الأرض</b><div class="backs"><a class="gohome home" href="index.html">🏠 سحر العلوم</a><a class="gohome lab" href="lab/index.html#menu">🧪 صفحة المختبر</a></div><div><button class="btn ghost" onclick="fontZoom(.1)">أ＋</button> <button class="btn ghost" onclick="fontZoom(-.1)">أ－</button> <button class="btn ghost" id="say">🔊</button> <button class="btn ghost" onclick="fullscreen()">⛶ ملء الشاشة</button> <button class="btn amber" onclick="closeShow()">✖ إغلاق</button></div></div>
  <div id="sbody"></div>
  <div class="sfoot"><button class="btn ghost" onclick="go(-1)">➡ السابق</button><div class="progress"><i id="sbar"></i></div><span id="count"></span><button class="btn amber" id="next" onclick="go(1)">التالي ⬅</button></div>
 </div>
@@ -1904,6 +1914,7 @@ function buildPage(){
 </script>
 <script>
 function toggleAnswer(id,btn){const e=document.getElementById(id);const h=e.classList.toggle('hidden');btn.textContent=h?'إظهار الإجابة':'إخفاء الإجابة';}
+if(/\/lab\/[^\/]*$/.test(location.pathname)){document.querySelectorAll('.gohome.home').forEach(a=>a.href='../index.html');document.querySelectorAll('.gohome.lab').forEach(a=>a.href='index.html#menu');}
 window.addEventListener('load',()=>{
  buildPage();resetTraining();requestAnimationFrame(simLoop);
  try{if(typeof THREE==='undefined')throw new Error('no three');initWaterPlant3D();initEnergySim3D();animateScenes();}
