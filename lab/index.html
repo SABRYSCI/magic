@@ -37,7 +37,7 @@ h1{margin:22px 0 4px;font-size:clamp(2rem,8vw,4.2rem);font-weight:900;line-heigh
 #menu p{margin:0 0 26px;color:var(--mut);font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;width:min(1180px,100%)}
 .card{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 12px 18px;border-radius:24px;text-decoration:none;color:#fff;background:linear-gradient(160deg,#0f1a3ee6,#070c1ee6);border:2px solid var(--bd);overflow:hidden;opacity:0;animation:fd .8s forwards;transition:transform .3s,border-color .3s,box-shadow .3s}
-.card:nth-child(1){animation-delay:.15s}.card:nth-child(2){animation-delay:.3s}.card:nth-child(3){animation-delay:.45s}.card:nth-child(4){animation-delay:.6s}.card:nth-child(5){animation-delay:.75s}.card:nth-child(6){animation-delay:.9s}.hl{animation:hl 2.4s ease-in-out infinite}@keyframes hl{0%,100%{transform:translate(-38px,-38px);opacity:1}25%{transform:translate(38px,-38px)}50%{transform:translate(38px,38px)}75%{transform:translate(-38px,38px)}}
+.card:nth-child(1){animation-delay:.15s}.card:nth-child(2){animation-delay:.3s}.card:nth-child(3){animation-delay:.45s}.card:nth-child(4){animation-delay:.6s}.card:nth-child(5){animation-delay:.75s}.card:nth-child(6){animation-delay:.9s}.card:nth-child(7){animation-delay:1.05s}.hl{animation:hl 2.4s ease-in-out infinite}@keyframes hl{0%,100%{transform:translate(-38px,-38px);opacity:1}25%{transform:translate(38px,-38px)}50%{transform:translate(38px,38px)}75%{transform:translate(-38px,38px)}}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,var(--c),transparent 65%);opacity:.18;transition:opacity .3s}
 .card:hover{transform:translateY(-10px) scale(1.04);border-color:var(--c);box-shadow:0 18px 44px #000a,0 0 34px var(--c)}
 .card:hover::before{opacity:.45}
@@ -71,7 +71,7 @@ body.leave .view{opacity:0;transform:scale(1.08);filter:blur(6px)}
   <span>قسم العلوم</span>
  </div>
  <h1>مختبر الأرض والكون<br>الافتراضي</h1>
- <p class="sub">ست تجارب تفاعلية تأخذك من عالم الذرات إلى باطن الأرض وأطراف المجموعة الشمسية</p>
+ <p class="sub">سبع تجارب تفاعلية تأخذك من عالم الذرات إلى باطن الأرض وأطراف المجموعة الشمسية</p>
  <div class="by"><small>إعداد</small><b>الفريق الإلكتروني بالمدرسة</b><small>تحت إشراف معلم العلوم</small><b>الأستاذ / صبري محمد حمد</b></div>
  <div class="row"><button id="enter">دخول ▶</button><a class="plat" href="../">🏠 العودة لمنصة سحر العلوم</a></div>
 </section>
@@ -123,6 +123,13 @@ body.leave .view{opacity:0;transform:scale(1.08);filter:blur(6px)}
    <rect class="sp hl" x="98" y="78" width="34" height="34" rx="6" fill="none" stroke="#fff" stroke-width="4"/>
    <g class="sp rot"><ellipse cx="100" cy="100" rx="92" ry="34" fill="none" stroke="#c084fc88" stroke-width="2" transform="rotate(-25 100 100)"/><circle cx="190" cy="100" r="6" fill="#e9d5ff" transform="rotate(-25 100 100)"/></g></svg>
    <h3>الجدول الدوري</h3><span>١١٨ عنصرًا بخصائصها وأنواعها</span><b class="go">دخول</b></a>
+
+  <a class="card" href="../earth-resources.html" style="--c:#7ddc5a"><svg viewBox="0 0 200 200">
+   <circle cx="100" cy="100" r="60" fill="#1d7fd6" stroke="#7fd8ff" stroke-width="2"/>
+   <g class="sp rot3"><path d="M70 78q18-16 32-2t-4 24-26 4-2-26zM112 110q20-8 28 8t-12 26-18-12zM66 120q14 0 18 14t-8 12q-12-8-10-26z" fill="#3fbf6a"/></g>
+   <g class="sp rot"><circle cx="100" cy="100" r="84" fill="none" stroke="#7ddc5a" stroke-width="7" stroke-dasharray="140 36" stroke-linecap="round"/><path d="M184 90l12 20h-24z" fill="#7ddc5a"/><path d="M16 110L4 90h24z" fill="#7ddc5a"/></g>
+   <g class="sp pl"><path d="M100 82c10 15 15 22 15 30a15 15 0 0 1-30 0c0-8 5-15 15-30z" fill="#e0f8ff" stroke="#36c4ff" stroke-width="3"/></g></svg>
+   <h3>حماية موارد الأرض</h3><span>تنقية المياه والطاقة البديلة والقواعد الثلاث</span><b class="go">دخول</b></a>
 
  </div>
  <div class="row"><a class="back" href="../">🏠 العودة لمنصة سحر العلوم</a><button class="back" id="back">↩ الصفحة التمهيدية</button></div>
