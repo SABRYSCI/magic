@@ -58,6 +58,7 @@ header{text-align:center;margin-bottom:30px;animation:down .8s ease both}
 .t-sci{--gc:#00f2fe;--gs:rgba(0,242,254,.35)}.t-math{--gc:#f093fb;--gs:rgba(240,147,251,.35)}
 .t-lab{--gc:#c4b5fd;--gs:rgba(167,139,250,.45)}
 .t-res{--gc:#86efac;--gs:rgba(134,239,172,.4)}
+.t-cos{--gc:#fcd34d;--gs:rgba(252,211,77,.45)}
 .lab-ic{position:relative;width:110px;height:110px;margin-bottom:6px}
 .lab-ic .pl{position:absolute;inset:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7dd3fc,#2563eb 55%,#1e3a8a);box-shadow:0 0 28px #60a5fa88;animation:float 4s ease-in-out infinite}
 .lab-ic .pl::after{content:"";position:absolute;left:22%;top:34%;width:30%;height:26%;border-radius:50% 40% 50% 40%;background:#4ade80;box-shadow:26px 20px 0 -4px #4ade80}
@@ -233,6 +234,7 @@ const CH={
   {i:"🫁",t:"الفصل 3: أجهزة الجسم (الهضم، التنفس، الإخراج)",b:[M("sci_g2_ch3_a","🚀 نموذج (أ)",S2+"Sci-Ch3A-G8/Sci-Ch3A-G8/story.html"),A("sci_g2_ch3_a_ans","💡 إجابة (أ)",D+"1aELVeMJzWay7tr9080deyWzEd24y7TqW/view?usp=drive_link"),M("sci_g2_ch3_b","🚀 نموذج (ب)",S2+"Sci-Ch3B-G8/Sci-Ch3B-G8/story.html"),A("sci_g2_ch3_b_ans","💡 إجابة (ب)",D+"1AB2FUNEAsZ4OsSUU3jXl2cttAq7lxnTi/view?usp=drive_link")]},
   {i:"🪐",t:"الفصل 4: استكشاف الفضاء",b:[M("sci_g2_ch4_a","🚀 ابدأ النموذج",S2+"Sci-Ch4A-G8/Sci-Ch4A-G8/story.html"),A("sci_g2_ch4_ans","💡 إجابة النموذج",D+"1yNyUPc_eOdly-_hM2OwvIuXvws5orCwU/view?usp=drive_link")]},
   {i:"🌡️",t:"الفصل 5: المادة (سلوك الموائع والحرارة)",b:[M("sci_g2_ch5_a","🚀 ابدأ النموذج",S2+"Sci-Ch5A-G8/Sci-Ch5A-G8/story.html"),A("sci_g2_ch5_ans","💡 إجابة النموذج",D+"17yAdCwMQRN_RrfNDA-BjTglyh4Gr4D6d/view?usp=drive_link")]},
+  {i:"🔭",t:"رحلة في الكون: المناظير والنجوم والمجرات",x:1,b:[X("sci_g2_cosmos","🚀 ابدأ الرحلة","cosmos-journey.html")]},
   {i:"🪐",t:"مختبر الأرض والكون الافتراضي",x:1,b:[X("sci_g2_lab","🚀 ادخل المختبر","lab/")]},
   {i:"📚",t:"ملزمة العلوم الشاملة - الفصل الأول",x:1,b:[X("sci_g2_booklet","📖 تصفح الملزمة",D+"1vFZjenzNMjVAcaZ78gavKFAzdge8BPo4/view?usp=sharing")]},
   {i:"🎮",t:"بوابة الأنشطة الإثرائية والألعاب العلمية",x:1,b:[X("sci_g2_activities","✨ ابدأ التحدي الآن","https://sabrysci.github.io/Science/")]},
@@ -284,7 +286,10 @@ function renderGrades(s){
  <div class="lab-ic"><div class="orb"></div><div class="pl"></div></div><div class="sic">🪐 🌋 🌊 🌗</div><h2>مختبر الأرض والكون الافتراضي</h2><p>٧ تجارب تفاعلية: النظام الشمسي • طبقات الأرض • المد والجزر • الكسوف والخسوف • المياه • الجدول الدوري • حماية موارد الأرض</p><span class="pill">ادخل المختبر ⬅️</span></div>
  <div class="giant t-res" role="button" tabindex="0" data-track-id="nav_sci_resources" data-track-cat="تصفح الأقسام" data-track-name="دخول درس حماية موارد الأرض" onclick="location.href='earth-resources.html'" onkeydown="if(event.key=='Enter')this.click()">
  <span class="lab-new">جديد</span>
- <div class="ic">🌍</div><div class="sic">💧 🌬️ ☀️ ♻️</div><h2>حماية موارد الأرض</h2><p>محطة تنقية المياه بالحركة • الطاقة البديلة • القواعد الثلاث • عرض كالشرائح وتدريب مع تغذية راجعة</p><span class="pill">ادخل الدرس ⬅️</span></div>`:"")+`</div>`;
+ <div class="ic">🌍</div><div class="sic">💧 🌬️ ☀️ ♻️</div><h2>حماية موارد الأرض</h2><p>محطة تنقية المياه بالحركة • الطاقة البديلة • القواعد الثلاث • عرض كالشرائح وتدريب مع تغذية راجعة</p><span class="pill">ادخل الدرس ⬅️</span></div>
+ <div class="giant t-cos" role="button" tabindex="0" data-track-id="nav_sci_cosmos" data-track-cat="تصفح الأقسام" data-track-name="دخول رحلة في الكون: المناظير والنجوم والمجرات" onclick="location.href='cosmos-journey.html'" onkeydown="if(event.key=='Enter')this.click()">
+ <span class="lab-new">جديد</span>
+ <div class="ic">🔭</div><div class="sic">⭐ 🌌 🪐 ☄️</div><h2>رحلة في الكون</h2><p>المناظير الفلكية • النجوم والأبراج • المجرات • مقارنات برسوم متحركة وتدريب بزر الإجابة واختبار شامل</p><span class="pill">ابدأ الرحلة ⬅️</span></div>`:"")+`</div>`;
 }
 // إخفاء/إظهار نماذج الإجابات (PDF) للعلوم - الحالة مشتركة لكل الأجهزة عبر Google Sheets
 // الافتراضي: مخفية. الحالة = (عدد مرات "إظهار") أكبر من (عدد مرات "إخفاء")
