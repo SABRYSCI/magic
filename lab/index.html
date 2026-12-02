@@ -37,7 +37,7 @@ h1{margin:22px 0 4px;font-size:clamp(2rem,8vw,4.2rem);font-weight:900;line-heigh
 #menu p{margin:0 0 26px;color:var(--mut);font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;width:min(1180px,100%)}
 .card{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 12px 18px;border-radius:24px;text-decoration:none;color:#fff;background:linear-gradient(160deg,#0f1a3ee6,#070c1ee6);border:2px solid var(--bd);overflow:hidden;opacity:0;animation:fd .8s forwards;transition:transform .3s,border-color .3s,box-shadow .3s}
-.card:nth-child(1){animation-delay:.15s}.card:nth-child(2){animation-delay:.3s}.card:nth-child(3){animation-delay:.45s}.card:nth-child(4){animation-delay:.6s}.card:nth-child(5){animation-delay:.75s}.card:nth-child(6){animation-delay:.9s}.card:nth-child(7){animation-delay:1.05s}.hl{animation:hl 2.4s ease-in-out infinite}@keyframes hl{0%,100%{transform:translate(-38px,-38px);opacity:1}25%{transform:translate(38px,-38px)}50%{transform:translate(38px,38px)}75%{transform:translate(-38px,38px)}}
+.card:nth-child(1){animation-delay:.15s}.card:nth-child(2){animation-delay:.3s}.card:nth-child(3){animation-delay:.45s}.card:nth-child(4){animation-delay:.6s}.card:nth-child(5){animation-delay:.75s}.card:nth-child(6){animation-delay:.9s}.card:nth-child(7){animation-delay:1.05s}.card:nth-child(8){animation-delay:1.2s}.hl{animation:hl 2.4s ease-in-out infinite}@keyframes hl{0%,100%{transform:translate(-38px,-38px);opacity:1}25%{transform:translate(38px,-38px)}50%{transform:translate(38px,38px)}75%{transform:translate(-38px,38px)}}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,var(--c),transparent 65%);opacity:.18;transition:opacity .3s}
 .card:hover{transform:translateY(-10px) scale(1.04);border-color:var(--c);box-shadow:0 18px 44px #000a,0 0 34px var(--c)}
 .card:hover::before{opacity:.45}
@@ -71,7 +71,7 @@ body.leave .view{opacity:0;transform:scale(1.08);filter:blur(6px)}
   <span>قسم العلوم</span>
  </div>
  <h1>مختبر الأرض والكون<br>الافتراضي</h1>
- <p class="sub">سبع تجارب تفاعلية تأخذك من عالم الذرات إلى باطن الأرض وأطراف المجموعة الشمسية</p>
+ <p class="sub">سبع تجارب تفاعلية ورحلة في الكون بعرض الشرائح، تأخذك من عالم الذرات إلى باطن الأرض وأطراف المجموعة الشمسية والمجرات</p>
  <div class="by"><small>إعداد</small><b>الفريق الإلكتروني بالمدرسة</b><small>تحت إشراف معلم العلوم</small><b>الأستاذ / صبري محمد حمد</b></div>
  <div class="row"><button id="enter">دخول ▶</button><a class="plat" href="../">🏠 العودة لمنصة سحر العلوم</a></div>
 </section>
@@ -130,6 +130,16 @@ body.leave .view{opacity:0;transform:scale(1.08);filter:blur(6px)}
    <g class="sp rot"><circle cx="100" cy="100" r="84" fill="none" stroke="#7ddc5a" stroke-width="7" stroke-dasharray="140 36" stroke-linecap="round"/><path d="M184 90l12 20h-24z" fill="#7ddc5a"/><path d="M16 110L4 90h24z" fill="#7ddc5a"/></g>
    <g class="sp pl"><path d="M100 82c10 15 15 22 15 30a15 15 0 0 1-30 0c0-8 5-15 15-30z" fill="#e0f8ff" stroke="#36c4ff" stroke-width="3"/></g></svg>
    <h3>حماية موارد الأرض</h3><span>تنقية المياه والطاقة البديلة والقواعد الثلاث</span><b class="go">دخول</b></a>
+
+  <a class="card" href="../cosmos-journey.html" style="--c:#8fb4ff"><svg viewBox="0 0 200 200">
+   <circle class="sp pl" cx="30" cy="32" r="2.5" fill="#fff"/><circle class="sp pl" cx="172" cy="26" r="2" fill="#fff"/><circle class="sp pl" cx="184" cy="120" r="2.5" fill="#ffe27a"/><circle class="sp pl" cx="22" cy="96" r="2" fill="#fff"/>
+   <g transform="translate(118 84) scale(.8) translate(-100 -100)"><g class="sp rot3"><circle cx="100" cy="100" r="92" fill="none"/>
+    <path d="M100 100C100 66 144 56 154 90S122 156 78 146 26 92 68 46" fill="none" stroke="#c4b5fd" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+    <path d="M100 100C100 66 144 56 154 90S122 156 78 146 26 92 68 46" fill="none" stroke="#8fb4ff" stroke-width="7" stroke-linecap="round" opacity=".85" transform="rotate(180 100 100)"/></g>
+    <circle class="sp pl" cx="100" cy="100" r="16" fill="#fff6c8"/><circle class="sp pl" cx="100" cy="100" r="26" fill="#fff6c840"/></g>
+   <g transform="rotate(-38 56 160)"><rect x="22" y="152" width="74" height="16" rx="5" fill="#dbe4ff"/><rect x="92" y="149" width="16" height="22" rx="4" fill="#8fb4ff"/><rect x="14" y="150" width="10" height="20" rx="3" fill="#6b7fb5"/></g>
+   <path d="M56 168L40 194M56 168L74 194M56 168V194" stroke="#9bb0dc" stroke-width="4" stroke-linecap="round"/></svg>
+   <h3>رحلة في الكون</h3><span>المناظير والنجوم والأبراج والمجرات (عرض شرائح)</span><b class="go">دخول</b></a>
 
  </div>
  <div class="row"><a class="back" href="../">🏠 العودة لمنصة سحر العلوم</a><button class="back" id="back">↩ الصفحة التمهيدية</button></div>

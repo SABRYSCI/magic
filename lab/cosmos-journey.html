@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحلة في الكون: المناظير والنجوم والمجرات | منصة سحر العلوم</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#030816;color:#fff;font-family:"Tajawal",Tahoma,"Segoe UI",sans-serif}
+#deck{--z:1;position:fixed;inset:0;font-size:calc(var(--z)*clamp(14px,min(1.9vw,3.3vh),42px));line-height:1.55;font-weight:700}
+.bgl{position:fixed;inset:0;opacity:0;transition:opacity 1.3s;z-index:0}
+.bgl.on{opacity:1}
+.bgl.tt{background:radial-gradient(ellipse at 75% 30%,#7c3aedaa,transparent 55%),radial-gradient(ellipse at 15% 85%,#0ea5e988,transparent 50%),linear-gradient(160deg,#0a1650,#030816 75%)}
+.bgl.tel{background:radial-gradient(ellipse at 85% 8%,#1d4ed8bb,transparent 55%),radial-gradient(ellipse at 8% 92%,#0ea5e977,transparent 50%),linear-gradient(160deg,#071a4a,#030816 72%)}
+.bgl.star{background:radial-gradient(ellipse at 12% 12%,#7c3aed99,transparent 55%),radial-gradient(ellipse at 92% 88%,#db277788,transparent 52%),linear-gradient(160deg,#1a0b3d,#050514 75%)}
+.bgl.gal{background:radial-gradient(ellipse at 88% 18%,#0d948899,transparent 55%),radial-gradient(ellipse at 8% 82%,#6d28d9aa,transparent 52%),linear-gradient(160deg,#07202e,#05030f 75%)}
+.bgl.cmp{background:radial-gradient(ellipse at 85% 12%,#f59e0b66,transparent 55%),radial-gradient(ellipse at 10% 88%,#e11d4877,transparent 52%),linear-gradient(160deg,#2a1305,#08040a 75%)}
+.bgl.ex{background:radial-gradient(ellipse at 85% 15%,#10b98166,transparent 55%),radial-gradient(ellipse at 10% 85%,#2563eb77,transparent 52%),linear-gradient(160deg,#04251f,#030816 75%)}
+#sf{position:fixed;inset:0;z-index:1;pointer-events:none}
+#slides{position:absolute;inset:0 0 62px 0;z-index:2}
+.slide{position:absolute;inset:0;padding:14px 3.5% 10px;display:none;flex-direction:column;overflow-y:auto;overflow-x:hidden}
+.slide.on{display:flex;animation:sin .55s ease}
+@keyframes sin{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.hd{display:flex;align-items:center;gap:.7em;flex-wrap:wrap;margin-bottom:.3em}
+.chip{background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:.05em .8em;font-size:.6em;backdrop-filter:blur(6px)}
+h2.t{margin:0;font-size:2em;font-weight:900;line-height:1.25;background:linear-gradient(90deg,#fff,#a5d8ff 70%,#ffd37a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.body{flex:1 0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:1.1em;align-items:center;align-content:center}
+.body.one{grid-template-columns:1fr}
+@media(max-width:900px){.body{grid-template-columns:1fr}}
+.viz{background:#06102a99;border:1px solid #ffffff2a;border-radius:1em;padding:.4em;backdrop-filter:blur(4px);box-shadow:0 .5em 2em #0008}
+.viz svg{display:block;width:100%;height:auto;max-height:54vh}
+.big{font-size:1.2em;font-weight:800;margin:.1em 0 .5em;line-height:1.65}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:.45em}
+.pts li{display:flex;gap:.6em;align-items:flex-start;background:#ffffff14;border:1px solid #ffffff22;border-radius:.8em;padding:.35em .8em;font-size:.95em}
+.pts i{font-style:normal;font-size:1.2em}
+.pts b{color:#ffd37a}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.7em}
+@media(max-width:900px){.grid3,.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+.card{background:#ffffff14;border:1px solid #ffffff2a;border-radius:1em;padding:.5em .9em}
+.card h3{margin:0 0 .15em;font-size:1.05em;font-weight:900;color:#ffd37a}
+.card p{margin:0;font-size:.88em;font-weight:700}
+.card svg{display:block;width:100%;height:auto;max-height:24vh}
+.btn{font:inherit;font-weight:800;font-size:.8em;border:1px solid #ffffff55;background:#ffffff1f;color:#fff;border-radius:.8em;padding:.25em 1em;cursor:pointer;margin:.15em}
+.btn:hover{background:#ffffff38}
+.btn[aria-pressed=true],.btn.on{background:#3b82f6;border-color:#93c5fd}
+.btn.go{background:linear-gradient(90deg,#f59e0b,#ef4444);border:0;font-size:1em;padding:.35em 1.4em}
+.sim{display:flex;flex-wrap:wrap;gap:.2em;margin:.3em 0}
+.qa{background:#ffffff14;border:1px solid #ffffff2a;border-radius:1em;padding:.5em .9em;margin:.45em 0}
+.qa .q{font-size:1.12em;font-weight:900}
+.an{margin-top:.4em;padding:.4em .8em;border-right:.3em solid #34d399;background:#10b98122;border-radius:.5em}
+[hidden]{display:none!important}
+.ray{stroke:#ffb347;stroke-width:3;fill:none;stroke-dasharray:10 7;animation:fl 1s linear infinite}
+.paused .ray{animation-play-state:paused}
+@keyframes fl{to{stroke-dashoffset:-17}}
+@media (prefers-reduced-motion:reduce){.ray{animation:none}}
+.lbl{fill:#fff;font-size:17px;font-weight:800;text-anchor:middle;font-family:inherit}
+.part{fill:none;stroke:#9fc0ff;stroke-width:3}
+.solid{fill:#9fc0ff;stroke:#9fc0ff}
+.tx{fill:#fff;font-family:inherit;font-weight:800;text-anchor:middle}
+.row{display:grid;grid-template-columns:9em 1fr 3em;gap:.6em;align-items:center;margin:.35em 0}
+.track{height:.9em;border-radius:9px;background:#ffffff26;overflow:hidden}
+.fill{height:100%;border-radius:9px;transition:width .8s}
+.dots{color:#34d399;letter-spacing:2px}.dots i{color:#ffffff44;font-style:normal}
+.mrow{display:flex;justify-content:space-between;font-size:.85em;padding:.1em .3em}
+table.tb{width:100%;border-collapse:collapse;font-size:.85em;background:#06102a99;border-radius:.8em;overflow:hidden}
+.tb th{background:#2563eb;padding:.35em .7em;text-align:right}
+.tb td{padding:.35em .7em;border-top:1px solid #ffffff2a;text-align:right;vertical-align:top}
+.tb td:first-child{color:#ffd37a;width:20%}
+select,input{font:inherit;font-weight:700;padding:.3em .6em;border-radius:.6em;border:2px solid #ffffff44;background:#0a1330;color:#fff;width:100%;margin:.2em 0}
+.win{border:2px solid #34d399;border-radius:1em;padding:.5em .9em;margin-top:.6em;background:#10b98122}
+.ttl{flex:1;display:grid;grid-template-columns:1.1fr .9fr;gap:1em;align-items:center}
+@media(max-width:900px){.ttl{grid-template-columns:1fr}}
+.ttl h1{font-size:3.3em;margin:.1em 0;font-weight:900;line-height:1.2;background:linear-gradient(90deg,#fff,#7dd3fc,#ffd37a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ttl .sub{font-size:1.5em;margin:.2em 0 .8em}
+.ttl .hint{font-size:.75em;opacity:.8;font-weight:500}
+.mcard{cursor:pointer;text-align:center;font:inherit;color:#fff;transition:transform .2s,background .2s}
+.mcard:hover{transform:translateY(-4px) scale(1.02);background:#ffffff28}
+.mcard .em{font-size:2.2em;display:block}
+.mcard h3{font-size:1.3em;margin:.1em 0}
+.zs path{transition:filter .3s}.zs:hover path{filter:brightness(1.3)}
+.zs.on path{stroke-width:6;filter:brightness(1.35)}
+.zt{fill:#fff;font-size:22px;font-weight:800;text-anchor:middle;dominant-baseline:middle;pointer-events:none;font-family:inherit}
+.zg{fill:#fff;font-size:30px;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.tw{animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.5}to{opacity:1}}
+.dr{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 3s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.prog{height:.5em;background:#ffffff26;border-radius:6px;overflow:hidden;margin:.3em 0}.prog i{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#34d399)}
+.qt{font-size:1.5em;font-weight:900;line-height:1.6;margin:.2em 0 .5em}
+.opt{display:block;width:100%;text-align:right;margin:.35em 0;font:inherit;font-weight:800;padding:.4em .9em;border-radius:.8em;border:2px solid #ffffff44;background:#ffffff14;color:#fff;cursor:pointer}
+.opt:hover{background:#ffffff2a}
+#ctl{position:fixed;left:0;right:0;bottom:0;height:62px;z-index:10;display:flex;align-items:center;gap:8px;padding:0 12px;background:#050a1cdd;backdrop-filter:blur(10px);border-top:1px solid #ffffff2a;font-size:16px;font-weight:800}
+#ctl button{font:inherit;font-weight:800;min-width:46px;height:42px;padding:0 14px;border-radius:12px;border:1px solid #ffffff44;background:#ffffff1a;color:#fff;cursor:pointer}
+#ctl button:hover{background:#ffffff35}
+#ctl .nx{background:linear-gradient(90deg,#2563eb,#7c3aed);border:0}
+#ctl .sp{flex:1}
+#pg{position:absolute;top:-4px;right:0;height:4px;background:linear-gradient(90deg,#f59e0b,#ef4444);width:0;transition:width .4s}
+#cnt{min-width:64px;text-align:center}
+#idx{position:fixed;top:0;right:0;bottom:62px;width:min(430px,92vw);background:#050a1cf2;z-index:11;overflow:auto;padding:14px;border-left:1px solid #ffffff33;font-size:17px}
+#idx h4{margin:.8em 0 .3em;color:#ffd37a}
+#idx button{display:block;width:100%;text-align:right;font:inherit;font-weight:700;background:#ffffff12;color:#fff;border:1px solid #ffffff22;border-radius:10px;padding:6px 10px;margin:4px 0;cursor:pointer}
+#idx button.cur{background:#2563eb}
+
+#deck .slide{padding-left:max(3.5%,32px)}
+#deck.dock-on .slide{padding-left:98px}
+#sd{position:fixed;left:0;top:50%;transform:translate(-67px,-50%);transition:transform .35s ease;z-index:9;direction:ltr}
+#sd.open{transform:translate(0,-50%)}
+#dk{width:66px;display:flex;flex-direction:column;gap:6px;padding:8px 6px;background:#050a1ce6;backdrop-filter:blur(10px);border:1px solid #ffffff33;border-left:0;border-radius:0 18px 18px 0;transition:opacity .4s}
+#sd.idle #dk{opacity:.3}
+#dk button{font:inherit;color:#fff;background:#ffffff1a;border:1px solid #ffffff3a;border-radius:12px;min-height:52px;padding:2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;direction:rtl}
+#dk button:hover{background:#ffffff38}
+#dk button b{font-size:21px}#dk button small{font-size:10.5px;font-weight:800}
+#dk #dn{background:linear-gradient(135deg,#2563eb,#7c3aed);border:0}
+#dk #dhm{background:#0ea5e955}#dk #dl{background:#a78bfa55}
+#dh{position:absolute;left:100%;top:50%;transform:translateY(-50%);width:28px;height:70px;border:1px solid #ffffff44;border-left:0;border-radius:0 14px 14px 0;background:#050a1ce6;color:#fff;font-size:22px;cursor:pointer;padding:0}
+@media(max-height:520px){#dk button{min-height:40px}#dk button small{display:none}#dk{width:48px}#sd{transform:translate(-49px,-50%)}#deck.dock-on .slide{padding-left:78px}}
+@media(max-width:700px){#ctl .tl{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gCore"><stop offset="0" stop-color="#fff7d6"/><stop offset=".35" stop-color="#ffd27a" stop-opacity=".8"/><stop offset="1" stop-color="#ff9d3c" stop-opacity="0"/></radialGradient>
+<radialGradient id="gSunG"><stop offset="0" stop-color="#ffe08a"/><stop offset=".4" stop-color="#ffb52e" stop-opacity=".55"/><stop offset="1" stop-color="#ff9d00" stop-opacity="0"/></radialGradient>
+<radialGradient id="gR" cx=".35" cy=".35"><stop offset="0" stop-color="#ffb199"/><stop offset=".6" stop-color="#ef4423"/><stop offset="1" stop-color="#8a1c0e"/></radialGradient>
+<radialGradient id="gY" cx=".35" cy=".35"><stop offset="0" stop-color="#fff6b8"/><stop offset=".6" stop-color="#ffc928"/><stop offset="1" stop-color="#c77d00"/></radialGradient>
+<radialGradient id="gB" cx=".35" cy=".35"><stop offset="0" stop-color="#e0f0ff"/><stop offset=".6" stop-color="#4e9bff"/><stop offset="1" stop-color="#1b3fb8"/></radialGradient>
+<radialGradient id="gE" cx=".35" cy=".35"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#1d5fb0"/></radialGradient>
+<radialGradient id="gPk"><stop offset="0" stop-color="#ff9ec4" stop-opacity=".8"/><stop offset="1" stop-color="#ff9ec4" stop-opacity="0"/></radialGradient>
+<radialGradient id="gBl"><stop offset="0" stop-color="#9ec5ff" stop-opacity=".6"/><stop offset="1" stop-color="#9ec5ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="gT" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ef4423"/><stop offset=".5" stop-color="#ffc928"/><stop offset="1" stop-color="#4e9bff"/></linearGradient>
+<linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8cf0"/><stop offset="1" stop-color="#bfe3ff"/></linearGradient>
+<linearGradient id="skyN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02061a"/><stop offset="1" stop-color="#1b2a63"/></linearGradient>
+</defs></svg>
+<div id="deck" data-th="tt">
+<div class="bgl tt on" data-t="tt"></div><div class="bgl tel" data-t="tel"></div><div class="bgl star" data-t="star"></div><div class="bgl gal" data-t="gal"></div><div class="bgl cmp" data-t="cmp"></div><div class="bgl ex" data-t="ex"></div>
+<canvas id="sf"></canvas>
+<div id="slides"></div>
+<div id="sd"><div id="dk">
+<button id="dn" type="button" aria-label="الشريحة التالية"><b>◀</b><small>التالي</small></button>
+<button id="dp" type="button" aria-label="الشريحة السابقة"><b>▶</b><small>السابق</small></button>
+<button id="dm" type="button" aria-label="قائمة الشرائح"><b>☰</b><small>القائمة</small></button>
+<button id="dhm" type="button" aria-label="العودة إلى منصة سحر العلوم"><b>🏠</b><small>المنصة</small></button>
+<button id="dl" type="button" aria-label="العودة إلى مختبر العلوم"><b>🔬</b><small>المختبر</small></button>
+</div><button id="dh" type="button" aria-label="إظهار أو إخفاء أزرار التنقل الجانبية">‹</button></div>
+<div id="idx" hidden></div>
+<div id="ctl"><div id="pg"></div>
+<button id="bh" type="button" aria-label="العودة إلى منصة سحر العلوم">🏠<span class="tl"> المنصة</span></button>
+<button id="bl" type="button" aria-label="العودة إلى مختبر العلوم">🔬<span class="tl"> المختبر</span></button>
+<button id="bp" type="button" aria-label="السابق">▶ السابق</button>
+<button id="bn" class="nx" type="button" aria-label="التالي">التالي ◀</button>
+<span id="cnt">1 / 1</span><span class="sp"></span>
+<button id="bm" type="button" aria-label="القائمة">☰ القائمة</button>
+<button id="bz2" type="button" aria-label="تصغير الخط">A−</button><span id="zv">100%</span><button id="bz1" type="button" aria-label="تكبير الخط">A+</button>
+<button id="bf" type="button" aria-label="شاشة كاملة">⛶</button>
+</div>
+</div>
+
+<script>
+(function(){
+/* ============ خلفية النجوم ============ */
+(function(){var c=document.getElementById('sf'),x=c.getContext('2d'),W,H,st=[],sh=null,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight;st=[];var n=Math.min(220,W*H/6000);for(var i=0;i<n;i++)st.push([Math.random()*W,Math.random()*H,Math.random()*1.4+.4,Math.random()*6.28,Math.random()*.02+.005])}
+rs();addEventListener('resize',rs);
+function f(){x.clearRect(0,0,W,H);for(var i=0;i<st.length;i++){var s=st[i];s[3]+=s[4];x.globalAlpha=.35+.65*Math.abs(Math.sin(s[3]));x.fillStyle='#fff';x.fillRect(s[0],s[1],s[2],s[2])}
+x.globalAlpha=1;
+if(!rm){if(!sh&&Math.random()<.004)sh=[Math.random()*W,Math.random()*H*.4,0];
+if(sh){sh[0]-=14;sh[1]+=7;sh[2]++;x.strokeStyle='rgba(255,255,255,'+Math.max(0,1-sh[2]/40)+')';x.lineWidth=2;x.beginPath();x.moveTo(sh[0],sh[1]);x.lineTo(sh[0]+60,sh[1]-30);x.stroke();if(sh[2]>40)sh=null}
+requestAnimationFrame(f)}}
+f()})();
+
+/* ============ أدوات الرسم ============ */
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function dot(x,y,r,c,o){return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+c+'" opacity="'+o.toFixed(2)+'"/>'}
+function gal(o){var r=rng(o.seed||7),s='',R=o.R,r0=o.bar||R*.07,a0=o.a0||0,n=o.n||150,sp=R*(o.sp||.13),i,k,t,rad,ang,x,y,col;
+s+='<circle cx="'+o.cx+'" cy="'+o.cy+'" r="'+(R*.42)+'" fill="url(#gCore)" opacity=".9"/>';
+if(o.bar){for(i=0;i<110;i++){t=r()*2-1;x=o.cx+t*o.bar*Math.cos(a0)+(r()-.5)*R*.08;y=o.cy+t*o.bar*Math.sin(a0)+(r()-.5)*R*.08;s+=dot(x,y,r()*1.4+.7,'#ffe3a8',.9)}}
+for(k=0;k<o.arms;k++)for(i=0;i<n;i++){t=Math.pow(r(),.85);rad=r0+(R-r0)*t;ang=a0+k*6.2832/o.arms+o.tw*t;x=o.cx+rad*Math.cos(ang)+(r()-.5)*sp*(.4+t);y=o.cy+rad*Math.sin(ang)+(r()-.5)*sp*(.4+t);col=t<.35?'#ffe7b0':t<.7?'#cfe0ff':'#8fb6ff';s+=dot(x,y,r()*1.7+.6,col,.5+.5*r())}
+return s}
+function armPt(o,k,t,extra){var r0=o.bar||o.R*.07,rad=r0+(o.R-r0)*t+(extra||0),ang=(o.a0||0)+k*6.2832/o.arms+o.tw*t;return[o.cx+rad*Math.cos(ang),o.cy+rad*Math.sin(ang)]}
+function ell(o){var r=rng(o.seed||3),R=o.R,s='<g transform="rotate(-20 '+o.cx+' '+o.cy+')"><ellipse cx="'+o.cx+'" cy="'+o.cy+'" rx="'+R+'" ry="'+(R*.62)+'" fill="url(#gCore)" opacity=".85"/>',i,g1,g2;
+for(i=0;i<380;i++){g1=(r()+r()+r()-1.5);g2=(r()+r()+r()-1.5);s+=dot(o.cx+g1*R*.62,o.cy+g2*R*.4,r()*1.6+.5,'#ffdca0',.4+.6*r())}
+return s+'</g>'}
+function irr(o){var r=rng(o.seed||11),R=o.R,s='',c=[],i,j,x,y;
+for(i=0;i<6;i++)c.push([o.cx+(r()-.5)*R*1.3,o.cy+(r()-.5)*R*1.1,R*(.25+r()*.25)]);
+c.forEach(function(q,i){s+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+q[2].toFixed(1)+'" fill="url(#'+(i%2?'gBl':'gPk')+')"/>';for(j=0;j<45;j++){x=q[0]+(r()+r()+r()-1.5)*q[2]*.9;y=q[1]+(r()+r()+r()-1.5)*q[2]*.9;s+=dot(x,y,r()*1.7+.5,i%3==0?'#ffb3d1':'#cfe0ff',.5+.5*r())}});
+return s}
+function rot(g,cx,cy,dur){return '<g><animateTransform attributeName="transform" type="rotate" from="0 '+cx+' '+cy+'" to="360 '+cx+' '+cy+'" dur="'+dur+'s" repeatCount="indefinite"/>'+g+'</g>'}
+function bgStars(n,w,h,seed){var r=rng(seed||5),s='',i;for(i=0;i<n;i++)s+='<circle class="tw" style="animation-delay:'+(r()*3).toFixed(1)+'s" cx="'+(r()*w).toFixed(0)+'" cy="'+(r()*h).toFixed(0)+'" r="'+(r()*1.4+.5).toFixed(1)+'" fill="#fff"/>';return s}
+function star5(x,y,r){return '<circle class="tw" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*2.4)+'" fill="url(#gSunG)" opacity=".5"/>'}
+
+/* ============ بيانات المناظير ============ */
+var T={
+r:{n:"المنظار الكاسر",p:"انكسار الضوء",c:"عدسات محدبة",h:"يخترق الضوء العدسة الشيئية فينكسر ويتجمع ليكوّن صورة، ثم تكبّرها العدسة العينية.",f:"يوفر صورًا حادة وواضحة.",l:"العدسة الكبيرة ثقيلة وتتشوه وتمتص بعض الضوء، لذا يبقى حجمه محدودًا.",col:"#f59e0b",v:"يعمل ليلًا فقط وفي الجو الصافي، وحجمه محدود، فهو أقل الأنواع قدرة.",rank:1},
+f:{n:"المنظار العاكس",p:"انعكاس الضوء",c:"مرايا مقعرة",h:"يصطدم الضوء بمرآة مقعرة فينعكس، ثم تعكسه مرآة مستوية نحو العدسة العينية لتكوين صورة.",f:"يمكن بناؤه بأحجام ضخمة جدًا لجمع كمية أكبر من الضوء.",l:"ما زال يتأثر بالغلاف الجوي ولا يعمل نهارًا.",col:"#3b82f6",v:"أفضل من الكاسر، لأن المرآة الكبيرة أخف وأسهل صناعة من العدسة الكبيرة، فيجمع ضوءًا أكثر.",rank:2},
+o:{n:"المنظار الراديوي",p:"تجميع موجات الراديو",c:"طبق مقعر ضخم (لاقط)",h:"يستقبل الطبق موجات الراديو القادمة من الفضاء ويعكسها نحو اللاقط.",f:"يعمل 24 ساعة وفي معظم الظروف الجوية، ولا يتأثر بالغلاف الجوي.",l:"صوره تحتاج إلى معالجة بالحاسوب لتتحول إلى شكل نراه.",col:"#10b981",v:"الأفضل على الإطلاق، لأنه يعمل ليلًا ونهارًا وفي معظم الظروف الجوية.",rank:4},
+h:{n:"تلسكوب هابل الفضائي",p:"انعكاس الضوء (منظار عاكس)",c:"مرآة رئيسية مقعرة في مدار حول الأرض",h:"يدور حول الأرض فوق الغلاف الجوي، فيصله ضوء النجوم مباشرة دون أن يتشوه.",f:"يتجنب تأثير الغلاف الجوي السلبي من غيوم واضطراب وغبار، فتأتي صوره شديدة الوضوح.",l:"مكلف جدًا، ويصعب إصلاحه لأنه في الفضاء.",col:"#a855f7",v:"يتفوق على المناظير الأرضية الضوئية لأنه خارج الغلاف الجوي.",rank:3}
+};
+var ORD=["r","f","o","h"];
+var SV={
+r:'<rect x="130" y="95" width="330" height="70" rx="6" class="part"/><ellipse cx="135" cy="130" rx="9" ry="38" class="solid"/><rect x="455" y="118" width="30" height="24" class="solid"/><path class="ray" d="M20 100H135L430 130"/><path class="ray" d="M20 130H135L430 130"/><path class="ray" d="M20 160H135L430 130"/><path class="ray" d="M430 130L480 120M430 130L480 140"/><text class="lbl" x="150" y="215">عدسة شيئية محدبة</text><text class="lbl" x="470" y="190">عدسة عينية</text>',
+f:'<rect x="130" y="85" width="340" height="90" rx="6" class="part"/><path d="M470 80Q455 130 470 180" class="part" style="stroke-width:7"/><path d="M270 150L300 112" class="part" style="stroke-width:6"/><rect x="278" y="60" width="26" height="20" class="solid"/><path class="ray" d="M20 100H462L285 132"/><path class="ray" d="M20 130H462L285 132"/><path class="ray" d="M20 160H462L285 132"/><path class="ray" d="M285 132L291 82"/><text class="lbl" x="430" y="220">مرآة مقعرة</text><text class="lbl" x="215" y="220">مرآة مستوية</text><text class="lbl" x="291" y="46">عدسة عينية</text>',
+o:'<path d="M200 60Q300 230 400 60" class="part" style="stroke-width:6"/><path d="M300 145V235M255 235H345" class="part"/><rect x="290" y="88" width="20" height="14" class="solid"/><path class="ray" d="M230 10V103L300 95"/><path class="ray" d="M300 10V145L300 102"/><path class="ray" d="M370 10V103L300 95"/><text class="lbl" x="500" y="40">موجات راديو</text><text class="lbl" x="350" y="82">لاقط</text><text class="lbl" x="495" y="150">طبق مقعر ضخم</text>',
+h:'<path d="M0 235Q300 150 600 235V260H0Z" fill="#9fc0ff" opacity=".3"/><text class="lbl" x="90" y="250">الغلاف الجوي</text><rect x="278" y="85" width="44" height="34" rx="5" class="solid"/><rect x="215" y="95" width="55" height="14" class="solid"/><rect x="330" y="95" width="55" height="14" class="solid"/><path class="ray" d="M240 5L290 82"/><path class="ray" d="M300 5V82"/><path class="ray" d="M360 5L310 82"/><text class="lbl" x="490" y="40">ضوء النجوم بلا تشويش</text><text class="lbl" x="450" y="150">هابل في المدار</text>'
+};
+var ICON={r:'<ellipse cx="30" cy="30" rx="6" ry="22" class="solid"/><rect x="36" y="18" width="70" height="24" rx="4" class="part"/>',f:'<path d="M18 8Q4 30 18 52" class="part" style="stroke-width:6"/><rect x="18" y="14" width="88" height="32" rx="4" class="part"/>',o:'<path d="M20 8Q64 70 108 8" class="part" style="stroke-width:5"/><path d="M64 36V56" class="part"/>',h:'<rect x="46" y="20" width="28" height="22" rx="4" class="solid"/><rect x="8" y="26" width="34" height="10" class="solid"/><rect x="78" y="26" width="34" height="10" class="solid"/>'};
+
+/* ============ الشرائح ============ */
+var S=[];
+function add(k,sec,th,t,h,i,cls){S.push({k:k,sec:sec,th:th,t:t,h:h,i:i,cls:cls||''})}
+function idx(k){for(var i=0;i<S.length;i++)if(S[i].k===k)return i;return 0}
+function prac(items){return '<div>'+items.map(function(x,i){return '<div class="qa"><div class="q">'+(i+1)+') '+x[0]+'</div><button class="btn rv" type="button">أظهر الإجابة</button><div class="an" hidden>'+x[1]+'</div></div>'}).join('')+'<div style="text-align:center;margin-top:.4em"><button class="btn" data-act="all" type="button">إظهار كل الإجابات</button></div></div>'}
+function pts(a){return '<ul class="pts">'+a.map(function(x){return '<li><i>'+x[0]+'</i><span>'+x[1]+'</span></li>'}).join('')+'</ul>'}
+
+/* --- العنوان والقائمة --- */
+S.push({k:'title',sec:'',th:'tt',raw:1,h:'<div class="ttl"><div><span class="chip" style="font-size:.7em">منصة سحر العلوم • عرض تعليمي تفاعلي</span><h1>رحلة في الكون</h1><p class="sub">المناظير الفلكية • النجوم • المجرات</p><p class="big">شاهد، قارن، جرّب، ثم اختبر نفسك.</p><button class="btn go" data-go="menu" type="button">ابدأ الرحلة ◀</button><p class="hint">تنقّل بالأسهم أو بالأزرار بالأسفل • A+ و A− لتكبير الخط • F للشاشة الكاملة • M للقائمة</p></div><div class="viz" style="background:transparent;border:0;box-shadow:none"><svg viewBox="0 0 400 400">'+rot(gal({cx:200,cy:200,R:185,arms:3,tw:3.4,n:170,seed:21}),200,200,90)+'</svg></div></div>'});
+add('menu','خريطة الرحلة','tt','خريطة الرحلة','<div class="grid3" style="grid-column:1/-1"><button class="card mcard" data-go="eye" type="button"><span class="em">🔭</span><h3>المناظير الفلكية</h3><p>كاسر • عاكس • راديوي • هابل</p></button><button class="card mcard" data-go="day" type="button"><span class="em">⭐</span><h3>النجوم والكوكبات</h3><p>الأبراج • الاتجاهات • الألوان • الأحجام</p></button><button class="card mcard" data-go="gal" type="button"><span class="em">🌌</span><h3>المجرات</h3><p>حلزونية • إهليلجية • غير منتظمة</p></button><button class="card mcard" data-go="ctel" type="button"><span class="em">⚖️</span><h3>المقارنات</h3><p>رسوم توضح الفروق</p></button><button class="card mcard" data-go="exam" type="button"><span class="em">🏆</span><h3>الاختبار الشامل</h3><p>20 سؤالًا ولوحة الفائزين</p></button><button class="card mcard" data-go="end" type="button"><span class="em">📌</span><h3>الخلاصة</h3><p>أهم ما تعلمناه</p></button></div>',null,'one');
+
+/* --- المناظير --- */
+var D={n:{b:"العين المجردة",cap:"الجرم البعيد يظهر نقطة صغيرة خافتة، ولا نرى أي تفاصيل."},
+r:{b:"المنظار الكاسر",cap:"تكبير جيد وصورة حادة، لكن العدسة الصغيرة تجمع ضوءًا قليلًا فيبدو الجرم خافتًا. يعمل في الليل الصافي فقط.",m:[2,3,2,2]},
+f:{b:"المنظار العاكس",cap:"المرآة الكبيرة تجمع ضوءًا أكثر، فيظهر الجرم أكبر وأسطع وتظهر تفاصيل أكثر. لكن هواء الأرض ما زال يهزّ الصورة قليلًا.",m:[3,3,4,2]},
+h:{b:"تلسكوب هابل الفضائي",cap:"فوق الغلاف الجوي لا غيوم ولا اهتزاز، فالصورة ثابتة وشديدة الوضوح.",m:[4,5,5,4]},
+o:{b:"المنظار الراديوي",cap:"لا يلتقط الضوء بل موجات الراديو، فيعمل نهارًا وليلًا وفي الغيوم، ثم يحوّل الإشارة إلى صورة بألوان صناعية.",m:[5,4,5,5]}};
+var DO=["n","r","f","h","o"],ML=["التكبير","وضوح الصورة","كمية ما يجمعه","ساعات العمل"];
+add('eye','المناظير الفلكية','tel','ماذا يرى الراصد؟','<div class="viz" style="text-align:center"><canvas id="eye" width="320" height="320" style="width:min(100%,52vh);aspect-ratio:1" role="img" aria-label="ما يراه الراصد عند النظر إلى كوكب بعيد"></canvas></div><div><p class="note" style="margin:0;font-size:.8em;opacity:.85">اختر أداة المراقبة وانظر إلى كوكب بعيد:</p><div class="sim" id="modes"></div><p class="big" id="ec"></p><div id="mt"></div></div>',initEye);
+function initEye(el){
+var cv=el.querySelector('#eye'),g=cv.getContext('2d'),mode='n',alive=true,ST=[],NS={n:10,r:25,f:70,h:120,o:0},i;
+for(i=0;i<120;i++)ST.push([Math.random()*320,Math.random()*320,.6+Math.random()*1.2,Math.random()]);
+function planet(R,jt,t,fr,det){var jx=jt*Math.sin(t*9),jy=jt*Math.cos(t*7);g.save();g.translate(160+jx,160+jy);g.rotate(-.35);
+function ring(a,b,w,c){g.lineWidth=w;g.strokeStyle=c;g.beginPath();g.ellipse(0,0,R*2,R*.55,0,a,b);g.stroke()}
+ring(Math.PI,6.283,R*.28,"rgba(220,190,120,.85)");if(det>1)ring(Math.PI,6.283,R*.035,"rgba(0,0,0,.8)");
+if(fr){g.lineWidth=1.5;g.strokeStyle="rgba(255,60,60,.55)";g.beginPath();g.arc(-1.5,0,R,0,6.3);g.stroke();g.strokeStyle="rgba(60,120,255,.55)";g.beginPath();g.arc(1.5,0,R,0,6.3);g.stroke()}
+var gr=g.createRadialGradient(-R*.3,-R*.3,R*.1,0,0,R);gr.addColorStop(0,"#f6e4b4");gr.addColorStop(1,"#a8793c");g.fillStyle=gr;g.beginPath();g.arc(0,0,R,0,6.3);g.fill();
+if(det){g.save();g.clip();g.fillStyle="rgba(110,70,30,.28)";for(var k=-3;k<=3;k++)g.fillRect(-R,k*R/3.4,2*R,R/(det>1?9:6));g.restore()}
+ring(0,Math.PI,R*.28,"rgba(220,190,120,.95)");if(det>1)ring(0,Math.PI,R*.035,"rgba(0,0,0,.8)");g.restore()}
+function radio(t){g.globalCompositeOperation="lighter";
+[[98,150,62],[222,170,62]].forEach(function(l,i){var r=l[2]*(1+.03*Math.sin(t*2+i)),gg=g.createRadialGradient(l[0],l[1],0,l[0],l[1],r);gg.addColorStop(0,"rgba(255,90,40,.95)");gg.addColorStop(.5,"rgba(200,40,160,.55)");gg.addColorStop(1,"rgba(60,20,160,0)");g.fillStyle=gg;g.fillRect(0,0,320,320);g.strokeStyle="rgba(80,255,220,.5)";g.lineWidth=1.5;g.beginPath();g.arc(l[0],l[1],r*.75,0,6.3);g.stroke();g.beginPath();g.arc(l[0],l[1],r*.45,0,6.3);g.stroke()});
+var gg=g.createRadialGradient(160,160,0,160,160,22);gg.addColorStop(0,"rgba(255,255,200,1)");gg.addColorStop(1,"rgba(255,160,40,0)");g.fillStyle=gg;g.fillRect(0,0,320,320);
+g.strokeStyle="rgba(255,200,120,.45)";g.lineWidth=5;g.beginPath();g.moveTo(100,152);g.lineTo(222,168);g.stroke();g.globalCompositeOperation="source-over"}
+function draw(t){var m=mode;g.clearRect(0,0,320,320);g.save();g.beginPath();g.arc(160,160,158,0,6.3);g.clip();
+g.fillStyle=m=="o"?"#140826":m=="h"?"#000":"#050a18";g.fillRect(0,0,320,320);
+for(var i=0;i<NS[m];i++){var s=ST[i],tw=m=="h"?1:.7+.3*Math.sin(t*3+i);g.fillStyle="rgba(255,255,255,"+(.3+.7*s[3])*tw+")";g.fillRect(s[0],s[1],s[2],s[2])}
+if(m=="n"){g.fillStyle="rgba(255,235,180,"+(.6+.3*Math.sin(t*4))+")";g.fillRect(159,159,2,2)}
+if(m=="r"){g.globalAlpha=.75;planet(26,1.2,t,true,1);g.globalAlpha=1}
+if(m=="f")planet(44,1.8,t,false,1);if(m=="h")planet(62,0,t,false,2);if(m=="o")radio(t);
+g.restore();g.lineWidth=6;g.strokeStyle="#3a4a78";g.beginPath();g.arc(160,160,157,0,6.3);g.stroke()}
+var mb=el.querySelector('#modes');mb.innerHTML='';
+DO.forEach(function(k){var b=document.createElement('button');b.className='btn';b.type='button';b.dataset.m=k;b.textContent=D[k].b;b.onclick=function(){pick(k)};mb.appendChild(b)});
+function pick(m){mode=m;var d=D[m];Array.prototype.forEach.call(mb.children,function(b){b.setAttribute('aria-pressed',b.dataset.m==m)});
+el.querySelector('#ec').textContent=d.cap;
+el.querySelector('#mt').innerHTML=d.m?d.m.map(function(v,i){return '<div class="mrow"><span>'+ML[i]+'</span><span class="dots">'+"●".repeat(v)+'<i>'+"●".repeat(5-v)+'</i></span></div>'}).join(''):''}
+pick('n');
+function loop(ts){if(!alive)return;requestAnimationFrame(loop);draw(ts*.001)}
+requestAnimationFrame(loop);
+return function(){alive=false}}
+
+function tel(k){var t=T[k];return '<div><p class="big">'+t.h+'</p><div class="grid2"><div class="card"><h3>مبدأ العمل</h3><p>'+t.p+'</p></div><div class="card"><h3>المكوّن الرئيسي</h3><p>'+t.c+'</p></div><div class="card"><h3>✅ ميزته</h3><p>'+t.f+'</p></div><div class="card"><h3>⚠️ حدّه</h3><p>'+t.l+'</p></div></div></div><div class="viz"><svg viewBox="0 0 600 260" role="img" aria-label="مسار الضوء في '+t.n+'">'+SV[k]+'</svg><div style="text-align:center"><button class="btn" data-act="pause" type="button">⏸ إيقاف الحركة</button></div></div>'}
+add('ref','المناظير الفلكية','tel','المنظار الكاسر: الضوء ينكسر',tel('r'));
+add('rfl','المناظير الفلكية','tel','المنظار العاكس: الضوء ينعكس',tel('f'));
+add('rad','المناظير الفلكية','tel','المنظار الراديوي: يصطاد موجات الراديو',tel('o'));
+add('hub','المناظير الفلكية','tel','تلسكوب هابل: عين في الفضاء',tel('h'));
+
+var C=[{k:"🌙 ليل صافٍ",v:[60,85,100,90],t:"الجو الصافي في الليل يناسب المناظير الضوئية، لكن العاكس يجمع ضوءًا أكثر من الكاسر."},
+{k:"☀️ نهار مشمس",v:[0,0,100,90],t:"ضوء الشمس يحجب النجوم عن المناظير الضوئية الأرضية، أما الراديوي فيعمل نهارًا."},
+{k:"☁️ ليل غائم",v:[5,10,100,90],t:"الغيوم تمنع الضوء المرئي، أما موجات الراديو فتنفذ منها."},
+{k:"🌪️ جو مضطرب أو مغبر",v:[35,50,100,90],t:"اضطراب الهواء والغبار يشوّشان الصورة، وهابل خارج الغلاف الجوي فلا يتأثر."}];
+add('wx','المناظير الفلكية','tel','جرّب تأثير الجو على كل منظار','<div><div class="sim" id="sim"></div><div id="bars"></div><p class="big" id="simnote"></p><p style="font-size:.7em;opacity:.8;margin:0">(النسب تقريبية للتوضيح فقط)</p></div>',function(el){
+var sim=el.querySelector('#sim'),bars=el.querySelector('#bars');sim.innerHTML='';
+C.forEach(function(c,i){var b=document.createElement('button');b.className='btn';b.type='button';b.textContent=c.k;b.onclick=function(){set(i)};sim.appendChild(b)});
+function set(i){Array.prototype.forEach.call(sim.children,function(b,j){b.setAttribute('aria-pressed',i===j)});
+bars.innerHTML=ORD.map(function(k,j){return '<div class="row"><span>'+T[k].n+'</span><div class="track"><div class="fill" style="width:0;background:'+T[k].col+'" data-w="'+C[i].v[j]+'"></div></div><b>'+C[i].v[j]+'%</b></div>'}).join('');
+setTimeout(function(){Array.prototype.forEach.call(bars.querySelectorAll('.fill'),function(f){f.style.width=f.dataset.w+'%'})},30);
+el.querySelector('#simnote').textContent=C[i].t}
+set(0)},'one');
+add('p1','المناظير الفلكية','tel','تدريب: المناظير',prac([
+["ما مبدأ عمل المنظار الكاسر وما مكوناته؟","ينكسر الضوء في عدسات محدبة: العدسة الشيئية تجمع الضوء والعينية تكبّر الصورة."],
+["لماذا يُعد العاكس أفضل من الكاسر؟","لأن المرآة الكبيرة أخف وأسهل صناعة من العدسة الكبيرة، فيجمع ضوءًا أكثر."],
+["لماذا يعمل المنظار الراديوي نهارًا وفي الغيوم؟ ولماذا صور هابل أوضح؟","موجات الراديو لا يحجبها ضوء الشمس ولا الغيوم. وهابل خارج الغلاف الجوي فلا اضطراب ولا غيوم ولا غبار."]]),null,'one');
+
+/* --- النجوم --- */
+add('day','النجوم','star','لماذا لا نرى النجوم في النهار؟','<div class="viz"><svg id="dsv" viewBox="0 0 600 320"><rect width="600" height="320" fill="url(#skyN)"/><rect id="dsd" width="600" height="320" fill="url(#skyD)" style="transition:opacity 1.2s"/><g id="dss" style="transition:opacity 1.2s">'+bgStars(70,600,250,9)+'</g><g id="dsun" style="transition:opacity 1.2s"><circle cx="470" cy="90" r="80" fill="url(#gSunG)"/><circle cx="470" cy="90" r="30" fill="#ffd54a"/><circle cx="470" cy="90" r="46" fill="none" stroke="#ffd54a" stroke-width="3" stroke-dasharray="6 10"><animateTransform attributeName="transform" type="rotate" from="0 470 90" to="360 470 90" dur="12s" repeatCount="indefinite"/></circle></g><g id="dmoon" style="transition:opacity 1.2s"><circle cx="150" cy="80" r="28" fill="#eef2ff"/><circle cx="162" cy="72" r="24" fill="#1b2a63"/></g><path d="M0 290Q300 250 600 290V320H0Z" fill="#14532d"/><circle cx="300" cy="275" r="7" fill="#fcd9b6"/><rect x="295" y="282" width="10" height="20" rx="3" fill="#3b82f6"/></svg></div><div><p class="big" id="dtx"></p><div class="sim"><button class="btn" data-day="1" type="button">☀️ نهار</button><button class="btn" data-day="0" type="button">🌙 ليل</button></div>'+pts([["☀️","الشمس <b>أقرب نجم</b> إلينا، ضوؤها شديد السطوع."],["🌫️","الغلاف الجوي <b>ينشر</b> ضوء الشمس في السماء كلها."],["⭐","النجوم الأخرى بعيدة وخافتة فيخفيها هذا الضوء."]])+'</div>',function(el){
+var tx=el.querySelector('#dtx');
+function set(d){el.querySelector('#dsd').style.opacity=d;el.querySelector('#dss').style.opacity=1-d;el.querySelector('#dsun').style.opacity=d;el.querySelector('#dmoon').style.opacity=1-d;
+Array.prototype.forEach.call(el.querySelectorAll('[data-day]'),function(b){b.setAttribute('aria-pressed',b.dataset.day==d)});
+tx.textContent=d?'في النهار: ضوء الشمس الساطع يخفي ضوء النجوم، لكنها موجودة في مكانها.':'في الليل: غابت الشمس فأظلمت السماء وظهرت النجوم.'}
+Array.prototype.forEach.call(el.querySelectorAll('[data-day]'),function(b){b.onclick=function(){set(+b.dataset.day)}});set(1)});
+
+(function(){var r=rng(4),g='',i,a,rad,s='';
+for(i=0;i<55;i++){a=r()*6.28;rad=25+r()*150;g+=dot(300+rad*Math.cos(a),170+rad*Math.sin(a),r()*1.6+.7,'#fff',.6+.4*r())}
+[50,90,130,170].forEach(function(q){s+='<circle cx="300" cy="170" r="'+q+'" fill="none" stroke="#ffffff22" stroke-dasharray="3 6"/>'});
+var cont='<ellipse cx="70" cy="80" rx="26" ry="18" fill="#4ade80"/><ellipse cx="120" cy="125" rx="22" ry="30" fill="#4ade80"/><ellipse cx="85" cy="150" rx="16" ry="10" fill="#4ade80"/><ellipse cx="140" cy="70" rx="14" ry="12" fill="#4ade80"/>';
+add('rot','النجوم','star','لماذا تبدو النجوم وكأنها تدور؟','<div><p class="big">لأن <b style="color:#ffd37a">الأرض تدور حول نفسها (محورها)</b> دورة كاملة كل 24 ساعة، فتبدو النجوم وكأنها تتحرك في السماء.</p><div class="viz" style="max-width:15em;margin:0 auto"><svg viewBox="0 0 200 200"><defs><clipPath id="cpE"><circle cx="100" cy="100" r="70"/></clipPath></defs><circle cx="100" cy="100" r="70" fill="url(#gE)"/><g clip-path="url(#cpE)"><g><animateTransform attributeName="transform" type="translate" from="0 0" to="-140 0" dur="8s" repeatCount="indefinite"/>'+cont+'<g transform="translate(140 0)">'+cont+'</g><g transform="translate(280 0)">'+cont+'</g></g></g><circle cx="100" cy="100" r="70" fill="none" stroke="#9fd0ff" stroke-width="3"/><path d="M100 14V186" stroke="#fff" stroke-dasharray="4 4"/><path d="M168 40A84 84 0 0 1 188 90" fill="none" stroke="#ffd37a" stroke-width="5"/><path d="M188 90l-9-4M188 90l5-8" stroke="#ffd37a" stroke-width="5"/></svg><p style="margin:0;text-align:center;font-size:.8em">الأرض تدور حول محورها</p></div></div><div class="viz"><svg viewBox="0 0 600 340">'+s+'<g>'+'<animateTransform attributeName="transform" type="rotate" from="0 300 170" to="-360 300 170" dur="40s" repeatCount="indefinite"/>'+g+'</g><circle cx="300" cy="170" r="12" fill="url(#gSunG)"/><circle cx="300" cy="170" r="5" fill="#ffd54a"/><text class="tx" x="300" y="215" style="font-size:19px">النجم القطبي (ثابت تقريبًا)</text><text class="tx" x="300" y="326" style="font-size:17px;opacity:.85">حركة النجوم حول النجم القطبي (مُسرَّعة)</text></svg></div>')})();
+
+(function(){
+var cards=[["الربيع","الأسد","#34d399"],["الصيف","العقرب","#f59e0b"],["الخريف","الفرس الأعظم","#fb923c"],["الشتاء","الجبّار","#60a5fa"]];
+add('sea','النجوم','star','لماذا تتغير النجوم بتغير الفصول؟','<div class="viz"><svg viewBox="0 0 600 340"><defs><path id="orb" d="M500,170 A200,110 0 1,0 100,170 A200,110 0 1,0 500,170"/></defs><use href="#orb" fill="none" stroke="#ffffff55" stroke-width="2" stroke-dasharray="6 8"/><circle cx="300" cy="170" r="60" fill="url(#gSunG)"/><circle cx="300" cy="170" r="26" fill="#ffd54a"/><text class="tx" x="300" y="176" style="font-size:15px;fill:#442">الشمس</text><circle r="14" fill="url(#gE)"><animateMotion dur="24s" repeatCount="indefinite"><mpath href="#orb"/></animateMotion></circle><text class="tx" x="548" y="176" style="font-size:19px;fill:#34d399">ربيع</text><text class="tx" x="300" y="38" style="font-size:19px;fill:#f59e0b">صيف</text><text class="tx" x="52" y="176" style="font-size:19px;fill:#fb923c">خريف</text><text class="tx" x="300" y="322" style="font-size:19px;fill:#60a5fa">شتاء</text></svg></div><div><p class="big">الأرض <b style="color:#ffd37a">تدور حول الشمس</b> خلال سنة، فيتغير موقعها وتتغير <b style="color:#ffd37a">زاوية رؤيتنا للسماء</b> ليلًا.</p><div class="grid2">'+cards.map(function(c){return '<div class="card" style="border-color:'+c[2]+'"><h3 style="color:'+c[2]+'">'+c[0]+'</h3><p>نرى ليلًا كوكبة <b>'+c[1]+'</b></p></div>'}).join('')+'</div></div>')})();
+add('p2','النجوم','star','تدريب: حركة النجوم',prac([
+["س7: لماذا لا نستطيع رؤية النجوم في النهار؟","لأن ضوء الشمس (وهي أقرب نجم للأرض) شديد السطوع، فيجعل الغلاف الجوي ساطعًا لدرجة تخفي ضوء النجوم الأخرى الأبعد والأخفت."],
+["س8: لماذا تبدو لنا النجوم وكأنها تدور في السماء؟","بسبب دوران الأرض حول نفسها (محورها)."],
+["س9: لماذا تختلف النجوم التي نراها في السماء بتغير فصول السنة؟","بسبب دوران الأرض حول الشمس، مما يغير موقع الأرض وبالتالي زاوية رؤيتنا للسماء."]]),null,'one');
+
+/* الكوكبات */
+(function(){
+var bd=[[40,120],[95,140],[150,150],[205,160],[215,215],[318,225],[322,170]],lt=[[380,35],[395,70],[415,100],[430,130],[475,118],[480,160],[432,168]],cs=[[500,250],[535,300],[575,262],[615,312],[655,255]],ce=[[600,40],[655,85],[640,150],[570,150],[560,85]];
+function pl(a,cl,close){return '<polyline class="dr" pathLength="1" points="'+a.concat(close?[a[close==2?0:3]]:[]).map(function(p){return p.join(',')}).join(' ')+'" fill="none" stroke="'+cl+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'}
+function sts(a){return a.map(function(p){return star5(p[0],p[1],4)}).join('')}
+var bdL=[bd[0],bd[1],bd[2],bd[3],bd[6],bd[5],bd[4],bd[3]],ltL=[lt[0],lt[1],lt[2],lt[3],lt[4],lt[5],lt[6],lt[3]],ceL=ce.concat([ce[0]]);
+add('con','النجوم','star','الكوكبات: صور في السماء','<div class="viz"><svg viewBox="0 0 700 360" id="csv"><g class="cl">'+pl(bdL,'#60a5fa')+pl(ltL,'#f472b6')+pl(cs.slice(),'#34d399')+pl(ceL,'#fbbf24')+'</g>'+sts(bd)+sts(lt)+sts(cs)+sts(ce)+'<g class="nm"><text class="tx" x="170" y="205" style="font-size:22px;fill:#93c5fd">الدب الأكبر</text><text class="tx" x="380" y="14" style="font-size:20px;fill:#fcd34d">النجم القطبي</text><text class="tx" x="455" y="205" style="font-size:22px;fill:#f9a8d4">الدب الأصغر</text><text class="tx" x="580" y="345" style="font-size:22px;fill:#6ee7b7">ذات الكرسي</text><text class="tx" x="620" y="190" style="font-size:22px;fill:#fde68a">سيفيوس</text></g></svg><div style="text-align:center"><button class="btn" data-act="names" type="button" aria-pressed="false">🙈 أخفِ الأسماء (تحدّي)</button><button class="btn" data-act="redraw" type="button">✏️ أعد رسم الخطوط</button></div></div><div><p class="big">الكوكبات: <b style="color:#ffd37a">مجموعات من النجوم</b> تظهر في السماء على شكل <b style="color:#ffd37a">ثابت ومميز</b>.</p>'+pts([["🧠","أطلق عليها القدماء أسماءً لأشكال تخيلوها."],["🐻","مثل <b>الدب الأكبر</b> و<b>الدب الأصغر</b>."],["👸","و<b>ذات الكرسي</b> و<b>سيفيوس</b>."],["📍","النجم القطبي طرف ذيل الدب الأصغر."]])+'</div>',function(el){
+var sv=el.querySelector('#csv');
+function redraw(){var c=sv.querySelector('.cl');var h=c.innerHTML;c.innerHTML='';void c.offsetWidth;c.innerHTML=h}
+el.querySelector('[data-act=redraw]').onclick=redraw;redraw()})})();
+
+(function(){
+var Z=[["الحمل","♈","21 مارس – 19 أبريل"],["الثور","♉","20 أبريل – 20 مايو"],["الجوزاء","♊","21 مايو – 20 يونيو"],["السرطان","♋","21 يونيو – 22 يوليو"],["الأسد","♌","23 يوليو – 22 أغسطس"],["العذراء","♍","23 أغسطس – 22 سبتمبر"],["الميزان","♎","23 سبتمبر – 22 أكتوبر"],["العقرب","♏","23 أكتوبر – 21 نوفمبر"],["القوس","♐","22 نوفمبر – 21 ديسمبر"],["الجدي","♑","22 ديسمبر – 19 يناير"],["الدلو","♒","20 يناير – 18 فبراير"],["الحوت","♓","19 فبراير – 20 مارس"]];
+add('zod','النجوم','star','البروج: ساعة السماء القديمة','<div class="viz"><svg id="zw" viewBox="0 0 600 600"></svg></div><div><div class="card" id="zinfo" style="text-align:center"></div><p class="big" style="margin-top:.5em">الشمس تبدو وكأنها تمرّ خلال السنة بين <b style="color:#ffd37a">12 كوكبة</b> تُسمّى <b style="color:#ffd37a">البروج</b>؛ فمن البرج الذي تقف فيه الشمس عرف القدماء <b style="color:#ffd37a">الشهر</b>.</p><div class="sim"><button class="btn" id="zplay" type="button">⏸ إيقاف</button></div><p style="font-size:.7em;margin:0;opacity:.8">التواريخ تقليدية تقريبية. الغرض هنا معرفة الشهور والفصول، وليس التنبؤ بالمستقبل.</p></div>',function(el){
+var svg=el.querySelector('#zw'),info=el.querySelector('#zinfo'),sel=0,ang=15,playing=true,P=function(r,a){return[300+r*Math.sin(a),300-r*Math.cos(a)]};
+if(!svg.dataset.b){var h='<circle cx="300" cy="300" r="288" fill="none" stroke="#ffffff22"/>';
+Z.forEach(function(z,i){var a0=i*Math.PI/6,a1=a0+Math.PI/6,m=a0+Math.PI/12,p1=P(270,a0),p2=P(270,a1),p3=P(150,a1),p4=P(150,a0),lp=P(228,m),gp=P(182,m);
+h+='<g class="zs" data-i="'+i+'" style="cursor:pointer"><path d="M'+p1+' A270 270 0 0 1 '+p2+' L'+p3+' A150 150 0 0 0 '+p4+'Z" fill="hsl('+(i*30)+',65%,40%)" stroke="#fff" stroke-opacity=".5"/><text x="'+lp[0].toFixed(1)+'" y="'+lp[1].toFixed(1)+'" class="zt">'+z[0]+'</text><text x="'+gp[0].toFixed(1)+'" y="'+gp[1].toFixed(1)+'" class="zg">'+z[1]+'</text></g>'});
+h+='<circle cx="300" cy="300" r="140" fill="#0a1230" stroke="#ffd37a" stroke-opacity=".5"/><text class="tx" x="300" y="285" style="font-size:42px">☀️</text><text class="tx" x="300" y="335" style="font-size:20px;fill:#ffd37a">الأرض</text><circle cx="300" cy="300" r="14" fill="url(#gE)" transform="translate(0 -22)"/>';
+h+='<g id="zp" style="transform-origin:300px 300px;transform-box:view-box;transition:transform 1.2s ease"><line x1="300" y1="170" x2="300" y2="40" stroke="#ffd37a" stroke-width="3" stroke-dasharray="6 6"/><circle cx="300" cy="22" r="18" fill="#ffd54a"/><circle cx="300" cy="22" r="28" fill="url(#gSunG)"/></g>';
+svg.innerHTML=h;svg.dataset.b=1}
+var zp=svg.querySelector('#zp');
+function select(i,rotate){var d=((i-sel+6+12)%12)-6;if(rotate!==false)ang+=d*30;sel=i;zp.style.transform='rotate('+ang+'deg)';
+Array.prototype.forEach.call(svg.querySelectorAll('.zs'),function(g){g.classList.toggle('on',+g.dataset.i===i)});
+var z=Z[i];info.innerHTML='<div style="font-size:3em;line-height:1">'+z[1]+'</div><h3 style="font-size:1.6em;margin:0">برج '+z[0]+'</h3><p style="font-size:1.05em">'+z[2]+'</p><p style="margin:0;font-size:.8em">في هذه الفترة تكون الشمس أمام هذه الكوكبة، فلا نراها في سماء الليل.</p>'}
+select(0,false);
+Array.prototype.forEach.call(svg.querySelectorAll('.zs'),function(g){g.onclick=function(){playing=false;el.querySelector('#zplay').textContent='▶ تشغيل';select(+g.dataset.i)}});
+el.querySelector('#zplay').onclick=function(){playing=!playing;this.textContent=playing?'⏸ إيقاف':'▶ تشغيل'};
+var tm=setInterval(function(){if(playing)select((sel+1)%12)},3200);
+return function(){clearInterval(tm)}})})();
+
+add('cal','النجوم','star','النجوم: تقويم قديم وبوصلة','<div><p class="big">قبل الساعة والتقويم والخرائط الإلكترونية، كانت <b style="color:#ffd37a">النجوم هي التقويم والبوصلة</b>.</p><p style="font-size:.9em">كان البحّارة ومنهم نواخذة الخليج، والمسافرون في الصحراء، والمزارعون يراقبون السماء ليعرفوا الاتجاه والموسم.</p></div><div class="grid2"><div class="card"><h3>⭐ الثريا</h3><p>عنقود نجمي صغير؛ ارتبط ظهوره واختفاؤه بتغيّر المواسم عند العرب.</p></div><div class="card"><h3>🌟 سهيل</h3><p>نجم لامع يظهر في الجنوب أواخر الصيف؛ ظهوره يبشّر باقتراب انكسار الحر.</p></div><div class="card"><h3>🌙 منازل القمر</h3><p>قسّم العرب مسار القمر إلى 28 منزلة يعرفون بها المواسم.</p></div><div class="card"><h3>🧭 الجدي (النجم القطبي)</h3><p>ثابت في جهة الشمال، فيهتدي به البحّارة والمسافرون.</p></div></div>');
+
+(function(){
+var BD=[[60,300],[100,320],[140,328],[185,340],[190,395],[270,400],[275,345]],P=[300,70];
+var LT=[[300,70],[350,86],[395,106],[435,130],[480,122],[490,165],[442,175]];
+function pl(a,c,ex){return '<polyline points="'+a.map(function(p){return p.join(',')}).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="3" stroke-linejoin="round"/>'}
+add('nav','النجوم','star','كيف نجد الشمال بالنجوم؟','<div class="viz"><svg viewBox="0 0 600 440" id="nsv"><rect width="600" height="440" fill="#050b22" opacity=".5"/>'+bgStars(50,600,420,12)+pl([BD[0],BD[1],BD[2],BD[3],BD[6],BD[5],BD[4],BD[3]],'#60a5fa')+pl(LT.concat([LT[3]]),'#f472b6')+BD.map(function(p){return star5(p[0],p[1],5)}).join('')+LT.map(function(p){return star5(p[0],p[1],4)}).join('')+'<path class="ray" d="M270 400L275 345L300 70" style="stroke:#fde047"/><text class="tx" x="340" y="225" style="font-size:20px;fill:#fde047">× 5 أضعاف المسافة</text><text class="tx" x="300" y="48" style="font-size:20px;fill:#fcd34d">النجم القطبي</text><text class="tx" x="120" y="372" style="font-size:20px;fill:#93c5fd">الدب الأكبر</text><g id="dirs" style="opacity:0;transition:opacity .8s"><path d="M300 76V420" stroke="#34d399" stroke-width="3" stroke-dasharray="3 7"/><text class="tx" x="300" y="438" style="font-size:22px;fill:#34d399">⬆ شمال</text><text class="tx" x="548" y="425" style="font-size:22px;fill:#34d399">شرق ➜</text><text class="tx" x="55" y="425" style="font-size:22px;fill:#34d399">⬅ غرب</text></g><path d="M0 430H600" stroke="#ffffff44"/></svg><div style="text-align:center"><button class="btn" data-act="dirs" type="button" aria-pressed="false">🧭 أظهر الاتجاهات</button></div></div><div>'+pts([["1️⃣","ابحث عن <b>الدب الأكبر</b> (ويسميه العرب بنات نعش)."],["2️⃣","خذ النجمين على حافة المغرفة، وامدد خطًا بينهما نحو الأعلى."],["3️⃣","بعد نحو <b>5 أضعاف</b> المسافة بينهما تجد <b>النجم القطبي</b>."],["4️⃣","وجهك إلى <b>الشمال</b>، شرقك على يمينك وغربك على يسارك."]])+'<p style="font-size:.75em;margin:.5em 0 0;opacity:.85">الرسم تخطيطي للتوضيح. في نصف الكرة الجنوبي استخدم الملّاحون كوكبة الصليب الجنوبي.</p></div>',function(el){
+var b=el.querySelector('[data-act=dirs]'),d=el.querySelector('#dirs');b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);d.style.opacity=on?1:0}})})();
+add('p3','النجوم','star','تدريب: الكوكبات والأبراج',prac([
+["س10: ما هي المجموعات النجمية (الكوكبات)؟","هي مجموعات من النجوم التي تظهر في السماء على شكل ثابت ومميز. أطلق عليها القدماء أسماءً لأشكال تخيلوها مثل الدب الأكبر والدب الأصغر وذات الكرسي."],
+["كيف استخدم القدماء الأبراج في معرفة الشهور؟","كانت الشمس تبدو كأنها تمرّ بـ 12 برجًا خلال السنة؛ فمن البرج الذي تقف فيه الشمس يعرفون الشهر والموسم."],
+["كيف نستدل على الشمال ليلًا؟","نمدّ خطًا من نجمَي حافة مغرفة الدب الأكبر نحو 5 أضعاف المسافة بينهما فنصل إلى النجم القطبي الذي يدل على الشمال."]]),null,'one');
+
+add('col','النجوم','star','ألوان النجوم تدل على حرارتها','<div class="viz"><svg viewBox="0 0 600 320"><g><circle cx="490" cy="110" r="52" fill="url(#gR)"><animate attributeName="r" values="50;55;50" dur="3s" repeatCount="indefinite"/></circle><circle cx="300" cy="110" r="52" fill="url(#gY)"><animate attributeName="r" values="52;57;52" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="110" cy="110" r="52" fill="url(#gB)"><animate attributeName="r" values="54;59;54" dur="1.8s" repeatCount="indefinite"/></circle></g><text class="tx" x="490" y="200" style="font-size:24px;fill:#ff9a85">أحمر</text><text class="tx" x="300" y="200" style="font-size:24px;fill:#ffd95a">أصفر</text><text class="tx" x="110" y="200" style="font-size:24px;fill:#8ec1ff">أزرق</text><rect x="40" y="235" width="520" height="22" rx="11" fill="url(#gT)"/><text class="tx" x="500" y="285" style="font-size:20px">الأبرد</text><text class="tx" x="100" y="285" style="font-size:20px">الأسخن</text><text class="tx" x="300" y="305" style="font-size:18px;opacity:.85">⬅ ازدياد حرارة السطح</text></svg></div><div><p class="big">س11: على ماذا يدل لون النجم؟ <b style="color:#ffd37a">على درجة حرارة سطحه.</b></p><table class="tb"><tr><th>لون النجم</th><th>درجة حرارته</th><th>تقريبًا</th></tr><tr><td style="color:#ff9a85">أحمر</td><td>الأقل حرارة (الأبرد)</td><td>≈ 3000°</td></tr><tr><td style="color:#ffd95a">أصفر</td><td>متوسط الحرارة (مثل الشمس)</td><td>≈ 5500°</td></tr><tr><td style="color:#8ec1ff">أزرق</td><td>الأعلى حرارة (الأسخن)</td><td>+ 10000°</td></tr></table><p style="font-size:.75em;opacity:.85;margin:.4em 0 0">الأرقام تقريبية لحرارة السطح بالدرجة المئوية. الأزرق أسخن من الأحمر، عكس ما نتوقع من ألوان النار.</p></div>');
+
+add('siz','النجوم','star','النجوم تختلف في الحجم','<div class="viz"><svg viewBox="0 0 700 330"><defs><clipPath id="cpG"><rect x="0" y="0" width="700" height="330"/></clipPath></defs><g clip-path="url(#cpG)"><circle cx="560" cy="165" r="165" fill="url(#gR)"><animate attributeName="r" values="160;168;160" dur="5s" repeatCount="indefinite"/></circle></g><circle cx="215" cy="165" r="38" fill="url(#gY)"/><circle cx="85" cy="165" r="16" fill="#ff9a85"/><text class="tx" x="560" y="170" style="font-size:24px">يد الجوزاء</text><text class="tx" x="560" y="198" style="font-size:19px">عملاق ضخم</text><text class="tx" x="215" y="235" style="font-size:22px;fill:#ffd95a">الشمس</text><text class="tx" x="85" y="215" style="font-size:20px">قزم صغير</text><text class="tx" x="300" y="318" style="font-size:16px;opacity:.8">الرسم للتوضيح فقط وليس بمقياس رسم حقيقي</text></svg></div><div><table class="tb"><tr><th>حجم النجم</th><th>مثال</th><th>ملاحظات</th></tr><tr><td>صغير</td><td>معظم نجوم الكون</td><td>الغالبية العظمى من النجوم أصغر من الشمس.</td></tr><tr><td>متوسط</td><td>الشمس</td><td>نجم متوسط في الحجم والحرارة.</td></tr><tr><td>عملاق</td><td>نجم يد الجوزاء</td><td>ضخم جدًا؛ لو كان مكان الشمس لابتلع الكواكب حتى المريخ وأبعد.</td></tr></table></div>');
+add('p4','النجوم','star','تدريب: ألوان النجوم وأحجامها',prac([
+["س11: على ماذا يدل لون النجم؟","يدل لون النجم على درجة حرارة سطحه."],
+["رتّب النجوم الأحمر والأصفر والأزرق من الأبرد إلى الأسخن.","الأحمر (الأقل حرارة) ثم الأصفر (متوسط مثل الشمس) ثم الأزرق (الأعلى حرارة)."],
+["ما نوع الشمس من حيث الحجم؟ وماذا عن يد الجوزاء؟","الشمس نجم متوسط الحجم والحرارة. أما يد الجوزاء فعملاق ضخم جدًا، ومعظم نجوم الكون أصغر من الشمس."]]),null,'one');
+
+/* --- المجرات --- */
+add('gal','المجرات','gal','ما هي المجرة؟','<div><p class="big">س12: هي <b style="color:#ffd37a">تجمع هائل</b> من النجوم والكواكب والغازات والغبار، ترتبط معًا <b style="color:#ffd37a">بقوة الجاذبية</b>.</p>'+pts([["⭐","نجوم"],["🪐","كواكب"],["☁️","غازات وغبار"],["🧲","الجاذبية تربط الجميع معًا"]])+'</div><div class="viz"><svg viewBox="0 0 400 400">'+rot(gal({cx:200,cy:200,R:185,arms:2,tw:3.6,n:260,seed:5}),200,200,50)+'</svg></div>');
+
+add('typ','المجرات','gal','س13: أنواع المجرات الثلاثة','<div class="grid3" style="grid-column:1/-1"><div class="card"><svg viewBox="0 0 200 200">'+ell({cx:100,cy:100,R:88,seed:3})+'</svg><h3>إهليلجية</h3><p>بيضاوية أو كروية الشكل. تتكون من مجموعات نجمية متراصة، وتُعتبر من أقدم النجوم نسبيًا.</p></div><div class="card"><svg viewBox="0 0 200 200">'+rot(gal({cx:100,cy:100,R:92,arms:2,tw:3.4,n:120,seed:8}),100,100,40)+'</svg><h3>حلزونية</h3><p>لها مركز ساطع وأذرع حلزونية تلتف حوله. قرص منبسط من الغازات والغبار وأذرع من النجوم. مجرتنا درب التبانة منها.</p></div><div class="card"><svg viewBox="0 0 200 200">'+irr({cx:100,cy:100,R:80,seed:11})+'</svg><h3>غير منتظمة</h3><p>ليس لها شكل محدد وواضح. عادة ما تكون صغيرة الحجم وهي شائعة الانتشار في الكون.</p></div></div>');
+
+(function(){
+var o={cx:350,cy:320,R:250,arms:4,tw:3.3,n:200,seed:31},lab=[[0,'ذراع القوس'],[1,'ذراع قنطورس'],[2,'ذراع كوكبة الدجاجة'],[3,'ذراع رأس الغول']],s='',om=[],i,p,q,x,y;
+lab.forEach(function(l){var a=o.tw+l[0]*Math.PI/2,rr=o.R+30;x=Math.min(630,Math.max(75,o.cx+rr*Math.cos(a)));y=Math.min(612,Math.max(26,o.cy+rr*Math.sin(a)));s+='<text class="tx" x="'+x.toFixed(0)+'" y="'+y.toFixed(0)+'" style="font-size:20px;fill:#a5f3fc">'+l[1]+'</text>'});
+for(i=0;i<=10;i++){p=armPt(o,.5,.45+i*.03,0);om.push(p.map(function(v){return v.toFixed(1)}).join(','))}
+var sunP=armPt(o,.5,.6,0),oa=o.tw*.6+.5*Math.PI/2*1,lx=o.cx+(o.R+30)*Math.cos(o.tw*.6+Math.PI*.75),ly=o.cy+(o.R+30)*Math.sin(o.tw*.6+Math.PI*.75);
+add('mw','المجرات','gal','درب التبانة: مجرتنا','<div class="viz"><svg viewBox="0 0 700 640">'+gal(o)+'<polyline points="'+om.join(' ')+'" fill="none" stroke="#ffd37a" stroke-width="7" stroke-opacity=".55" stroke-linecap="round"/>'+s+'<line x1="'+sunP[0].toFixed(0)+'" y1="'+sunP[1].toFixed(0)+'" x2="'+Math.min(640,Math.max(60,lx)).toFixed(0)+'" y2="'+Math.min(615,Math.max(25,ly)).toFixed(0)+'" stroke="#ffd37a" stroke-dasharray="4 4"/><text class="tx" x="'+Math.min(640,Math.max(75,lx)).toFixed(0)+'" y="'+(Math.min(615,Math.max(25,ly))+(ly>320?22:-8)).toFixed(0)+'" style="font-size:20px;fill:#ffd37a">ذراع الجوزاء</text><circle cx="'+sunP[0].toFixed(0)+'" cy="'+sunP[1].toFixed(0)+'" r="9" fill="#ffd54a"><animate attributeName="r" values="8;14;8" dur="1.6s" repeatCount="indefinite"/></circle><text class="tx" x="'+(sunP[0]).toFixed(0)+'" y="'+(sunP[1]+34).toFixed(0)+'" style="font-size:19px;fill:#fff">☀ موقع الشمس</text></svg></div><div><p class="big">س14: مجرة <b style="color:#ffd37a">درب التبانة</b> هي المجرة الحلزونية الضخمة التي نعيش فيها، وتحتوي على <b style="color:#ffd37a">مئات المليارات من النجوم</b>، بما في ذلك شمسنا.</p><p class="big">س15: يقع نظامنا الشمسي على <b style="color:#ffd37a">حافة إحدى الأذرع الحلزونية</b> للمجرة، وليس في مركزها.</p></div>')})();
+
+add('orb','المجرات','gal','س16: كم تدور الشمس حول المجرة؟','<div class="viz"><svg viewBox="0 0 600 420"><circle cx="300" cy="210" r="75" fill="url(#gCore)"/>'+bgStars(60,600,420,17)+'<circle cx="300" cy="210" r="165" fill="none" stroke="#ffffff55" stroke-dasharray="6 8" stroke-width="2"/><circle id="osun" cx="465" cy="210" r="11" fill="#ffd54a"/><text class="tx" x="300" y="218" style="font-size:20px;fill:#442">مركز المجرة</text></svg></div><div><p class="big">تستغرق الشمس حوالي <b style="color:#ffd37a;font-size:1.3em">225 مليون سنة</b> لإكمال دورة واحدة حول مركز المجرة.</p><div class="card" style="text-align:center"><p style="font-size:.9em">الزمن المنقضي في هذه الدورة</p><div style="font-size:2.2em;font-weight:900;color:#34d399" id="oc">0 مليون سنة</div><div class="prog"><i id="op" style="width:0"></i></div></div>'+pts([["🦖","آخر مرة كانت الشمس عند هذا الموضع: تقريبًا زمن ظهور أوائل الديناصورات."]])+'</div>',function(el){
+var sun=el.querySelector('#osun'),oc=el.querySelector('#oc'),op=el.querySelector('#op'),t0=performance.now(),alive=true;
+function f(t){if(!alive)return;requestAnimationFrame(f);var u=((t-t0)/24000)%1,a=u*6.2832;sun.setAttribute('cx',(300+165*Math.cos(a)).toFixed(1));sun.setAttribute('cy',(210+165*Math.sin(a)).toFixed(1));oc.textContent=Math.round(u*225)+' مليون سنة';op.style.width=(u*100)+'%'}
+requestAnimationFrame(f);return function(){alive=false}});
+
+add('bar','المجرات','gal','س17: المجرة الحلزونية الأسطوانية المركز','<div class="viz"><svg viewBox="0 0 400 400">'+rot(gal({cx:200,cy:200,R:180,arms:2,tw:2.6,bar:62,a0:-.5,n:170,seed:13,sp:.1}),200,200,70)+'</svg></div><div><p class="big">تتميز المجرات الحلزونية <b style="color:#ffd37a">الأسطوانية المركز (أو الضلعية)</b> بأن نواتها المركزية <b style="color:#ffd37a">ليست قرصًا مسطحًا</b>.</p>'+pts([["📏","بل تتخذ شكل <b>أسطوانة أو قضيب</b> ممتد."],["🌀","ومن طرفي هذه الأسطوانة تنطلق <b>الأذرع الحلزونية</b> للمجرة."]])+'</div>');
+
+add('p5','المجرات','gal','تدريب: المجرات',prac([
+["س12: ما هي المجرة؟","تجمع هائل من النجوم والكواكب والغازات والغبار التي ترتبط معًا بقوة الجاذبية."],
+["س13: ما هي أنواع المجرات؟","تصنف حسب شكلها إلى ثلاثة أنواع رئيسية: إهليلجية، وحلزونية، وغير منتظمة."],
+["س14: ما هي مجرة درب التبانة؟ وس15: أين يقع نظامنا الشمسي فيها؟","هي المجرة الحلزونية الضخمة التي نعيش فيها وتحتوي مئات المليارات من النجوم بما فيها شمسنا. ونظامنا الشمسي على حافة إحدى أذرعها الحلزونية وليس في مركزها."]]),null,'one');
+add('p6','المجرات','gal','تدريب: المجرات (٢)',prac([
+["س16: كم تستغرق الشمس لإكمال دورة واحدة حول مركز المجرة؟","حوالي 225 مليون سنة."],
+["س17: ماذا تعرف عن المجرة الحلزونية الأسطوانية المركز؟","نواتها المركزية ليست قرصًا مسطحًا بل أسطوانة أو قضيب ممتد، ومن طرفيها تنطلق الأذرع الحلزونية."],
+["ما الفرق بين المجرة الإهليلجية والمجرة الحلزونية في الشكل؟","الإهليلجية بيضاوية أو كروية بلا أذرع، والحلزونية لها مركز ساطع وأذرع تلتف حوله."]]),null,'one');
+
+/* --- المقارنات --- */
+add('ctel','المقارنات','cmp','المقارنة 1: أنواع المناظير',(function(){
+var m={r:[2,3,2,2],f:[3,3,4,2],o:[5,4,5,5],h:[4,5,5,4]};
+return '<div class="grid4" style="grid-column:1/-1">'+ORD.map(function(k){return '<div class="card" style="border-color:'+T[k].col+'"><svg viewBox="0 0 120 64">'+ICON[k]+'</svg><h3 style="color:'+T[k].col+'">'+T[k].n+'</h3>'+m[k].map(function(v,i){return '<div style="font-size:.7em;margin-top:.2em">'+ML[i]+'</div><div class="track"><div class="fill" style="width:0;background:'+T[k].col+'" data-w="'+(v*20)+'"></div></div>'}).join('')+'<p style="margin-top:.4em">'+T[k].p+'</p></div>'}).join('')+'</div><div class="win" style="grid-column:1/-1;font-size:1em"><b>الترتيب من الأقل إلى الأفضل:</b> الكاسر ◀ العاكس ◀ هابل (الفضائي) ◀ الراديوي (يعمل ليلًا ونهارًا وفي معظم الظروف الجوية).</div>'})(),function(el){setTimeout(function(){Array.prototype.forEach.call(el.querySelectorAll('.fill'),function(f){f.style.width=f.dataset.w+'%'})},50)},'one');
+
+add('cpick','المقارنات','cmp','قارن بنفسك: اختر نوعين','<div style="grid-column:1/-1"><div class="grid2"><select id="sa" aria-label="النوع الأول"></select><select id="sb" aria-label="النوع الثاني"></select></div><div style="overflow-x:auto;margin-top:.5em"><table class="tb" id="tbl"></table></div><div class="win" id="win"></div></div>',function(el){
+var sa=el.querySelector('#sa'),sb=el.querySelector('#sb');
+if(!sa.options.length){ORD.forEach(function(k){sa.add(new Option(T[k].n,k));sb.add(new Option(T[k].n,k))});sa.value='r';sb.value='f'}
+function cmp(){var a=T[sa.value],b=T[sb.value],rows=[["مبدأ العمل","p"],["المكوّن الرئيسي","c"],["آلية العمل","h"],["مميزاته","f"],["حدوده","l"]];
+el.querySelector('#tbl').innerHTML='<tr><th>وجه المقارنة</th><th>'+a.n+'</th><th>'+b.n+'</th></tr>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+a[r[1]]+'</td><td>'+b[r[1]]+'</td></tr>'}).join('');
+var w=el.querySelector('#win');if(sa.value===sb.value){w.textContent='اختر نوعين مختلفين لتظهر لك المقارنة.'}else{var best=a.rank>b.rank?a:b,other=best===a?b:a;w.innerHTML='<b>الأفضل: '+best.n+'</b><br>'+best.v+' أما '+other.n+': '+other.l}}
+sa.onchange=sb.onchange=cmp;cmp()},'one');
+
+add('cstar','المقارنات','cmp','المقارنة 2: النجوم في الحرارة والحجم','<div class="viz" style="grid-column:1/-1"><svg viewBox="0 0 700 380"><text class="tx" x="350" y="26" style="font-size:22px;fill:#ffd37a">① الحرارة تعرف من اللون</text><circle cx="590" cy="90" r="34" fill="url(#gR)"/><circle cx="350" cy="90" r="34" fill="url(#gY)"/><circle cx="110" cy="90" r="34" fill="url(#gB)"/><rect x="40" y="140" width="620" height="16" rx="8" fill="url(#gT)"/><text class="tx" x="590" y="182" style="font-size:19px">أحمر: الأبرد</text><text class="tx" x="350" y="182" style="font-size:19px">أصفر: متوسط (الشمس)</text><text class="tx" x="110" y="182" style="font-size:19px">أزرق: الأسخن</text><text class="tx" x="350" y="222" style="font-size:22px;fill:#ffd37a">② الحجم</text><circle cx="590" cy="300" r="14" fill="#ff9a85"/><text class="tx" x="590" y="345" style="font-size:19px">صغير (معظم النجوم)</text><circle cx="350" cy="300" r="34" fill="url(#gY)"/><text class="tx" x="350" y="355" style="font-size:19px">متوسط: الشمس</text><circle cx="110" cy="300" r="60" fill="url(#gR)"><animate attributeName="r" values="58;63;58" dur="4s" repeatCount="indefinite"/></circle><text class="tx" x="110" y="305" style="font-size:19px">عملاق: يد الجوزاء</text></svg></div>',null,'one');
+
+(function(){
+var r=rng(15),sx=60,sy=150,st=[[220,80],[310,125],[420,185],[360,225],[520,95]],pr=[],i,s='';
+st.forEach(function(p){pr.push([170,sy+(p[1]-sy)*(170-sx)/(p[0]-sx)])});
+var ast='';for(i=0;i<110;i++){var a=r()*6.28,rd=82+r()*28;ast+=dot(200+rd*Math.cos(a),150+rd*Math.sin(a),r()*1.8+.8,'#cbd5e1',.9)}
+add('ccon','المقارنات','cmp','المقارنة 3: كوكبات وأبراج وكويكبات','<div class="viz"><svg viewBox="0 0 600 300" style="max-height:34vh"><text class="tx" x="300" y="24" style="font-size:21px;fill:#93c5fd">الكوكبة: نمط نراه من الأرض فقط</text><circle cx="60" cy="150" r="16" fill="url(#gE)"/><text class="tx" x="60" y="190" style="font-size:16px">الأرض</text>'+st.map(function(p,i){return '<line x1="60" y1="150" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#ffffff33" stroke-dasharray="4 5"/>'+star5(p[0],p[1],4)}).join('')+'<line x1="170" y1="60" x2="170" y2="260" stroke="#ffffff55"/><polyline points="'+pr.map(function(p){return '170,'+p[1].toFixed(0)}).join(' ')+'" fill="none"/>'+pr.map(function(p){return star5(170,p[1].toFixed(0),3)}).join('')+'<text class="tx" x="170" y="280" style="font-size:15px;fill:#fcd34d">شكل الكوكبة المرئي</text><text class="tx" x="450" y="250" style="font-size:16px">نجوم على أبعاد مختلفة جدًا</text></svg></div><div class="viz"><svg viewBox="0 0 400 300" style="max-height:34vh"><text class="tx" x="200" y="22" style="font-size:21px;fill:#fcd34d">الكويكبات: صخور حول الشمس</text><circle cx="200" cy="150" r="60" fill="none" stroke="#ffffff33" stroke-dasharray="4 5"/><circle cx="200" cy="150" r="130" fill="none" stroke="#ffffff33" stroke-dasharray="4 5"/><g>'+'<animateTransform attributeName="transform" type="rotate" from="0 200 150" to="360 200 150" dur="30s" repeatCount="indefinite"/>'+ast+'</g><circle cx="200" cy="150" r="18" fill="url(#gSunG)"/><circle cx="200" cy="150" r="9" fill="#ffd54a"/><circle cx="260" cy="150" r="6" fill="#ef4423"/><text class="tx" x="285" y="168" style="font-size:14px">المريخ</text><circle cx="200" cy="20" r="0" fill="none"/><circle cx="330" cy="150" r="10" fill="#f59e0b"/><text class="tx" x="330" y="180" style="font-size:14px">المشتري</text><text class="tx" x="200" y="272" style="font-size:16px;fill:#cbd5e1">حزام الكويكبات</text></svg></div><div class="grid3" style="grid-column:1/-1"><div class="card"><h3>⭐ الكوكبة (المجموعة النجمية)</h3><p>نجوم تبدو لنا في شكل ثابت ومميز، وأسماؤها من خيال القدماء.</p></div><div class="card"><h3>♌ البرج</h3><p>واحدة من 12 كوكبة تمرّ بها الشمس خلال السنة، وبها عرف القدماء الشهور.</p></div><div class="card"><h3>☄️ الكويكب</h3><p>جسم صخري صغير يدور حول الشمس، معظمها بين المريخ والمشتري. ليس نجمًا.</p></div></div>',null,'one')})();
+
+add('cgal','المقارنات','cmp','المقارنة 4: أنواع المجرات','<div class="grid3" style="grid-column:1/-1"><div class="card"><svg viewBox="0 0 200 200">'+ell({cx:100,cy:100,R:88,seed:3})+'</svg><h3>إهليلجية</h3><p><b>الشكل:</b> بيضاوي أو كروي</p><p><b>أبرز ما فيها:</b> مجموعات نجمية متراصة، أقدم النجوم نسبيًا</p></div><div class="card"><svg viewBox="0 0 200 200">'+rot(gal({cx:100,cy:100,R:92,arms:2,tw:3.4,n:120,seed:8}),100,100,40)+'</svg><h3>حلزونية</h3><p><b>الشكل:</b> مركز ساطع وأذرع ملتفة</p><p><b>أبرز ما فيها:</b> قرص من الغازات والغبار والنجوم، مثل درب التبانة</p></div><div class="card"><svg viewBox="0 0 200 200">'+irr({cx:100,cy:100,R:80,seed:11})+'</svg><h3>غير منتظمة</h3><p><b>الشكل:</b> بلا شكل محدد</p><p><b>أبرز ما فيها:</b> صغيرة الحجم وشائعة الانتشار</p></div></div>',null,'one');
+
+add('p7','المقارنات','cmp','تدريب: المقارنات',prac([
+["ما الفرق بين الكوكبات والكويكبات؟","الكوكبات مجموعات نجوم نراها في شكل ثابت من الأرض. أما الكويكبات فأجسام صخرية صغيرة تدور حول الشمس بين المريخ والمشتري."],
+["أي المناظير يعمل في الغيوم وفي النهار؟ ولماذا؟","المنظار الراديوي؛ لأن موجات الراديو لا تحجبها الغيوم ولا ضوء الشمس."],
+["قارن بين النجم الأحمر والأزرق، وبين المجرة الحلزونية والإهليلجية.","الأحمر أبرد والأزرق أسخن. والحلزونية لها أذرع حلزونية ومركز ساطع، والإهليلجية بيضاوية أو كروية."]]),null,'one');
+
+/* --- الاختبار --- */
+var QS=[
+["ما مبدأ عمل المنظار الكاسر؟",["انكسار الضوء","انعكاس الضوء","تجميع موجات الراديو"],"عدسات محدبة ينكسر الضوء خلالها."],
+["ما المكوّن الرئيسي في المنظار العاكس؟",["مرايا مقعرة","عدسات محدبة","طبق مقعر ضخم"],"المرآة المقعرة تجمع الضوء وتعكسه."],
+["ما مبدأ عمل المنظار الراديوي؟",["تجميع موجات الراديو","انكسار الضوء","انعكاس الضوء المرئي فقط"],"يلتقط موجات الراديو القادمة من الفضاء."],
+["لماذا يُعد العاكس أفضل من الكاسر؟",["لأنه يجمع كمية أكبر من الضوء","لأنه أصغر حجمًا","لأنه يستخدم موجات الراديو"],"المرايا الكبيرة أسهل صناعة من العدسات الكبيرة."],
+["ما ميزة المنظار الراديوي؟",["يعمل 24 ساعة وفي معظم الظروف الجوية","يعمل بالعدسات فقط","يعمل في الليل فقط"],"لا يتأثر بالغلاف الجوي."],
+["أي المناظير الآتية يتأثر بالغيوم؟",["الكاسر","الراديوي","تلسكوب هابل في الفضاء"],"المناظير الضوئية الأرضية تحتاج سماء صافية."],
+["أين يوجد تلسكوب هابل؟",["في مدار حول الأرض فوق الغلاف الجوي","على قمة جبل عالٍ","في مرصد تحت الأرض"],"هابل تلسكوب فضائي."],
+["لماذا لا تعمل المناظير الضوئية الأرضية نهارًا؟",["ضوء الشمس الساطع يحجب ضوء النجوم","لأن النجوم تنطفئ","لأن العدسات تنكسر"],"النجوم موجودة نهارًا لكن ضوء الشمس يغمرها."],
+["ماذا يفعل الطبق في المنظار الراديوي؟",["يعكس موجات الراديو نحو اللاقط","يكسر الضوء","يكبّر الصورة بالعدسات"],"يستقبل الطبق موجات الراديو ويعكسها نحو اللاقط."],
+["لماذا صور هابل شديدة الوضوح؟",["لأنه خارج الغلاف الجوي","لأنه يعمل بالراديو","لأنه يستخدم عدسة صغيرة"],"لا غيوم ولا غبار ولا اهتزاز هواء."],
+["لماذا لا نرى النجوم في النهار؟",["لأن ضوء الشمس الساطع يخفي ضوءها","لأن النجوم تختفي","لأن الأرض تبتعد عنها"],"الشمس أقرب نجم وضوءها ينتشر في الغلاف الجوي."],
+["لماذا تبدو النجوم وكأنها تدور في السماء؟",["بسبب دوران الأرض حول محورها","بسبب دوران الشمس حولنا","لأن النجوم تدور حول الأرض"],"الأرض تدور دورة كل 24 ساعة."],
+["لماذا تختلف النجوم التي نراها بتغير الفصول؟",["بسبب دوران الأرض حول الشمس","بسبب دوران القمر","بسبب تغير حجم النجوم"],"يتغير موقع الأرض وزاوية رؤيتنا للسماء."],
+["ما الكوكبات (المجموعات النجمية)؟",["مجموعات نجوم تظهر في السماء بشكل ثابت ومميز","أجسام صخرية بين المريخ والمشتري","مجرات صغيرة"],"أطلق عليها القدماء أسماءً لأشكال تخيلوها."],
+["أي هذه الأسماء اسم كوكبة؟",["ذات الكرسي","هابل","درب التبانة"],"ذات الكرسي كوكبة، ودرب التبانة مجرة."],
+["أي النجوم الآتية الأعلى حرارة؟",["الأزرق","الأحمر","الأصفر"],"الأزرق الأعلى حرارة، والأحمر الأبرد."],
+["ما لون الشمس وحرارتها بين النجوم؟",["أصفر ومتوسطة الحرارة","أحمر وشديدة الحرارة","أزرق وباردة"],"الشمس نجم متوسط في الحجم والحرارة."],
+["نجم يد الجوزاء يُعد:",["عملاقًا ضخمًا جدًا","نجمًا صغيرًا","نجمًا متوسطًا مثل الشمس"],"لو كان مكان الشمس لابتلع الكواكب القريبة."],
+["كيف نصل إلى النجم القطبي؟",["بمد الخط من نجمي حافة مغرفة الدب الأكبر","بالنظر نحو الشمس","بالنظر إلى القمر"],"نحو 5 أضعاف المسافة بين النجمين."],
+["ما الذي يدل عليه النجم القطبي؟",["اتجاه الشمال","اتجاه الجنوب","وقت الفجر"],"يظهر ثابتًا تقريبًا في جهة الشمال."],
+["كم برجًا في حزام البروج؟",["12","7","28"],"الشمس تمرّ بـ 12 كوكبة خلال السنة."],
+["ما الكويكبات؟",["صخور صغيرة تدور حول الشمس بين المريخ والمشتري","مجموعات نجمية","مجرات صغيرة"],"معظمها في حزام بين المريخ والمشتري."],
+["ما المجرة؟",["تجمع هائل من النجوم والكواكب والغازات والغبار ترتبط بالجاذبية","نجم ضخم","كوكب كبير"],"الجاذبية تربط مكوناتها."],
+["كم عدد أنواع المجرات الرئيسية؟",["ثلاثة","اثنان","خمسة"],"إهليلجية وحلزونية وغير منتظمة."],
+["ما شكل المجرة الإهليلجية؟",["بيضاوية أو كروية","حلزونية","بلا شكل واضح"],"تتكون من مجموعات نجمية متراصة."],
+["أي المجرات لها مركز ساطع وأذرع حلزونية؟",["الحلزونية","الإهليلجية","غير المنتظمة"],"الأذرع تلتف حول المركز."],
+["ما اسم المجرة التي نعيش فيها؟",["درب التبانة","المرأة المسلسلة","الدب الأكبر"],"مجرة حلزونية ضخمة."],
+["أين يقع نظامنا الشمسي في مجرتنا؟",["على حافة أحد أذرعها الحلزونية","في مركزها تمامًا","خارجها"],"وليس في مركزها."],
+["كم تستغرق الشمس لدورة واحدة حول مركز المجرة؟",["حوالي 225 مليون سنة","سنة واحدة","24 ساعة"],"دورة بطيئة جدًا."],
+["بماذا تتميز المجرة الحلزونية الأسطوانية المركز؟",["نواتها قضيب ممتد تخرج منه الأذرع","نواتها قرص مسطح","ليس لها أذرع"],"الأذرع تنطلق من طرفي القضيب."],
+["أي المجرات عادة صغيرة الحجم وشائعة الانتشار؟",["غير المنتظمة","الحلزونية","الإهليلجية"],"ليس لها شكل محدد."]];
+add('exam','الاختبار الشامل','ex','الاختبار الشامل: 20 سؤالًا','<div class="card" id="exam" style="grid-column:1/-1;min-height:40vh"></div>',initExam,'one');
+function initExam(el){
+var box=el.querySelector('#exam'),KEY='cosmos-quiz-lb',U={n:'',c:''},ix=0,sc=0,t0=0,pk=[];
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function btn(x,fn,c){var b=h('button',c||'btn',x);b.type='button';b.onclick=fn;return b}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function loc(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function reg(){box.textContent='';var n=h('input'),c=h('input'),m=h('p');n.placeholder='الاسم';n.maxLength=40;n.value=U.n;c.placeholder='الصف والشعبة';c.maxLength=20;c.value=U.c;m.style.color='#fca5a5';
+box.append(h('h3',null,'سجّل بياناتك لتبدأ'),h('p',null,'20 سؤالًا عشوائيًا من كل الدروس، وبعد كل سؤال تظهر الإجابة الصحيحة.'),n,c,m,btn('ابدأ الاختبار',function(){var a=n.value.trim(),b=c.value.trim();if(a.length<2||!b){m.textContent='اكتب اسمك وصفك أولًا.';return}U={n:a,c:b};pk=shuf(QS).slice(0,20);ix=0;sc=0;t0=Date.now();q()},'btn go'),btn('🏆 لوحة الفائزين',lb))}
+function q(){box.textContent='';var d=pk[ix],p=h('div','prog'),f=h('i');f.style.width=(ix*5)+'%';p.appendChild(f);
+box.append(h('p',null,'السؤال '+(ix+1)+' من 20'),p,h('div','qt',d[0]));
+shuf(d[1].map(function(t,i){return[t,i==0]})).forEach(function(o){box.append(btn(o[0],function(){if(o[1])sc++;ans(o[1])},'opt'))})}
+function ans(good){box.textContent='';var d=pk[ix],t=h('div','qt',good?'✅ إجابة صحيحة':'❌ إجابة خاطئة');t.style.color=good?'#34d399':'#fca5a5';
+box.append(h('p',null,'السؤال '+(ix+1)+' من 20'),t,h('div','win','الإجابة الصحيحة: '+d[1][0]),h('p',null,d[2]),btn(ix<19?'السؤال التالي ◀':'عرض النتيجة',function(){ix++;if(ix<20)q();else end()},'btn go'))}
+function end(){box.textContent='';var s=Math.round((Date.now()-t0)/1000),r={n:U.n,c:U.c,s:sc,t:s};try{var a=loc();a.push(r);localStorage.setItem(KEY,JSON.stringify(a.slice(-300)))}catch(e){}
+box.append(h('div','qt','🎉 نتيجتك: '+sc+' من 20'),h('p',null,'الزمن: '+Math.floor(s/60)+' دقيقة و'+(s%60)+' ثانية'),btn('🏆 لوحة الفائزين',lb,'btn go'),btn('إعادة الاختبار',reg))}
+function lb(){box.textContent='';var a=loc().sort(function(x,y){return y.s-x.s||x.t-y.t}).slice(0,10),w=h('div');
+if(!a.length)w.textContent='لا توجد نتائج بعد. كن أول الفائزين!';else{var t=h('table','tb'),hr=h('tr');['الترتيب','الاسم','الصف','الدرجة','الزمن'].forEach(function(x){hr.appendChild(h('th',null,x))});t.appendChild(hr);
+a.forEach(function(r,i){var tr=h('tr');[['🥇','🥈','🥉'][i]||String(i+1),r.n,r.c,r.s+'/20',Math.floor(r.t/60)+':'+('0'+r.t%60).slice(-2)].forEach(function(x){tr.appendChild(h('td',null,x))});t.appendChild(tr)});w.appendChild(t)}
+box.append(h('h3',null,'لوحة الفائزين'),h('p',null,'أفضل 10 نتائج على هذا الجهاز: الأعلى درجة ثم الأسرع.'),w,btn('رجوع',reg))}
+reg()}
+
+add('end','الخلاصة','ex','الخلاصة: ماذا تعلمنا؟','<div class="grid3" style="grid-column:1/-1"><div class="card"><h3>🔭 المناظير</h3><p>الكاسر ينكسر فيه الضوء، والعاكس ينعكس، والراديوي يلتقط الموجات، وهابل فوق الغلاف الجوي.</p></div><div class="card"><h3>⭐ النجوم</h3><p>الألوان تدل على الحرارة، والأحجام تتفاوت، والكوكبات والبروج كانت تقويمًا وبوصلة.</p></div><div class="card"><h3>🌌 المجرات</h3><p>ثلاثة أنواع: إهليلجية وحلزونية وغير منتظمة، ومجرتنا درب التبانة حلزونية.</p></div></div><div style="grid-column:1/-1;text-align:center"><button class="btn go" data-go="menu" type="button">↺ العودة إلى الخريطة</button><button class="btn go" data-go="exam" type="button">🏆 اختبر نفسك</button><br><button class="btn" data-href="index.html" type="button">🏠 العودة لمنصة سحر العلوم</button><button class="btn" data-href="lab/#menu" type="button">🔬 العودة لمختبر الأرض والكون</button></div>',null,'one');
+
+/* ============ المشغّل ============ */
+var cur=-1,cleanup=null,deck=document.getElementById('deck'),stage=document.getElementById('slides'),idxEl=document.getElementById('idx');
+S.forEach(function(s,i){var e=document.createElement('section');e.className='slide';e.id='s'+i;e.innerHTML=s.raw?s.h:'<header class="hd"><span class="chip">'+s.sec+'</span><h2 class="t">'+s.t+'</h2></header><div class="body'+(s.cls?' '+s.cls:'')+'">'+s.h+'</div>';stage.appendChild(e);s.el=e});
+(function(){var h='',last='';S.forEach(function(s,i){var sc=s.sec||'البداية';if(sc!==last){h+='<h4>'+sc+'</h4>';last=sc}h+='<button type="button" data-n="'+i+'">'+(i+1)+'. '+(s.t||'الغلاف')+'</button>'});idxEl.innerHTML=h})();
+function go(n){n=Math.max(0,Math.min(S.length-1,n));if(n===cur)return;
+if(cleanup){try{cleanup()}catch(e){}cleanup=null}
+if(cur>=0)S[cur].el.classList.remove('on');cur=n;var s=S[n];s.el.classList.add('on');s.el.scrollTop=0;deck.dataset.th=s.th;
+Array.prototype.forEach.call(document.querySelectorAll('.bgl'),function(b){b.classList.toggle('on',b.dataset.t===s.th)});
+document.getElementById('cnt').textContent=(n+1)+' / '+S.length;document.getElementById('pg').style.width=((n+1)/S.length*100)+'%';
+Array.prototype.forEach.call(idxEl.querySelectorAll('button'),function(b){b.classList.toggle('cur',+b.dataset.n===n)});
+try{history.replaceState(null,'','#'+(n+1))}catch(e){}
+if(s.i){try{cleanup=s.i(s.el)||null}catch(e){console.error(e)}}}
+document.getElementById('bn').onclick=function(){go(cur+1)};
+document.getElementById('bp').onclick=function(){go(cur-1)};
+function toHome(){location.href='index.html'}
+function toLab(){location.href='lab/#menu'}
+document.getElementById('bh').onclick=toHome;document.getElementById('bl').onclick=toLab;
+document.getElementById('dhm').onclick=toHome;document.getElementById('dl').onclick=toLab;
+document.getElementById('dn').onclick=function(){go(cur+1)};document.getElementById('dp').onclick=function(){go(cur-1)};
+document.getElementById('dm').onclick=function(){idxEl.hidden=!idxEl.hidden};
+var sd=document.getElementById('sd'),dh=document.getElementById('dh'),idleT=null;
+function dock(o,save){sd.classList.toggle('open',o);deck.classList.toggle('dock-on',o);dh.textContent=o?'‹':'›';if(save!==false){try{localStorage.setItem('cosmos-dock',o?'1':'0')}catch(e){}}}
+var sv=null;try{sv=localStorage.getItem('cosmos-dock')}catch(e){}
+dock(sv===null?innerWidth>760:sv==='1',false);
+dh.onclick=function(){dock(!sd.classList.contains('open'))};
+function wake(){sd.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(function(){sd.classList.add('idle')},5000)}
+['mousemove','touchstart','keydown','pointerdown'].forEach(function(ev){addEventListener(ev,wake,{passive:true})});wake();
+document.getElementById('bm').onclick=function(){idxEl.hidden=!idxEl.hidden};
+idxEl.onclick=function(e){var b=e.target.closest('[data-n]');if(b){go(+b.dataset.n);idxEl.hidden=true}};
+stage.addEventListener('click',function(e){
+var hb=e.target.closest('[data-href]');if(hb){location.href=hb.dataset.href;return}
+var rv=e.target.closest('.rv');if(rv){var a=rv.nextElementSibling;a.hidden=!a.hidden;rv.textContent=a.hidden?'أظهر الإجابة':'أخفِ الإجابة';return}
+var gb=e.target.closest('[data-go]');if(gb){go(idx(gb.dataset.go));return}
+var ac=e.target.closest('[data-act]');if(!ac)return;var sl=ac.closest('.slide'),act=ac.dataset.act;
+if(act=='pause'){var on=sl.classList.toggle('paused');ac.textContent=on?'▶ تشغيل الحركة':'⏸ إيقاف الحركة'}
+if(act=='all'){var ans=sl.querySelectorAll('.an'),show=Array.prototype.some.call(ans,function(a){return a.hidden});Array.prototype.forEach.call(ans,function(a){a.hidden=!show;a.previousElementSibling.textContent=show?'أخفِ الإجابة':'أظهر الإجابة'});ac.textContent=show?'إخفاء كل الإجابات':'إظهار كل الإجابات'}
+if(act=='names'){var h=sl.querySelector('.nm'),p=ac.getAttribute('aria-pressed')!=='true';ac.setAttribute('aria-pressed',p);h.style.display=p?'none':'';ac.textContent=p?'👁 أظهر الأسماء':'🙈 أخفِ الأسماء (تحدّي)'}});
+var z=1;try{z=parseFloat(localStorage.getItem('cosmos-z'))||1}catch(e){}
+function setZ(v){z=Math.max(.7,Math.min(1.8,Math.round(v*10)/10));deck.style.setProperty('--z',z);document.getElementById('zv').textContent=Math.round(z*100)+'%';try{localStorage.setItem('cosmos-z',z)}catch(e){}}
+document.getElementById('bz1').onclick=function(){setZ(z+.1)};document.getElementById('bz2').onclick=function(){setZ(z-.1)};setZ(z);
+function fs(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+document.getElementById('bf').onclick=fs;
+document.addEventListener('keydown',function(e){var t=e.target.tagName;if(t=='INPUT'||t=='SELECT'||t=='TEXTAREA')return;
+var k=e.key;if(k=='ArrowLeft'||k=='PageDown'){go(cur+1);e.preventDefault()}
+else if(k=='ArrowRight'||k=='PageUp'||k=='Backspace'){go(cur-1);e.preventDefault()}
+else if((k==' '||k=='Enter')&&t!='BUTTON'){go(cur+1);e.preventDefault()}
+else if(k=='Home')go(0);else if(k=='End')go(S.length-1);
+else if(k=='f'||k=='F')fs();else if(k=='m'||k=='M')idxEl.hidden=!idxEl.hidden;else if(k=='d'||k=='D')dh.click();
+else if(k=='+'||k=='=')setZ(z+.1);else if(k=='-')setZ(z-.1);else if(k=='Escape')idxEl.hidden=true});
+var tx=0,ty=0;stage.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+stage.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dy)<60){if(dx<0)go(cur+1);else go(cur-1)}},{passive:true});
+var st=parseInt((location.hash||'').slice(1),10);go(st>0?st-1:0);
+})();
+</script>
+</body>
+</html>
