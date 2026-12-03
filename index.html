@@ -74,7 +74,7 @@ header{text-align:center;margin-bottom:30px;animation:down .8s ease both}
 .card h3{font-size:1.25rem;line-height:1.55}
 .card.xc{--gc:#a78bfa;--gs:rgba(167,139,250,.4)}
 .card.xc::before{content:"";position:absolute;inset:0;border-radius:24px;pointer-events:none;background:radial-gradient(circle at 50% 0,var(--gs),transparent 65%)}
-.card.xc{position:relative;border-color:var(--gc)}
+.card.xc{position:relative;border-color:var(--gc);overflow:hidden}
 .card.xc h3{color:var(--gc)}
 .models .card.xc .btn:not(.ans):not(.off){color:#fff;background:linear-gradient(45deg,var(--gc),var(--gc3,#6366f1))}
 .models .card.xc .btn .cc{color:#fff!important;background:rgba(0,0,0,.4)!important}
@@ -234,6 +234,7 @@ const CH={
   {i:"🫁",t:"الفصل 3: أجهزة الجسم (الهضم، التنفس، الإخراج)",b:[M("sci_g2_ch3_a","🚀 نموذج (أ)",S2+"Sci-Ch3A-G8/Sci-Ch3A-G8/story.html"),A("sci_g2_ch3_a_ans","💡 إجابة (أ)",D+"1aELVeMJzWay7tr9080deyWzEd24y7TqW/view?usp=drive_link"),M("sci_g2_ch3_b","🚀 نموذج (ب)",S2+"Sci-Ch3B-G8/Sci-Ch3B-G8/story.html"),A("sci_g2_ch3_b_ans","💡 إجابة (ب)",D+"1AB2FUNEAsZ4OsSUU3jXl2cttAq7lxnTi/view?usp=drive_link")]},
   {i:"🪐",t:"الفصل 4: استكشاف الفضاء",b:[M("sci_g2_ch4_a","🚀 ابدأ النموذج",S2+"Sci-Ch4A-G8/Sci-Ch4A-G8/story.html"),A("sci_g2_ch4_ans","💡 إجابة النموذج",D+"1yNyUPc_eOdly-_hM2OwvIuXvws5orCwU/view?usp=drive_link")]},
   {i:"🌡️",t:"الفصل 5: المادة (سلوك الموائع والحرارة)",b:[M("sci_g2_ch5_a","🚀 ابدأ النموذج",S2+"Sci-Ch5A-G8/Sci-Ch5A-G8/story.html"),A("sci_g2_ch5_ans","💡 إجابة النموذج",D+"17yAdCwMQRN_RrfNDA-BjTglyh4Gr4D6d/view?usp=drive_link")]},
+  {i:"🧊",t:"المادة والحرارة: درس تفاعلي ثلاثي الأبعاد",x:1,n:1,b:[X("sci_g2_matter_heat","🚀 ابدأ الدرس","matter-heat.html")]},
   {i:"🔭",t:"رحلة في الكون: المناظير والنجوم والمجرات",x:1,b:[X("sci_g2_cosmos","🚀 ابدأ الرحلة","cosmos-journey.html")]},
   {i:"🪐",t:"مختبر الأرض والكون الافتراضي",x:1,b:[X("sci_g2_lab","🚀 ادخل المختبر","lab/")]},
   {i:"📚",t:"ملزمة العلوم الشاملة - الفصل الأول",x:1,b:[X("sci_g2_booklet","📖 تصفح الملزمة",D+"1vFZjenzNMjVAcaZ78gavKFAzdge8BPo4/view?usp=sharing")]},
@@ -346,7 +347,7 @@ function renderList(s,g){
  let xi=0;
  const cards=CH[s+g].map((c,i)=>{
   const btns=c.b.filter(b=>!(hideAns&&s=="sci"&&b[3]=="a")).map(b=>b[2]?`<a href="${esc(b[2])}" ${/^https?:/.test(b[2])?'target="_blank" rel="noopener"':''} class="btn ${b[3]=="a"?"ans":""}" data-track-id="${b[0]}" data-track-cat="${esc(b.cat)}" data-track-name="${esc(b.name)}">${b[1]} ${badge(b[0])}</a>`:`<a href="#" class="btn off" aria-disabled="true">${b[1]}</a>`).join("");
-  return `<div class="card ${c.x?"xc xc"+((xi++)%4):""}" style="animation-delay:${i*70}ms"><div class="mi">${c.i}</div><h3>${c.t}</h3><div class="btns">${btns}</div></div>`}).join("");
+  return `<div class="card ${c.x?"xc xc"+((xi++)%4):""}" style="animation-delay:${i*70}ms">${c.n?'<span class="lab-new">جديد</span>':''}<div class="mi">${c.i}</div><h3>${c.t}</h3><div class="btns">${btns}</div></div>`}).join("");
  $("view-list").innerHTML=`<div class="nav"><div class="nav-title ${GR[g].t}" style="color:var(--gc)">${SUB[s].i} ${SUB[s].n} - الصف ${GR[g].n}</div>
  <div class="nav-btns"><button class="btn-nav" onclick="showView('grades','${s}')">🔙 تغيير الصف</button><button class="btn-nav btn-home" onclick="showView('home')">🏠 الصفحة الرئيسية</button></div></div>
  <div class="models ${GR[g].t}">${cards}</div>`;
