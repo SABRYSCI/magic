@@ -37,7 +37,7 @@ h1{margin:22px 0 4px;font-size:clamp(2rem,8vw,4.2rem);font-weight:900;line-heigh
 #menu p{margin:0 0 26px;color:var(--mut);font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;width:min(1180px,100%)}
 .card{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 12px 18px;border-radius:24px;text-decoration:none;color:#fff;background:linear-gradient(160deg,#0f1a3ee6,#070c1ee6);border:2px solid var(--bd);overflow:hidden;opacity:0;animation:fd .8s forwards;transition:transform .3s,border-color .3s,box-shadow .3s}
-.card:nth-child(1){animation-delay:.15s}.card:nth-child(2){animation-delay:.3s}.card:nth-child(3){animation-delay:.45s}.card:nth-child(4){animation-delay:.6s}.card:nth-child(5){animation-delay:.75s}.card:nth-child(6){animation-delay:.9s}.card:nth-child(7){animation-delay:1.05s}.card:nth-child(8){animation-delay:1.2s}.hl{animation:hl 2.4s ease-in-out infinite}@keyframes hl{0%,100%{transform:translate(-38px,-38px);opacity:1}25%{transform:translate(38px,-38px)}50%{transform:translate(38px,38px)}75%{transform:translate(-38px,38px)}}
+.card:nth-child(1){animation-delay:.15s}.card:nth-child(2){animation-delay:.3s}.card:nth-child(3){animation-delay:.45s}.card:nth-child(4){animation-delay:.6s}.card:nth-child(5){animation-delay:.75s}.card:nth-child(6){animation-delay:.9s}.card:nth-child(7){animation-delay:1.05s}.card:nth-child(8){animation-delay:1.2s}.card:nth-child(9){animation-delay:1.35s}.hl{animation:hl 2.4s ease-in-out infinite}@keyframes hl{0%,100%{transform:translate(-38px,-38px);opacity:1}25%{transform:translate(38px,-38px)}50%{transform:translate(38px,38px)}75%{transform:translate(-38px,38px)}}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,var(--c),transparent 65%);opacity:.18;transition:opacity .3s}
 .card:hover{transform:translateY(-10px) scale(1.04);border-color:var(--c);box-shadow:0 18px 44px #000a,0 0 34px var(--c)}
 .card:hover::before{opacity:.45}
@@ -59,6 +59,10 @@ body.leave .view{opacity:0;transform:scale(1.08);filter:blur(6px)}
 .dr{animation:dr 2.4s ease-in infinite}@keyframes dr{0%{transform:translateY(-30px);opacity:0}25%{opacity:1}80%{transform:translateY(52px);opacity:1}100%{transform:translateY(58px);opacity:0}}
 .rp{animation:rp 2.4s ease-out infinite;opacity:0}@keyframes rp{70%{opacity:0}75%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
 .cor{animation:cr 3s ease-in-out infinite alternate}@keyframes cr{to{opacity:.35;transform:scale(1.12)}}
+.card span.nw{position:absolute;top:16px;left:-34px;z-index:2;transform:rotate(-35deg);background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;font-weight:900;font-size:.8rem;min-height:0;padding:3px 40px;box-shadow:0 2px 8px #0008}
+.fl{animation:fl 1.6s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}@keyframes fl{to{transform:scale(1.14,.92)}}
+.bn{animation:bn 3s ease-in-out infinite alternate}@keyframes bn{0%{transform:translate(0,0)}50%{transform:translate(10px,-8px)}100%{transform:translate(-8px,6px)}}
+.bn2{animation:bn 2.2s ease-in-out infinite alternate-reverse}
 </style></head><body>
 <canvas id="bg"></canvas><div class="neb"></div>
 
@@ -140,6 +144,16 @@ body.leave .view{opacity:0;transform:scale(1.08);filter:blur(6px)}
    <g transform="rotate(-38 56 160)"><rect x="22" y="152" width="74" height="16" rx="5" fill="#dbe4ff"/><rect x="92" y="149" width="16" height="22" rx="4" fill="#8fb4ff"/><rect x="14" y="150" width="10" height="20" rx="3" fill="#6b7fb5"/></g>
    <path d="M56 168L40 194M56 168L74 194M56 168V194" stroke="#9bb0dc" stroke-width="4" stroke-linecap="round"/></svg>
    <h3>رحلة في الكون</h3><span>المناظير والنجوم والأبراج والمجرات (عرض شرائح)</span><b class="go">دخول</b></a>
+
+  <a class="card" href="../matter-heat.html" style="--c:#ff8a5c"><span class="nw">جديد</span><svg viewBox="0 0 200 200">
+   <path d="M34 70L100 40L166 70L100 100Z" fill="#ffb08a" opacity=".35" stroke="#ffd2b8" stroke-width="2"/>
+   <path d="M34 70V132L100 162V100Z" fill="#ff6a3d" opacity=".28" stroke="#ffd2b8" stroke-width="2"/>
+   <path d="M166 70V132L100 162V100Z" fill="#ff3d5a" opacity=".28" stroke="#ffd2b8" stroke-width="2"/>
+   <g class="bn"><circle cx="78" cy="92" r="6" fill="#ffe27a"/><circle cx="118" cy="84" r="6" fill="#ffd23a"/></g>
+   <g class="bn2"><circle cx="100" cy="118" r="6" fill="#ff9f5a"/><circle cx="134" cy="112" r="6" fill="#ffe27a"/><circle cx="64" cy="116" r="5" fill="#ffd23a"/></g>
+   <g class="bn"><circle cx="100" cy="76" r="5" fill="#fff6c8"/><circle cx="82" cy="136" r="5" fill="#ff9f5a"/></g>
+   <g class="sp fl"><path d="M100 168c-18-12-24-26-12-44 4 8 8 10 12 10-2-14 6-26 16-34 0 14 14 22 14 40 0 16-12 28-30 28z" transform="translate(0 -4) scale(.9) translate(11 10)" fill="#ff7a1a"/><path d="M104 178c-9-6-12-14-6-23 2 4 4 5 6 5-1-7 3-12 8-16 0 7 7 11 7 20 0 8-6 14-15 14z" transform="translate(0 -4) scale(.9) translate(11 10)" fill="#ffd23a"/></g></svg>
+   <h3>المادة والحرارة</h3><span>حركة الجسيمات وتغيّر حالة المادة (ثلاثي الأبعاد)</span><b class="go">دخول</b></a>
 
  </div>
  <div class="row"><a class="back" href="../">🏠 العودة لمنصة سحر العلوم</a><button class="back" id="back">↩ الصفحة التمهيدية</button></div>
