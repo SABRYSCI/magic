@@ -2643,5 +2643,224 @@ function loop(t){
 requestAnimationFrame(loop);
 })();
 </script>
+<!-- ===== إضافة: مقارنة بصرية بين مد الربيع والمد المنخفض =====
+     الصقها كما هي قبل وسم </body> في ملف المد والجزر (لا تحتاج تعديل أي كود آخر) -->
+<style>
+  .cmp-pin{position:absolute;left:0;top:0;white-space:nowrap;padding:.25rem .75rem;border-radius:9999px;background:rgba(7,15,34,.9);border:2px solid rgba(255,255,255,.3);font-weight:800;font-size:15px;color:#fff;will-change:transform}
+  #cmp-pins.off{display:none}
+  @media(max-width:640px){.cmp-pin{font-size:12px;padding:.15rem .5rem}}
+</style>
+
+<button id="cmp-open" type="button" class="fixed top-[100px] left-2.5 sm:left-4 z-40 px-4 py-2.5 rounded-2xl text-sm sm:text-lg font-black text-slate-950 bg-gradient-to-l from-amber-300 to-sky-300 border-2 border-white/70 shadow-lg shadow-sky-500/30 hover:brightness-110 active:scale-95 transition cursor-pointer">⚖️ مقارنة مد الربيع والمد المنخفض</button>
+
+<div id="cmp-overlay" class="fixed inset-0 z-[60] hidden font-cairo text-white" style="background:radial-gradient(circle at 50% 45%,#0b1b3a 0%,#050c1f 60%,#02050d 100%)">
+  <div id="cmp-canvas" class="absolute inset-0"></div>
+  <div id="cmp-pins" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+  <div class="absolute top-2.5 inset-x-2.5 sm:inset-x-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+    <div class="glass-panel pointer-events-auto rounded-2xl px-4 py-2.5 text-base sm:text-2xl font-black">⚖️ مقارنة بصرية: مد الربيع والمد المنخفض</div>
+    <div class="pointer-events-auto flex gap-2">
+      <button id="cmp-pins-btn" type="button" class="glass-panel rounded-2xl px-3 sm:px-4 py-2.5 text-sm sm:text-base font-extrabold text-amber-200 cursor-pointer">إخفاء الفقاعات</button>
+      <button id="cmp-cam" type="button" class="glass-panel rounded-2xl px-3 sm:px-4 py-2.5 text-sm sm:text-base font-extrabold text-sky-200 cursor-pointer">🎥 إعادة الكاميرا</button>
+      <button id="cmp-close" type="button" class="glass-panel rounded-2xl px-3 sm:px-4 py-2.5 text-sm sm:text-base font-extrabold hover:bg-rose-500/35 cursor-pointer">✕ رجوع</button>
+    </div>
+  </div>
+
+  <div id="cmp-hud" dir="ltr" class="absolute top-[78px] sm:top-[86px] inset-x-2.5 sm:inset-x-4 grid grid-cols-2 gap-2 sm:gap-4 pointer-events-none"></div>
+
+  <div class="absolute bottom-2.5 inset-x-2.5 sm:bottom-3.5 sm:inset-x-4 pointer-events-none">
+    <div class="glass-panel pointer-events-auto rounded-3xl p-3 space-y-2 max-w-6xl mx-auto">
+      <div id="cmp-verdict" class="text-center text-base sm:text-xl font-black text-amber-200"></div>
+      <div class="text-center text-xs sm:text-base font-bold text-sky-100">القاعدة: 🌑 محاق أو 🌕 بدر ← مد الربيع (أقوى مد) &nbsp;|&nbsp; 🌓 تربيع أول أو 🌗 تربيع أخير ← المد المنخفض (أضعف مد)</div>
+      <div id="cmp-ctl" dir="ltr" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+  const $ = (id) => document.getElementById(id);
+  const AM = 0.55, AS = 0.25, K = 0.52, SUNX = 6.6, OR = 4.6; // AM: جاذبية القمر، AS: جاذبية الشمس (أقل من نصفها)
+  const NAMES = ['المحاق', 'التربيع الأول', 'البدر', 'التربيع الأخير'];
+  const DAYS = ['يوم 1 أو 29–30', 'يوم 7–8', 'يوم 14–15', 'يوم 21–22'];
+  const ICONS = ['🌑', '🌓', '🌕', '🌗'];
+  // قوة المد النسبية (1 = أقصى قوة) حسب زاوية القمر عن خط الشمس والأرض
+  const strength = (a) => Math.sqrt(AM * AM + AS * AS + 2 * AM * AS * Math.cos(2 * a)) / (AM + AS);
+
+  function tex(w, h, draw) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+  const earthTex = tex(512, 256, (x, w, h) => {
+    x.fillStyle = '#0b5fa8'; x.fillRect(0, 0, w, h); x.fillStyle = '#3f9a4f';
+    [[110, 90, 55, 38], [150, 170, 30, 40], [290, 80, 45, 30], [330, 150, 40, 45], [420, 90, 60, 32], [455, 185, 28, 18]]
+      .forEach(([a, b, r1, r2]) => { x.beginPath(); x.ellipse(a, b, r1, r2, 0, 0, 7); x.fill(); });
+    x.fillStyle = '#eef6ff'; x.fillRect(0, 0, w, 14); x.fillRect(0, h - 16, w, 16);
+  });
+  const moonTex = tex(256, 128, (x, w, h) => {
+    x.fillStyle = '#b9bcc4'; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(80,84,96,.35)';
+    for (let i = 0; i < 28; i++) { x.beginPath(); x.arc((i * 97) % w, (i * 53) % h, 5 + (i * 7) % 13, 0, 7); x.fill(); }
+  });
+  const glowTex = tex(128, 128, (x) => {
+    const g = x.createRadialGradient(64, 64, 2, 64, 64, 64);
+    g.addColorStop(0, 'rgba(255,250,210,.95)'); g.addColorStop(.4, 'rgba(255,180,45,.45)'); g.addColorStop(1, 'rgba(255,100,0,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  });
+
+  let R, S, C, O, panels = [], showPins = true, raf = 0, last = 0;
+  const V = new THREE.Vector3();
+
+  function pin(text) {
+    const d = document.createElement('div'); d.className = 'cmp-pin'; if (text) d.textContent = text;
+    $('cmp-pins').appendChild(d); return d;
+  }
+  function proj(el, x, y, z) {
+    V.set(x, y, z).project(C);
+    el.style.transform = `translate(${((V.x * .5 + .5) * innerWidth).toFixed(1)}px,${((-V.y * .5 + .5) * innerHeight).toFixed(1)}px) translate(-50%,-50%)`;
+    el.style.opacity = V.z > 1 ? 0 : 1;
+  }
+  function arrow(col, len) {
+    const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: .9 }), sl = len * .72;
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, sl, 12), m); s.rotation.z = -Math.PI / 2; s.position.x = sl / 2;
+    const h = new THREE.Mesh(new THREE.ConeGeometry(.3, len * .3, 16), m); h.rotation.z = -Math.PI / 2; h.position.x = sl + len * .14;
+    g.add(s, h); return g;
+  }
+
+  function makePanel(cx, k) {
+    const g = new THREE.Group(); g.position.x = cx; S.add(g);
+    const earth = new THREE.Mesh(new THREE.SphereGeometry(1.5, 48, 32), new THREE.MeshStandardMaterial({ map: earthTex, roughness: .75 }));
+    const wGeo = new THREE.SphereGeometry(1.95, 64, 48);
+    const water = new THREE.Mesh(wGeo, new THREE.MeshPhysicalMaterial({ color: 0x22d3ee, emissive: 0x0284c7, emissiveIntensity: .5, roughness: .15, transparent: true, opacity: .5, depthWrite: false }));
+    const orb = new THREE.LineLoop(
+      new THREE.BufferGeometry().setFromPoints(Array.from({ length: 97 }, (_, i) => new THREE.Vector3(Math.cos(i / 96 * 6.2832) * OR, 0, Math.sin(i / 96 * 6.2832) * OR))),
+      new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: .35 }));
+    const moon = new THREE.Mesh(new THREE.SphereGeometry(.6, 32, 24), new THREE.MeshStandardMaterial({ map: moonTex, roughness: .95 }));
+    const sun = new THREE.Mesh(new THREE.SphereGeometry(.85, 32, 24), new THREE.MeshBasicMaterial({ color: 0xffc43a })); sun.position.x = SUNX;
+    const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); gl.scale.set(5, 5, 1); sun.add(gl);
+    const sl = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(SUNX - 1, 0, 0)]), new THREE.LineDashedMaterial({ color: 0xfacc15, dashSize: .5, gapSize: .3 })); sl.computeLineDistances();
+    const mLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: 0x22d3ee })); mLine.frustumCulled = false;
+    const mA = arrow(0x22d3ee, 1.7), sA = arrow(0xfbbf24, .75); sA.position.set(2.55, .55, 0); // سهم القمر أطول من سهم الشمس
+    g.add(earth, water, orb, moon, sun, sl, mLine, mA, sA);
+    return { cx, k, t: k * Math.PI / 2, a: k * Math.PI / 2, drawn: null, earth, wGeo, base: wGeo.attributes.position.array.slice(), water, moon, mLine, mA,
+      pins: { title: pin(), earth: pin('🌍 الأرض والمحيطات'), moon: pin(), sun: pin('☀️ الشمس · جاذبية أضعف') } };
+  }
+
+  // تحديث موضع القمر + تشويه غلاف الماء (ارتفاع المد) + شريط القوة
+  function place(p) {
+    const c = Math.cos(p.a), s = Math.sin(p.a);
+    p.moon.position.set(c * OR, 0, s * OR);
+    const q = p.mLine.geometry.attributes.position; q.setXYZ(1, c * (OR - .6), 0, s * (OR - .6)); q.needsUpdate = true;
+    p.mA.position.set(c * 2.55, 0, s * 2.55); p.mA.rotation.y = -p.a;
+    const pos = p.wGeo.attributes.position, b = p.base;
+    for (let i = 0; i < pos.count; i++) {
+      const x = b[i * 3], y = b[i * 3 + 1], z = b[i * 3 + 2], r = Math.hypot(x, y, z), lon = Math.atan2(z, x);
+      const h = ((x * x + z * z) / (r * r)) * (AM * Math.cos(2 * (lon - p.a)) + AS * Math.cos(2 * lon)) * K, f = (r + h) / r;
+      pos.setXYZ(i, x * f, y * f, z * f);
+    }
+    pos.needsUpdate = true; p.wGeo.computeVertexNormals();
+    const st = strength(p.a), kk = (st - .375) / .625;
+    p.water.material.color.set(0x0369a1).lerp(new THREE.Color(0x22d3ee), kk);
+    p.water.material.opacity = .4 + .22 * kk;
+    $('hb' + p.i).style.width = (st * 100).toFixed(0) + '%';
+    $('hp' + p.i).textContent = `قوة المد: ${(st * 100).toFixed(0)}%`;
+    p.drawn = p.a;
+  }
+
+  function refresh() {
+    panels.forEach((p, i) => {
+      const sp = p.k % 2 === 0, col = sp ? '#fbbf24' : '#38bdf8', b = $('hud' + i);
+      b.style.borderColor = col; b.style.background = sp ? 'rgba(90,60,5,.82)' : 'rgba(5,45,80,.85)';
+      $('ht' + i).style.color = col; $('hp' + i).style.color = col; $('hb' + i).style.background = col;
+      $('ht' + i).textContent = sp ? '🌟 مد الربيع — أقوى مد' : '🌊 المد المنخفض — أضعف مد';
+      $('hs' + i).textContent = `${ICONS[p.k]} ${NAMES[p.k]} (${DAYS[p.k]}) — ` + (sp ? 'استقامة واحدة: تتحد الجاذبيتان' : 'زاوية قائمة 90°: تتعارض الجاذبيتان');
+      p.pins.title.textContent = sp ? '🌟 مد الربيع' : '🌊 المد المنخفض'; p.pins.title.style.borderColor = col;
+      p.pins.moon.textContent = `🌙 القمر · ${NAMES[p.k]}`;
+    });
+    document.querySelectorAll('.cmp-b').forEach((b) => b.classList.toggle('ring-2', panels[b.dataset.i].k == b.dataset.k));
+    const s0 = strength(panels[0].t), s1 = strength(panels[1].t);
+    $('cmp-verdict').textContent = Math.abs(s0 - s1) < .01
+      ? 'اللوحتان في الوضع نفسه: قوة المد متساوية — غيّر طور القمر في إحداهما للمقارنة'
+      : `قوة المد في ${s0 > s1 ? 'اللوحة اليسرى' : 'اللوحة اليمنى'} أكبر بنحو ${(Math.max(s0, s1) / Math.min(s0, s1)).toFixed(1)} مرة من الأخرى`;
+  }
+
+  function fit() {
+    const w = innerWidth, h = innerHeight; R.setSize(w, h); C.aspect = w / h; C.updateProjectionMatrix();
+  }
+  function resetCam() {
+    const d = Math.max(24, 15.5 / (Math.tan(C.fov * Math.PI / 360) * C.aspect));
+    C.position.set(1.4, d * .5, d * .86); O.target.set(1.4, 0, 0); O.update();
+  }
+
+  function init() {
+    $('cmp-hud').innerHTML = [0, 1].map((i) => `<div dir="rtl" id="hud${i}" class="glass-card rounded-2xl p-2.5 sm:p-3 border-2">
+      <div id="ht${i}" class="text-base sm:text-xl font-black"></div>
+      <div id="hs${i}" class="text-xs sm:text-base font-extrabold text-white"></div>
+      <div class="h-3.5 sm:h-4 bg-slate-900 rounded-full overflow-hidden mt-1.5 border border-white/15"><div id="hb${i}" class="h-full"></div></div>
+      <div id="hp${i}" class="text-sm sm:text-lg font-black mt-1"></div></div>`).join('');
+    $('cmp-ctl').innerHTML = [0, 1].map((i) => `<div dir="rtl" class="flex flex-wrap justify-center gap-1.5">
+      <span class="w-full text-center text-sm font-black text-sky-200">${i ? 'اللوحة اليمنى' : 'اللوحة اليسرى'} — غيّر موضع القمر:</span>
+      ${NAMES.map((n, k) => `<button type="button" data-i="${i}" data-k="${k}" class="cmp-b px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-xs sm:text-base font-extrabold border-2 border-white/25 bg-white/10 hover:bg-white/25 active:scale-95 transition cursor-pointer">${ICONS[k]} ${n}</button>`).join('')}</div>`).join('');
+    $('cmp-ctl').addEventListener('click', (e) => {
+      const b = e.target.closest('.cmp-b'); if (!b) return;
+      const p = panels[+b.dataset.i]; p.k = +b.dataset.k; p.t = p.k * Math.PI / 2; refresh();
+    });
+
+    R = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.toneMapping = THREE.ACESFilmicToneMapping;
+    $('cmp-canvas').appendChild(R.domElement);
+    S = new THREE.Scene(); C = new THREE.PerspectiveCamera(44, 1, .1, 500);
+    O = new OrbitControls(C, R.domElement); O.enableDamping = true; O.minDistance = 8; O.maxDistance = 120;
+    S.add(new THREE.AmbientLight(0x93c5fd, .5));
+    const dl = new THREE.DirectionalLight(0xfffbeb, 2.8); dl.position.set(30, 6, 4); S.add(dl); // الشمس من جهة +X
+
+    const sp = new Float32Array(4500);
+    for (let i = 0; i < 1500; i++) {
+      const r = 80 + Math.random() * 40, th = Math.random() * 6.283, ph = Math.acos(2 * Math.random() - 1);
+      sp.set([r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th)], i * 3);
+    }
+    const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+    S.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xe0f2fe, size: .5, transparent: true, opacity: .8 })));
+
+    // اللوحة اليسرى تبدأ بالمحاق (مد الربيع)، واليمنى بالتربيع الأول (مد منخفض)
+    panels = [makePanel(-8.5, 0), makePanel(8.5, 1)];
+    panels.forEach((p, i) => { p.i = i; place(p); });
+    fit(); resetCam(); refresh();
+    addEventListener('resize', () => { if (R && !$('cmp-overlay').classList.contains('hidden')) fit(); });
+  }
+
+  function loop(now) {
+    raf = requestAnimationFrame(loop);
+    const dt = Math.min((now - last) / 1000 || 0, .05); last = now;
+    panels.forEach((p) => {
+      const d = Math.atan2(Math.sin(p.t - p.a), Math.cos(p.t - p.a));
+      p.a = Math.abs(d) < 5e-4 ? p.t : p.a + d * Math.min(1, dt * 5);
+      if (p.a !== p.drawn) place(p);
+      p.earth.rotation.y += dt * .25;
+    });
+    O.update(); R.render(S, C);
+    if (showPins) panels.forEach((p) => {
+      proj(p.pins.title, p.cx, 3.7, 0);
+      proj(p.pins.earth, p.cx, -2.7, 0);
+      proj(p.pins.moon, p.cx + Math.cos(p.a) * OR, 1.3, Math.sin(p.a) * OR);
+      proj(p.pins.sun, p.cx + SUNX, 1.9, 0);
+    });
+  }
+
+  $('cmp-open').onclick = () => {
+    $('cmp-overlay').classList.remove('hidden');
+    if (!R) init(); else fit();
+    last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  };
+  $('cmp-close').onclick = () => { $('cmp-overlay').classList.add('hidden'); cancelAnimationFrame(raf); };
+  $('cmp-cam').onclick = () => resetCam();
+  $('cmp-pins-btn').onclick = () => {
+    showPins = !showPins; $('cmp-pins').classList.toggle('off', !showPins);
+    $('cmp-pins-btn').textContent = showPins ? 'إخفاء الفقاعات' : 'إظهار الفقاعات';
+  };
+</script>
+
 </body>
 </html>
