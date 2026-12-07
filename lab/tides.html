@@ -2644,7 +2644,7 @@ requestAnimationFrame(loop);
 })();
 </script>
 <!-- ===== إضافة: مقارنة بصرية بين مد الربيع والمد المنخفض =====
-     الصقها كما هي قبل وسم </body> في ملف المد والجزر (لا تحتاج تعديل أي كود آخر) -->
+     الصقها كما هي قبل وسم body الختامي في ملف المد والجزر (لا تحتاج تعديل أي كود آخر) -->
 <style>
   .cmp-pin{position:absolute;left:0;top:0;white-space:nowrap;padding:.25rem .75rem;border-radius:9999px;background:rgba(7,15,34,.9);border:2px solid rgba(255,255,255,.3);font-weight:800;font-size:15px;color:#fff;will-change:transform}
   #cmp-pins.off{display:none}
@@ -2660,15 +2660,15 @@ requestAnimationFrame(loop);
   <div class="absolute top-2.5 inset-x-2.5 sm:inset-x-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
     <div class="glass-panel pointer-events-auto rounded-2xl px-4 py-2.5 text-base sm:text-2xl font-black">⚖️ مقارنة بصرية: مد الربيع والمد المنخفض</div>
     <div class="pointer-events-auto flex gap-2">
+      <button id="cmp-dock-btn" type="button" class="glass-panel rounded-2xl px-3 sm:px-4 py-2.5 text-sm sm:text-base font-extrabold text-emerald-200 cursor-pointer">إخفاء الشريط السفلي ▾</button>
       <button id="cmp-pins-btn" type="button" class="glass-panel rounded-2xl px-3 sm:px-4 py-2.5 text-sm sm:text-base font-extrabold text-amber-200 cursor-pointer">إخفاء الفقاعات</button>
       <button id="cmp-cam" type="button" class="glass-panel rounded-2xl px-3 sm:px-4 py-2.5 text-sm sm:text-base font-extrabold text-sky-200 cursor-pointer">🎥 إعادة الكاميرا</button>
       <button id="cmp-close" type="button" class="glass-panel rounded-2xl px-3 sm:px-4 py-2.5 text-sm sm:text-base font-extrabold hover:bg-rose-500/35 cursor-pointer">✕ رجوع</button>
     </div>
   </div>
 
-  <div id="cmp-hud" dir="ltr" class="absolute top-[78px] sm:top-[86px] inset-x-2.5 sm:inset-x-4 grid grid-cols-2 gap-2 sm:gap-4 pointer-events-none"></div>
 
-  <div class="absolute bottom-2.5 inset-x-2.5 sm:bottom-3.5 sm:inset-x-4 pointer-events-none">
+  <div id="cmp-dock" class="absolute bottom-2.5 inset-x-2.5 sm:bottom-3.5 sm:inset-x-4 pointer-events-none">
     <div class="glass-panel pointer-events-auto rounded-3xl p-3 space-y-2 max-w-6xl mx-auto">
       <div id="cmp-verdict" class="text-center text-base sm:text-xl font-black text-amber-200"></div>
       <div class="text-center text-xs sm:text-base font-bold text-sky-100">القاعدة: 🌑 محاق أو 🌕 بدر ← مد الربيع (أقوى مد) &nbsp;|&nbsp; 🌓 تربيع أول أو 🌗 تربيع أخير ← المد المنخفض (أضعف مد)</div>
@@ -2748,6 +2748,7 @@ requestAnimationFrame(loop);
       pins: { title: pin(), earth: pin('🌍 الأرض والمحيطات'), moon: pin(), sun: pin('☀️ الشمس · جاذبية أضعف') } };
   }
 
+  const titleText = (p, st) => (p.k % 2 === 0 ? '🌟 مد الربيع' : '🌊 المد المنخفض') + ` · قوة المد ${(st * 100).toFixed(0)}%`;
   // تحديث موضع القمر + تشويه غلاف الماء (ارتفاع المد) + شريط القوة
   function place(p) {
     const c = Math.cos(p.a), s = Math.sin(p.a);
@@ -2764,19 +2765,14 @@ requestAnimationFrame(loop);
     const st = strength(p.a), kk = (st - .375) / .625;
     p.water.material.color.set(0x0369a1).lerp(new THREE.Color(0x22d3ee), kk);
     p.water.material.opacity = .4 + .22 * kk;
-    $('hb' + p.i).style.width = (st * 100).toFixed(0) + '%';
-    $('hp' + p.i).textContent = `قوة المد: ${(st * 100).toFixed(0)}%`;
+    p.pins.title.textContent = titleText(p, st);
     p.drawn = p.a;
   }
 
   function refresh() {
     panels.forEach((p, i) => {
-      const sp = p.k % 2 === 0, col = sp ? '#fbbf24' : '#38bdf8', b = $('hud' + i);
-      b.style.borderColor = col; b.style.background = sp ? 'rgba(90,60,5,.82)' : 'rgba(5,45,80,.85)';
-      $('ht' + i).style.color = col; $('hp' + i).style.color = col; $('hb' + i).style.background = col;
-      $('ht' + i).textContent = sp ? '🌟 مد الربيع — أقوى مد' : '🌊 المد المنخفض — أضعف مد';
-      $('hs' + i).textContent = `${ICONS[p.k]} ${NAMES[p.k]} (${DAYS[p.k]}) — ` + (sp ? 'استقامة واحدة: تتحد الجاذبيتان' : 'زاوية قائمة 90°: تتعارض الجاذبيتان');
-      p.pins.title.textContent = sp ? '🌟 مد الربيع' : '🌊 المد المنخفض'; p.pins.title.style.borderColor = col;
+      const col = p.k % 2 === 0 ? '#fbbf24' : '#38bdf8';
+      p.pins.title.textContent = titleText(p, strength(p.a)); p.pins.title.style.borderColor = col;
       p.pins.moon.textContent = `🌙 القمر · ${NAMES[p.k]}`;
     });
     document.querySelectorAll('.cmp-b').forEach((b) => b.classList.toggle('ring-2', panels[b.dataset.i].k == b.dataset.k));
@@ -2795,11 +2791,6 @@ requestAnimationFrame(loop);
   }
 
   function init() {
-    $('cmp-hud').innerHTML = [0, 1].map((i) => `<div dir="rtl" id="hud${i}" class="glass-card rounded-2xl p-2.5 sm:p-3 border-2">
-      <div id="ht${i}" class="text-base sm:text-xl font-black"></div>
-      <div id="hs${i}" class="text-xs sm:text-base font-extrabold text-white"></div>
-      <div class="h-3.5 sm:h-4 bg-slate-900 rounded-full overflow-hidden mt-1.5 border border-white/15"><div id="hb${i}" class="h-full"></div></div>
-      <div id="hp${i}" class="text-sm sm:text-lg font-black mt-1"></div></div>`).join('');
     $('cmp-ctl').innerHTML = [0, 1].map((i) => `<div dir="rtl" class="flex flex-wrap justify-center gap-1.5">
       <span class="w-full text-center text-sm font-black text-sky-200">${i ? 'اللوحة اليمنى' : 'اللوحة اليسرى'} — غيّر موضع القمر:</span>
       ${NAMES.map((n, k) => `<button type="button" data-i="${i}" data-k="${k}" class="cmp-b px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-xs sm:text-base font-extrabold border-2 border-white/25 bg-white/10 hover:bg-white/25 active:scale-95 transition cursor-pointer">${ICONS[k]} ${n}</button>`).join('')}</div>`).join('');
@@ -2855,6 +2846,10 @@ requestAnimationFrame(loop);
     last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
   };
   $('cmp-close').onclick = () => { $('cmp-overlay').classList.add('hidden'); cancelAnimationFrame(raf); };
+  $('cmp-dock-btn').onclick = () => {
+    const h = $('cmp-dock').classList.toggle('hidden');
+    $('cmp-dock-btn').textContent = h ? 'إظهار الشريط السفلي ▴' : 'إخفاء الشريط السفلي ▾';
+  };
   $('cmp-cam').onclick = () => resetCam();
   $('cmp-pins-btn').onclick = () => {
     showPins = !showPins; $('cmp-pins').classList.toggle('off', !showPins);
