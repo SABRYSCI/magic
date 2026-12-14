@@ -152,6 +152,11 @@ footer{text-align:center;margin-top:50px;padding:28px 12px;border-top:1px solid 
  .barw i{background:#0891b2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  tr{break-inside:avoid}
 }
+.home-x{display:flex;flex-direction:column;align-items:center;gap:4px;margin:22px auto;max-width:720px;padding:20px;border-radius:26px;text-decoration:none;text-align:center;color:#fff;border:2px solid #ffffff44}
+.home-x span{font-size:3rem}.home-x b{font-size:1.6rem}
+.lab-x{background:linear-gradient(120deg,#4c1d95,#0e7490);box-shadow:0 10px 36px rgba(124,58,237,.45)}
+.rate-x{background:linear-gradient(120deg,#f59e0b,#db2777);animation:ratep 1.4s ease-in-out infinite}
+@keyframes ratep{50%{transform:scale(1.04);box-shadow:0 0 40px #f59e0bcc}}
 </style>
 </head>
 <body>
@@ -273,11 +278,28 @@ const $=id=>document.getElementById(id);
 const badge=id=>`<span class="cc">👁️ <span class="cnt" data-c="${id}">${stats[id]||0}</span></span>`;
 
 function renderHome(){
- $("view-home").innerHTML=`<h2 class="prompt">👇 اختر المادة للبدء بالتدريب</h2><div class="grid">`+
+ $("view-home").innerHTML=`${rateCard()}<h2 class="prompt">👇 اختر المادة للبدء بالتدريب</h2><div class="grid">`+
  Object.keys(SUB).map(s=>`<div class="giant ${SUB[s].t}" role="button" tabindex="0" data-track-id="${NAVID[s]}" data-track-cat="تصفح الأقسام" data-track-name="دخول قسم ${SUB[s].n} الرئيسي" onclick="showView('grades','${s}')" onkeydown="if(event.key=='Enter')this.click()">
  <span class="cbadge">👁️ <span class="cnt" data-c="${NAVID[s]}">${stats[NAVID[s]]||0}</span></span>
- <div class="ic">${SUB[s].i}</div><div class="sic">${SUB[s].sub}</div><h2>مادة ${SUB[s].n}</h2><p>${SUB[s].d}</p></div>`).join("")+`</div>`;
+ <div class="ic">${SUB[s].i}</div><div class="sic">${SUB[s].sub}</div><h2>مادة ${SUB[s].n}</h2><p>${SUB[s].d}</p></div>`).join("")+`</div>`+labCard();
 }
+function labCard(){return `<a class="home-x lab-x" href="lab/index.html#menu" data-track-id="nav_home_lab" data-track-cat="تصفح الأقسام" data-track-name="دخول المختبر من الرئيسية"><span>🧪</span><b>المختبر الافتراضي</b><small>تجارب تفاعلية: الفضاء • الأرض • الطقس • الموجات • الجدول الدوري</small></a>`}
+// أيقونة تقييم العرض: تظهر وتختفي من لوحة التحكم
+const RATE_SHOW="cfg_rate_show",RATE_HIDE="cfg_rate_hide";
+let rateShown=false;
+function rateOn(){return (stats[RATE_SHOW]||0)>(stats[RATE_HIDE]||0)}
+function rateCard(){rateShown=rateOn();return rateShown?`<a class="home-x rate-x" href="rate.html"><span>⭐</span><b>قيّم العرض</b><small>رأيك يهمنا: من 1 إلى 10</small></a>`:""}
+function applyRate(){if(rateOn()!==rateShown&&$("view-home").classList.contains("active"))renderHome()}
+function sendRate(v){
+ load(d=>{
+  if(!d){alert("تعذر الاتصال بملف Google Sheets، حاول مرة أخرى.");return}
+  const sh=stats[RATE_SHOW]||0,hd=stats[RATE_HIDE]||0;
+  const id=v?RATE_SHOW:RATE_HIDE,n=v?(sh>hd?0:hd-sh+1):(sh>hd?sh-hd:0);
+  for(let i=0;i<n;i++)fetch(`${URL_SHEET}?action=click&id=${id}&category=${encodeURIComponent("إعدادات")}&name=${encodeURIComponent(v?"إظهار التقييم":"إخفاء التقييم")}`,{mode:"no-cors",keepalive:true}).catch(()=>{});
+  stats[id]=(stats[id]||0)+n;applyRate();showAdminOptions();
+ });
+}
+setInterval(()=>{if(!document.hidden&&$("view-home").classList.contains("active"))load()},30000);
 function renderGrades(s){
  $("view-grades").innerHTML=`<div class="nav"><div class="nav-title" style="color:${s=="sci"?"var(--c1)":"var(--m1)"}">${SUB[s].i} مادة ${SUB[s].n} - اختر صفك الدراسي</div>
  <div class="nav-btns"><button class="btn-nav btn-home" onclick="showView('home')">🏠 الصفحة الرئيسية</button></div></div><div class="grid">`+
@@ -339,7 +361,9 @@ function showAdminOptions(){
  <div class="am-btns">
   <button class="btn-nav" style="background:#dc2626;border:0" onclick="setHideAns(true)">🙈 إخفاء نماذج الإجابات</button>
   <button class="btn-nav" style="background:#059669;border:0" onclick="setHideAns(false)">👁️ إظهار نماذج الإجابات</button>
-  <button class="btn-nav" onclick="closeAdmin()">إغلاق</button></div>`;
+  <button class="btn-nav" onclick="closeAdmin()">إغلاق</button></div>
+ <h3 style="margin-top:18px">⭐ أيقونة تقييم العرض</h3><p>الحالة: <b>${rateOn()?"👁️ ظاهرة":"🙈 مخفية"}</b></p>
+ <div class="am-btns"><button class="btn-nav" style="background:#059669;border:0" onclick="sendRate(true)">إظهار التقييم</button><button class="btn-nav" style="background:#dc2626;border:0" onclick="sendRate(false)">إخفاء التقييم</button></div>`;
 }
 function closeAdmin(){$("adminModal").classList.remove("show");$("adminBox").innerHTML=""}
 document.addEventListener("keydown",e=>{if(e.key=="Escape")closeAdmin()});
@@ -365,7 +389,7 @@ function refreshBadges(){document.querySelectorAll(".cnt").forEach(e=>{const v=s
 // جلب الإحصائيات مع مهلة 12 ثانية حتى لا تتعلق الصفحة
 function load(cb){
  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);
- fetch(URL_SHEET,{signal:ac.signal}).then(r=>r.json()).then(d=>{clearTimeout(tm);stats=d.stats||{};logs=d.logs||[];refreshBadges();applyHide();cb&&cb(d)}).catch(()=>{clearTimeout(tm);cb&&cb(null)});
+ fetch(URL_SHEET,{signal:ac.signal}).then(r=>r.json()).then(d=>{clearTimeout(tm);stats=d.stats||{};logs=d.logs||[];refreshBadges();applyHide();applyRate();cb&&cb(d)}).catch(()=>{clearTimeout(tm);cb&&cb(null)});
 }
 function fetchAnalytics(){
  $("status").style.color="#fbbf24";$("status").textContent="⏳ جاري التحديث من Google Sheets...";

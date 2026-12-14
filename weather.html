@@ -1,0 +1,30 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🌦️ محاكي الطقس</title><style>*{box-sizing:border-box;margin:0;padding:0}body{background:radial-gradient(circle at 20% 0,#14305c,#070b14 60%);min-height:100vh;color:#fff;font-family:Cairo,Tahoma,Arial,sans-serif;padding:14px;line-height:1.7}
+main{max-width:900px;margin:auto}h1{text-align:center;color:#67e8f9;font-size:clamp(1.5rem,5vw,2.4rem)}h2{color:#fcd34d;font-size:1.2rem;margin-bottom:8px}
+.box{background:#ffffff12;border:1px solid #ffffff24;border-radius:18px;padding:14px;margin:12px 0}canvas{width:100%;border-radius:14px;display:block}
+label{display:block;font-weight:700;margin-top:8px}input[type=range]{width:100%}button,.a{font:inherit;cursor:pointer;color:#fff;background:#1e293b;border:1px solid #475569;border-radius:12px;padding:8px 16px;margin:4px;text-decoration:none;display:inline-block}
+button.on{background:#0e7490}.ok{background:#047857!important}.no{background:#b91c1c!important}.k{display:flex;flex-wrap:wrap;gap:8px}.k div{flex:1;min-width:130px;background:#0f172a;border-radius:12px;padding:8px;text-align:center}.k b{display:block;color:#67e8f9;font-size:1.25rem}</style></head><body><main><p><a class="a" href="lab/index.html#menu">🧪 المختبر</a> <a class="a" href="./">🏠 المنصة</a></p><h1>🌦️ محاكي الطقس</h1><div class="box"><canvas id="c" width="860" height="360"></canvas></div>
+<div class="box"><h2>غيّر عناصر الطقس</h2><label>🌡️ درجة الحرارة: <span id="tv"></span></label><input id="t" type="range" min="-10" max="45" value="28">
+<label>💧 الرطوبة: <span id="hv"></span></label><input id="h" type="range" min="10" max="100" value="45">
+<label>🧭 الضغط الجوي: <span id="pv"></span></label><input id="p" type="range" min="980" max="1040" value="1015">
+<div><button data-s="35,30,1028">☀️ يوم صحو</button><button data-s="18,92,990">🌧️ يوم ممطر</button><button data-s="-5,90,992">❄️ يوم ثلجي</button><button data-s="38,20,982">🌬️ يوم عاصف</button></div></div>
+<div class="box k"><div>الحالة<b id="st"></b></div><div>سرعة الرياح التقريبية<b id="wd"></b></div><div>نوع الضغط<b id="pt"></b></div></div><div class="box" id="ex"></div>
+<div class="box"><h2>📏 أدوات القياس</h2><p>الثيرمومتر: الحرارة • البارومتر: الضغط • الأنيمومتر: سرعة الرياح • الهيجرومتر: الرطوبة • مقياس المطر: كمية الهطول</p></div><div class="box"><h2>🎯 اختبر نفسك</h2><div id="q"></div></div></main><script>
+const x=c.getContext('2d'),P=[...Array(160)].map(()=>[Math.random()*860,Math.random()*360]);let S={};
+function upd(){const T=+t.value,H=+h.value,p_=+p.value,low=p_<1010,cl=Math.max(0,Math.min(1,(H-35)/55+(1010-p_)/60)),rain=low&&H>=70,wind=Math.round(5+Math.abs(p_-1013)*1.8);
+S={T,cl,rain,snow:rain&&T<=0,wind};tv.textContent=T+' °م';hv.textContent=H+'%';pv.textContent=p_+' هكتوباسكال';
+st.textContent=rain?(S.snow?'ثلوج ❄️':'أمطار 🌧️'):cl>.5?'غائم ☁️':cl>.2?'غائم جزئياً ⛅':'صحو ☀️';wd.textContent=wind+' كم/س';pt.textContent=low?'منخفض':'مرتفع';
+ex.textContent=(low?'في الضغط المنخفض يصعد الهواء ويبرد فيتكاثف بخار الماء وتتكون الغيوم. ':'في الضغط المرتفع يهبط الهواء فيكون الجو غالباً صحواً ومستقراً. ')+(rain?(S.snow?'ولأن الحرارة عند الصفر أو أقل يهطل ثلجاً.':'والرطوبة العالية تساعد على هطول المطر.'):'')+' تهب الرياح من الضغط المرتفع إلى المنخفض. (نموذج مبسط للتعليم)'}
+t.oninput=h.oninput=p.oninput=upd;document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{[t.value,h.value,p.value]=b.dataset.s.split(',');upd()});
+let o=0;function draw(){const{T,cl,rain,snow,wind}=S;x.fillStyle=cl>.6?'#475569':'#38bdf8';x.fillRect(0,0,860,360);x.fillStyle='#fde047';x.beginPath();x.arc(740,80,46,0,7);x.fill();o+=wind/25;
+x.fillStyle=rain?'#cbd5e1':'#fff';for(let i=0;i<Math.round(cl*9);i++){const cx=(i*137+o)%1000-70,cy=60+(i%3)*30;[[0,0,34],[34,-14,42],[72,0,32]].forEach(([a,b,r])=>{x.beginPath();x.arc(cx+a,cy+b,r,0,7);x.fill()})}
+if(rain){x.strokeStyle=x.fillStyle='#e0f2fe';x.lineWidth=2;P.forEach(d=>{d[1]+=snow?1.5:9;d[0]+=wind/20;if(d[1]>310){d[1]=110}if(d[0]>860)d[0]=0;x.beginPath();if(snow){x.arc(d[0],d[1],3,0,7);x.fill()}else{x.moveTo(d[0],d[1]);x.lineTo(d[0]+wind/12,d[1]+12);x.stroke()}})}
+x.fillStyle=snow?'#f1f5f9':'#4d7c0f';x.fillRect(0,310,860,50);x.strokeStyle='#e2e8f0';x.lineWidth=5;x.beginPath();x.moveTo(90,310);x.lineTo(90,200);x.stroke();
+const f=Math.min(1,wind/50);x.fillStyle='#ef4444';x.beginPath();x.moveTo(90,200);x.lineTo(90+30+70*f,215+35*(1-f)+Math.sin(o/4)*6*f);x.lineTo(90,232);x.fill();requestAnimationFrame(draw)}
+const Q=[["تهب الرياح عادةً من:",["الضغط المرتفع إلى المنخفض","الضغط المنخفض إلى المرتفع","البارد جداً إلى الفضاء"],0,"الهواء يتحرك نحو الضغط الأقل."],
+["أي أداة تقيس الضغط الجوي؟",["البارومتر","الأنيمومتر","الهيجرومتر"],0,"البارومتر يقيس الضغط."],
+["الضغط المنخفض يرتبط غالباً بـ:",["الغيوم والأمطار","الجو الصحو المستقر","انعدام الهواء"],0,"الهواء الصاعد يبرد ويتكاثف."],
+["ما الفرق بين الطقس والمناخ؟",["الطقس لفترة قصيرة والمناخ لسنوات طويلة","لا فرق","المناخ ليوم واحد"],0,"المناخ متوسط الطقس لعقود."],
+["تكوّن الغيوم ينتج عن:",["تكاثف بخار الماء","تبخر الغيوم","احتراق الهواء"],0,"يتكاثف البخار عند تبريده."]];
+Q.forEach(([t,o,c,why],n)=>{const d=document.createElement('div');d.innerHTML='<label>'+(n+1)+') '+t+'</label>';const m=document.createElement('p');
+o.map((x,i)=>[x,i]).sort(()=>Math.random()-.5).forEach(([x,i])=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{d.querySelectorAll('button').forEach(e=>e.classList.remove('ok','no'));b.classList.add(i==c?'ok':'no');m.textContent=i==c?'✅ أحسنت. '+why:'❌ حاول مرة أخرى'};d.appendChild(b)});d.appendChild(m);q.appendChild(d)});upd();draw();
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>〰️ محاكي الموجات</title><style>*{box-sizing:border-box;margin:0;padding:0}body{background:radial-gradient(circle at 20% 0,#14305c,#070b14 60%);min-height:100vh;color:#fff;font-family:Cairo,Tahoma,Arial,sans-serif;padding:14px;line-height:1.7}
+main{max-width:900px;margin:auto}h1{text-align:center;color:#67e8f9;font-size:clamp(1.5rem,5vw,2.4rem)}h2{color:#fcd34d;font-size:1.2rem;margin-bottom:8px}
+.box{background:#ffffff12;border:1px solid #ffffff24;border-radius:18px;padding:14px;margin:12px 0}canvas{width:100%;border-radius:14px;display:block}
+label{display:block;font-weight:700;margin-top:8px}input[type=range]{width:100%}button,.a{font:inherit;cursor:pointer;color:#fff;background:#1e293b;border:1px solid #475569;border-radius:12px;padding:8px 16px;margin:4px;text-decoration:none;display:inline-block}
+button.on{background:#0e7490}.ok{background:#047857!important}.no{background:#b91c1c!important}.k{display:flex;flex-wrap:wrap;gap:8px}.k div{flex:1;min-width:130px;background:#0f172a;border-radius:12px;padding:8px;text-align:center}.k b{display:block;color:#67e8f9;font-size:1.25rem}</style></head><body><main><p><a class="a" href="lab/index.html#menu">🧪 المختبر</a> <a class="a" href="./">🏠 المنصة</a></p><h1>〰️ محاكي الموجات</h1><div class="box"><button id="m0" class="on">موجة مستعرضة</button><button id="m1">موجة طولية</button><button id="st">⏸ إيقاف</button><canvas id="c" width="860" height="320"></canvas><p id="ex"></p></div>
+<div class="box"><label>📶 السعة: <span id="av"></span></label><input id="a" type="range" min="20" max="100" value="60"><label>🔁 التردد: <span id="fv"></span></label><input id="f" type="range" min="1" max="6" step="0.5" value="2"><label>🚀 سرعة الموجة في الوسط: <span id="vv"></span></label><input id="v" type="range" min="2" max="12" value="6"></div>
+<div class="box k"><div>الطول الموجي λ = v ÷ f<b id="l"></b></div><div>الزمن الدوري T = 1 ÷ f<b id="p"></b></div></div>
+<div class="box"><h2>📚 تذكّر</h2><p>الموجة تنقل الطاقة ولا تنقل مادة الوسط. الموجات الميكانيكية (كالصوت) تحتاج إلى وسط، والكهرومغناطيسية (كالضوء) تنتقل في الفراغ. في المستعرضة تهتز الجسيمات عمودياً على اتجاه الانتشار، وفي الطولية بموازاته.</p></div><div class="box"><h2>🎯 اختبر نفسك</h2><div id="q"></div></div></main><script>
+const x=c.getContext('2d');let mode=0,run=1,T=0,last=0,ph=0;
+m0.onclick=()=>set(0);m1.onclick=()=>set(1);function set(n){mode=n;m0.classList.toggle('on',!n);m1.classList.toggle('on',!!n)}st.onclick=()=>{run=!run;st.textContent=run?'⏸ إيقاف':'▶ تشغيل'};
+function draw(n){const dt=last?(n-last)/1000:0;last=n;const A=+a.value,F=+f.value,S=+v.value,L=S/F,px=110;if(run)ph+=dt*F*2.5;
+av.textContent=A;fv.textContent=F+' هرتز';vv.textContent=S+' م/ث';l.textContent=L.toFixed(2)+' م';p.textContent=(1/F).toFixed(2)+' ث';
+x.fillStyle='#0f172a';x.fillRect(0,0,860,320);const lam=L*px*.6,k=2*Math.PI/lam;
+for(let i=0;i<=860;i+=mode?14:12){const s=Math.sin(k*i-ph);x.fillStyle=i==420?'#fbbf24':'#38bdf8';
+if(mode){const d=Math.min(A*.4,lam/7)*s;for(let y=90;y<=230;y+=28){x.beginPath();x.arc(i+d,y,5,0,7);x.fill()}}else{x.beginPath();x.arc(i,160+A*s,i==420?9:5,0,7);x.fill()}}
+if(lam<=820){x.strokeStyle=x.fillStyle='#fcd34d';x.lineWidth=3;x.beginPath();x.moveTo(20,290);x.lineTo(20+lam,290);x.moveTo(20,278);x.lineTo(20,302);x.moveTo(20+lam,278);x.lineTo(20+lam,302);x.stroke();x.font='20px Tahoma';x.textAlign='center';x.fillText('λ',20+lam/2,278)}
+ex.textContent=mode?'تضاغطات وتخلخلات: الجسيمات تهتز ذهاباً وإياباً بموازاة اتجاه الموجة، والسعة تحدد مقدار الإزاحة.':'قمم وقيعان: راقب الجسيم الأصفر، يهتز لأعلى وأسفل ولا ينتقل مع الموجة.';requestAnimationFrame(draw)}
+const Q=[["إذا زاد التردد مع ثبات السرعة فإن الطول الموجي:",["يقل","يزيد","لا يتغير"],0,"λ = v ÷ f"],
+["الصوت موجة:",["طولية ميكانيكية","مستعرضة تنتقل في الفراغ","لا تحتاج وسطاً"],0,"ينتقل بتضاغط وتخلخل الوسط."],
+["تنقل الموجة:",["الطاقة","مادة الوسط","الجسيمات من أول الوسط لآخره"],0,"الجسيمات تهتز في مكانها."],
+["موجة ترددها 2 هرتز وسرعتها 6 م/ث، طولها الموجي:",["3 م","12 م","8 م"],0,"6 ÷ 2 = 3"],
+["أي الموجات تنتقل في الفراغ؟",["الضوء","الصوت","موجات الماء"],0,"الضوء موجة كهرومغناطيسية."]];
+Q.forEach(([t,o,c,why],n)=>{const d=document.createElement('div');d.innerHTML='<label>'+(n+1)+') '+t+'</label>';const m=document.createElement('p');
+o.map((x,i)=>[x,i]).sort(()=>Math.random()-.5).forEach(([x,i])=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{d.querySelectorAll('button').forEach(e=>e.classList.remove('ok','no'));b.classList.add(i==c?'ok':'no');m.textContent=i==c?'✅ أحسنت. '+why:'❌ حاول مرة أخرى'};d.appendChild(b)});d.appendChild(m);q.appendChild(d)});requestAnimationFrame(draw);
+</script></body></html>

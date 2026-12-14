@@ -1,0 +1,17 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>⭐ قيّم العرض</title><style>*{box-sizing:border-box;margin:0;padding:0}body{background:radial-gradient(circle at 20% 0,#14305c,#070b14 60%);min-height:100vh;color:#fff;font-family:Cairo,Tahoma,Arial,sans-serif;padding:14px;line-height:1.7}
+main{max-width:900px;margin:auto}h1{text-align:center;color:#67e8f9;font-size:clamp(1.5rem,5vw,2.4rem)}h2{color:#fcd34d;font-size:1.2rem;margin-bottom:8px}
+.box{background:#ffffff12;border:1px solid #ffffff24;border-radius:18px;padding:14px;margin:12px 0}canvas{width:100%;border-radius:14px;display:block}
+label{display:block;font-weight:700;margin-top:8px}input[type=range]{width:100%}button,.a{font:inherit;cursor:pointer;color:#fff;background:#1e293b;border:1px solid #475569;border-radius:12px;padding:8px 16px;margin:4px;text-decoration:none;display:inline-block}
+button.on{background:#0e7490}.ok{background:#047857!important}.no{background:#b91c1c!important}.k{display:flex;flex-wrap:wrap;gap:8px}.k div{flex:1;min-width:130px;background:#0f172a;border-radius:12px;padding:8px;text-align:center}.k b{display:block;color:#67e8f9;font-size:1.25rem}</style></head><body><main><p><a class="a" href="./">🏠 المنصة</a></p><h1>⭐ قيّم العرض</h1><form id="f" class="box"><h2>تقييمك من 1 إلى 10</h2><div id="n" class="k"></div>
+<label>👍 الإيجابيات</label><textarea id="g" rows="3" maxlength="800"></textarea><label>🛠️ نقاط تحتاج إلى تطوير</label><textarea id="w" rows="3" maxlength="800"></textarea>
+<label>الاسم (اختياري)</label><input id="nm" maxlength="60"><p><button id="send">📨 إرسال التقييم</button></p><p id="m"></p></form>
+<style>textarea,input{width:100%;font:inherit;border-radius:12px;padding:10px;background:#0f172a;color:#fff;border:1px solid #475569}#n button{flex:1;min-width:52px;font-size:1.2rem}</style></main><script>
+// ضع هنا رابط تطبيق الويب من Google Apps Script
+const RATE_URL="https://script.google.com/macros/s/AKfycbyWXc0YpdIe9N2DaGo6Xkj3QfgTiU-epvtG80nxqyfrFdz7kQyW3GCncboO_SZxD5JU/exec";
+let score=0;for(let i=1;i<=10;i++){const b=document.createElement('button');b.type='button';b.textContent=i;b.onclick=()=>{score=i;n.querySelectorAll('button').forEach(e=>e.classList.toggle('on',e===b))};n.appendChild(b)}
+f.onsubmit=async e=>{e.preventDefault();if(!score){m.textContent='اختر درجة من 1 إلى 10';return}
+if(!RATE_URL.startsWith('https://')){m.textContent='⚠️ لم يُربط التقييم بجدول Google بعد';return}
+send.disabled=true;m.textContent='⏳ جاري الإرسال...';
+try{const r=await fetch(RATE_URL,{method:'POST',body:JSON.stringify({score,good:g.value,improve:w.value,name:nm.value})});const d=await r.json();if(!d.ok)throw 0;f.innerHTML='<h2>✅ شكراً لك، وصل تقييمك</h2>'}
+catch(x){send.disabled=false;m.textContent='❌ تعذر الإرسال، حاول مرة أخرى'}};
+</script></body></html>
