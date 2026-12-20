@@ -40,6 +40,9 @@
   .btn-ans:hover { background: #086331; }
   .btn-ans-dl { border-color: #0a7a3d; background: #e9f7ee; }
   .btn-ans-dl:hover { background: #d5efdd; }
+  .section-title { text-align: center; font-size: 27px; margin: 34px 0 18px; line-height: 1.6; }
+  .cards2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 640px; margin: 0 auto; }
+  @media (max-width: 640px) { .cards2 { grid-template-columns: 1fr; } }
   .footer { text-align: center; margin-top: 30px; }
   .views { position: absolute; top: 14px; left: 14px; background: rgba(13,27,62,.85); color: #fff;
     border-radius: 999px; padding: 4px 14px; font-size: 15px; font-weight: bold; }
@@ -85,6 +88,29 @@
       <p>تدرب على أسئلة كل وحدة ومسرد المصطلحات اختيارًا من أربعة، واعرف درجتك وتصويب أخطائك فور الإرسال.</p>
       <div class="btns">
         <a class="btn btn-view" href="training.html">▶️ ابدأ التدريب</a>
+      </div>
+    </div>
+  </div>
+  <h2 class="section-title">📚 تجميع اختبارات الأعوام السابقة</h2>
+  <div class="cards2">
+    <div class="card">
+      <span class="views">👁️ <span class="cnt" data-c="prev_exams_questions_view">0</span></span>
+      <div class="icon">📝</div>
+      <h2>الأسئلة</h2>
+      <p>تجميع أسئلة اختبارات الأعوام السابقة للصف الثالث الإعدادي، للتدرب عليها قبل الاختبار.</p>
+      <div class="btns">
+        <a class="btn btn-view" href="previous-exams-questions.pdf" target="_blank" data-track-id="prev_exams_questions_view" data-track-cat="أسئلة الكتاب المدرسي" data-track-name="عرض أسئلة اختبارات الأعوام السابقة">👁️ عرض الأسئلة</a>
+        <a class="btn btn-dl" href="previous-exams-questions.pdf" download data-track-id="prev_exams_questions_download" data-track-cat="أسئلة الكتاب المدرسي" data-track-name="تحميل أسئلة اختبارات الأعوام السابقة">⬇️ تحميل</a>
+      </div>
+    </div>
+    <div class="card">
+      <span class="views">👁️ <span class="cnt" data-c="prev_exams_answers_view">0</span></span>
+      <div class="icon">✅</div>
+      <h2>الإجابات</h2>
+      <p>نموذج إجابات تجميع اختبارات الأعوام السابقة، لتصحيح حلك ومعرفة أخطائك.</p>
+      <div class="btns">
+        <a class="btn btn-view btn-ans" href="previous-exams-answers.pdf" target="_blank" data-track-id="prev_exams_answers_view" data-track-cat="أسئلة الكتاب المدرسي" data-track-name="عرض إجابات اختبارات الأعوام السابقة">👁️ عرض الإجابات</a>
+        <a class="btn btn-dl btn-ans-dl" href="previous-exams-answers.pdf" download data-track-id="prev_exams_answers_download" data-track-cat="أسئلة الكتاب المدرسي" data-track-name="تحميل إجابات اختبارات الأعوام السابقة">⬇️ تحميل</a>
       </div>
     </div>
   </div>
