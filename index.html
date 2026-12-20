@@ -156,6 +156,7 @@ footer{text-align:center;margin-top:50px;padding:28px 12px;border-top:1px solid 
 .home-x span{font-size:3rem}.home-x b{font-size:1.6rem}
 .comp-x{background:linear-gradient(120deg,#7c2d12,#d97706)}
 .lab-x{background:linear-gradient(120deg,#4c1d95,#0e7490);box-shadow:0 10px 36px rgba(124,58,237,.45)}
+.book-x{background:linear-gradient(120deg,#1d4e9e,#0a7a3d);box-shadow:0 10px 36px rgba(29,111,209,.45)}
 .rate-x{background:linear-gradient(120deg,#f59e0b,#db2777);animation:ratep 1.4s ease-in-out infinite}
 @keyframes ratep{50%{transform:scale(1.04);box-shadow:0 0 40px #f59e0bcc}}
 </style>
@@ -284,7 +285,7 @@ function renderHome(){
  <span class="cbadge">👁️ <span class="cnt" data-c="${NAVID[s]}">${stats[NAVID[s]]||0}</span></span>
  <div class="ic">${SUB[s].i}</div><div class="sic">${SUB[s].sub}</div><h2>مادة ${SUB[s].n}</h2><p>${SUB[s].d}</p></div>`).join("")+`</div>`+labCard();
 }
-function labCard(){return `<a class="home-x comp-x" href="competitions.html" data-track-id="nav_home_comp" data-track-cat="تصفح الأقسام" data-track-name="دخول المسابقات"><span>🏆</span><b>المسابقات العلمية</b><small>تحدَّ نفسك واختبر معلوماتك</small></a><a class="home-x lab-x" href="lab/index.html#menu" data-track-id="nav_home_lab" data-track-cat="تصفح الأقسام" data-track-name="دخول المختبر من الرئيسية"><span>🧪</span><b>المختبر الافتراضي</b><small>تجارب تفاعلية: الفضاء • الأرض • الطقس • الموجات • الجدول الدوري</small></a>`}
+function labCard(){return `<a class="home-x comp-x" href="competitions.html" data-track-id="nav_home_comp" data-track-cat="تصفح الأقسام" data-track-name="دخول المسابقات"><span>🏆</span><b>المسابقات العلمية</b><small>تحدَّ نفسك واختبر معلوماتك</small></a><a class="home-x lab-x" href="lab/index.html#menu" data-track-id="nav_home_lab" data-track-cat="تصفح الأقسام" data-track-name="دخول المختبر من الرئيسية"><span>🧪</span><b>المختبر الافتراضي</b><small>تجارب تفاعلية: الفضاء • الأرض • الطقس • الموجات • الجدول الدوري</small></a><a class="home-x book-x" href="book-questions/" data-track-id="nav_home_book" data-track-cat="تصفح الأقسام" data-track-name="دخول أسئلة الكتاب المدرسي"><span>📘</span><b>أسئلة الكتاب المدرسي - الصف الثالث الإعدادي - الفصل الدراسي الأول 2026-2027</b><small>المصطلح العلمي وأسئلة «اختر» والمسائل من الوحدات الخمس ومسرد المصطلحات، مع نموذج الإجابة</small></a>`}
 // أيقونة تقييم العرض: تظهر وتختفي من لوحة التحكم
 const RATE_SHOW="cfg_rate_show",RATE_HIDE="cfg_rate_hide";
 let rateShown=false;
