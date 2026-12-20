@@ -24,7 +24,7 @@
   .cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
   @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
   @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } .hero h1 { font-size: 27px; } }
-  .card { background: #fff; color: #16306e; border-radius: 22px; padding: 26px 20px;
+  .card { position: relative; background: #fff; color: #16306e; border-radius: 22px; padding: 26px 20px;
     text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
   .card .icon { font-size: 64px; line-height: 1.2; }
   .card h2 { font-size: 25px; margin: 8px 0; }
@@ -41,6 +41,8 @@
   .btn-ans-dl { border-color: #0a7a3d; background: #e9f7ee; }
   .btn-ans-dl:hover { background: #d5efdd; }
   .footer { text-align: center; margin-top: 30px; }
+  .views { position: absolute; top: 14px; left: 14px; background: rgba(13,27,62,.85); color: #fff;
+    border-radius: 999px; padding: 4px 14px; font-size: 15px; font-weight: bold; }
   .credit { margin-top: 16px; font-size: 15px; opacity: .9; }
 </style>
 </head>
@@ -57,24 +59,27 @@
   </div>
   <div class="cards">
     <div class="card">
+      <span class="views">👁️ <span class="cnt" data-c="book_questions_view">0</span></span>
       <div class="icon">📘</div>
       <h2>الأسئلة</h2>
       <p>نسخة الطالب: أسئلة الكتاب المدرسي للوحدات الخمس ومسرد المصطلحات، جاهزة للحل والطباعة.</p>
       <div class="btns">
-        <a class="btn btn-view" href="book-questions-3prep-term1.pdf" target="_blank">👁️ عرض الأسئلة</a>
-        <a class="btn btn-dl" href="book-questions-3prep-term1.pdf" download>⬇️ تحميل</a>
+        <a class="btn btn-view" href="book-questions-3prep-term1.pdf" target="_blank" data-track-id="book_questions_view" data-track-cat="أسئلة الكتاب المدرسي" data-track-name="عرض الأسئلة - ثالث إعدادي">👁️ عرض الأسئلة</a>
+        <a class="btn btn-dl" href="book-questions-3prep-term1.pdf" download data-track-id="book_questions_download" data-track-cat="أسئلة الكتاب المدرسي" data-track-name="تحميل الأسئلة - ثالث إعدادي">⬇️ تحميل</a>
       </div>
     </div>
     <div class="card">
+      <span class="views">👁️ <span class="cnt" data-c="book_answers_view">0</span></span>
       <div class="icon">✅</div>
       <h2>نموذج الإجابة</h2>
       <p>نفس الأوراق مجابة: الإجابات مكتوبة بدل النقاط، والتعليم على الاختيار الصحيح في أسئلة «اختر».</p>
       <div class="btns">
-        <a class="btn btn-view btn-ans" href="book-questions-3prep-term1-answers.pdf" target="_blank">👁️ عرض الإجابة</a>
-        <a class="btn btn-dl btn-ans-dl" href="book-questions-3prep-term1-answers.pdf" download>⬇️ تحميل</a>
+        <a class="btn btn-view btn-ans" href="book-questions-3prep-term1-answers.pdf" target="_blank" data-track-id="book_answers_view" data-track-cat="أسئلة الكتاب المدرسي" data-track-name="عرض نموذج الإجابة - ثالث إعدادي">👁️ عرض الإجابة</a>
+        <a class="btn btn-dl btn-ans-dl" href="book-questions-3prep-term1-answers.pdf" download data-track-id="book_answers_download" data-track-cat="أسئلة الكتاب المدرسي" data-track-name="تحميل نموذج الإجابة - ثالث إعدادي">⬇️ تحميل</a>
       </div>
     </div>
     <div class="card">
+      <span class="views">👁️ <span class="cnt" data-c="book_training_open">0</span></span>
       <div class="icon">🎯</div>
       <h2>التدريب الإلكتروني</h2>
       <p>تدرب على أسئلة كل وحدة ومسرد المصطلحات اختيارًا من أربعة، واعرف درجتك وتصويب أخطائك فور الإرسال.</p>
@@ -88,5 +93,17 @@
     <div class="credit">💻 إعداد وتصميم: صبري محمد حمد 36864227</div>
   </div>
 </div>
+<script>
+const URL_SHEET="https://script.google.com/macros/s/AKfycbz_RZ_RFSzE8OH4yZJNDHhptdhQ_fBTubu8hJUZLjutbMJ6S4QmSkIXO7P8RLyum3qm/exec";
+let stats={};
+function refreshBadges(){document.querySelectorAll(".cnt").forEach(e=>{const v=stats[e.dataset.c];if(v!==undefined)e.textContent=v})}
+fetch(URL_SHEET).then(r=>r.json()).then(d=>{stats=d.stats||{};refreshBadges()}).catch(()=>{});
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-track-id]");if(!t)return;
+  const id=t.dataset.trackId,cat=t.dataset.trackCat||"عام",name=t.dataset.trackName||id;
+  stats[id]=(stats[id]||0)+1;refreshBadges();
+  fetch(URL_SHEET+"?action=click&id="+encodeURIComponent(id)+"&category="+encodeURIComponent(cat)+"&name="+encodeURIComponent(name),{mode:"no-cors",keepalive:true}).catch(()=>{});
+});
+</script>
 </body>
 </html>
