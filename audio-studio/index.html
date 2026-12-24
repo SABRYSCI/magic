@@ -20,14 +20,17 @@ footer{text-align:center;font-size:20px;line-height:1.9}
 </style></head><body>
 <h1>🎙️ استوديو صبري للصوت</h1>
 <div class="sub">استمع، حدّد بإصبعك على الموجة، احذف ما تريد ويُجمع الباقي، ادمج المقاطع، علِّ الصوت، واحفظ — كل ذلك داخل هاتفك، ولا يُرفع صوتك إلى أي موقع.<br>
-<b>تنبيه صادق:</b> التنقية هنا «تنقية خفيفة» داخل المتصفح (بوابة ضوضاء)، وليست بعمق DeepFilterNet؛ التنقية العميقة والعزل الأقوى في نسخة الكمبيوتر، لأن صفحات GitHub لا تشغّل برامج ويندوز.</div>
+<b>تنبيه صادق:</b> التنقية هنا «تنقية طيفية» أقوى من السابق داخل المتصفح، لكنها ليست بعمق DeepFilterNet؛ التنقية العميقة والعزل الأقوى في نسخة الكمبيوتر، لأن صفحات GitHub لا تشغّل برامج ويندوز. جرّب القوة المتوسطة أولًا، وارفعها إن بقي التشويش.</div>
 <div id="msg"></div><div id="err"></div>
 
 <div class="panel"><div id="drop">📂 اضغط هنا لاختيار مقطع أو عدة مقاطع صوتية<br><small>أو اسحبها وأفلتها هنا إن كنت على كمبيوتر</small></div>
 <input type="file" id="file" accept="audio/*,video/*" multiple hidden></div>
 
 <div class="panel">
- <div class="row"><button class="green" onclick="denoiseAll()">✨ تنقية خفيفة لكل المقاطع</button></div>
+ <div class="row"><label>قوة التنقية:</label>
+  <input type="range" id="strength" min="0" max="100" step="5" value="65" style="width:180px">
+  <b id="strengthVal">متوسطة (65)</b></div>
+ <div class="row" style="margin-top:8px"><button class="green" onclick="denoiseAll()">✨ تنقية طيفية لكل المقاطع</button></div>
  <div class="row" style="margin-top:8px"><label>شدة الصوت:</label>
   <input type="range" id="loud" min="-20" max="-10" step="1" value="-14" style="width:180px">
   <b id="loudVal">-14</b><span>(الأعلى = أقوى)</span>
@@ -71,23 +74,126 @@ function normalizeLoud(x,targetDb){
   for(let i=0;i<x.length;i++)out[i]=x[i]*g;
   return out;
 }
-function lightDenoise(x,sr){
-  const out=new Float32Array(x.length); let prevIn=0,prevOut=0; const a=0.995;
-  for(let i=0;i<x.length;i++){const y=a*(prevOut+x[i]-prevIn);out[i]=y;prevIn=x[i];prevOut=y}
-  const frame=Math.max(64,Math.floor(sr*0.02)), frames=Math.ceil(out.length/frame), levels=[];
-  for(let f=0;f<frames;f++){let s=0,c=0;for(let i=f*frame;i<Math.min(out.length,(f+1)*frame);i++){s+=out[i]*out[i];c++}
-    levels.push(Math.sqrt(s/Math.max(1,c)))}
-  const sorted=[...levels].sort((p,q)=>p-q);
-  const floor=sorted[Math.floor(sorted.length*0.2)]||0;
-  const thresh=Math.max(floor*2.2,0.004); let gain=1;
-  for(let f=0;f<frames;f++){
-    const target=levels[f]<thresh?0.12:1;
-    for(let i=f*frame;i<Math.min(out.length,(f+1)*frame);i++){
-      gain+=(target-gain)*0.002; out[i]*=gain;
+/* ===== تنقية طيفية STFT حقيقية (FFT مكتوبة هنا، بلا مكتبات) ===== */
+function fft(re,im,inverse){
+  const n=re.length;
+  for(let i=1,j=0;i<n;i++){
+    let bit=n>>1;
+    for(;j&bit;bit>>=1)j^=bit;
+    j^=bit;
+    if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}
+  }
+  for(let len=2;len<=n;len<<=1){
+    const ang=(inverse?2:-2)*Math.PI/len, wr=Math.cos(ang), wi=Math.sin(ang);
+    for(let i=0;i<n;i+=len){
+      let cwr=1,cwi=0;
+      for(let k=0;k<len/2;k++){
+        const ur=re[i+k],ui=im[i+k];
+        const vr=re[i+k+len/2]*cwr-im[i+k+len/2]*cwi;
+        const vi=re[i+k+len/2]*cwi+im[i+k+len/2]*cwr;
+        re[i+k]=ur+vr;im[i+k]=ui+vi;
+        re[i+k+len/2]=ur-vr;im[i+k+len/2]=ui-vi;
+        const nwr=cwr*wr-cwi*wi;cwi=cwr*wi+cwi*wr;cwr=nwr;
+      }
     }
   }
-  return out;
+  if(inverse)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}
 }
+function spectralDenoise(x,sr,strength){
+  const s=(strength===undefined?0.65:Math.max(0,Math.min(1,strength)));
+  if(x.length<2048||s<=0.01)return x.slice();
+  const N=sr>=32000?2048:1024, hop=N>>2, bins=N/2+1;
+  const win=new Float32Array(N);
+  for(let i=0;i<N;i++)win[i]=0.5-0.5*Math.cos(2*Math.PI*i/(N-1));
+  const frames=Math.max(1,Math.ceil((x.length-N)/hop)+1);
+  /* المرور الأول: مقادير الطيف لكل إطار */
+  const mags=new Float32Array(frames*bins), energy=new Float64Array(frames);
+  const re=new Float32Array(N),im=new Float32Array(N);
+  const loadFrame=f=>{
+    const start=f*hop;
+    for(let i=0;i<N;i++){const v=(start+i<x.length)?x[start+i]:0;re[i]=v*win[i];im[i]=0}
+    fft(re,im,false);
+  };
+  for(let f=0;f<frames;f++){
+    loadFrame(f);let e=0;
+    for(let b=0;b<bins;b++){const m=Math.hypot(re[b],im[b]);mags[f*bins+b]=m;e+=m*m}
+    energy[f]=e;
+  }
+  /* تقدير التشويش: أهدأ 15% من الإطارات + حد أدنى لكل تردد، والأصغر منهما */
+  const order=Array.from({length:frames},(_,i)=>i).sort((a,b)=>energy[a]-energy[b]);
+  const qStart=Math.floor(frames*0.08), quietCount=Math.max(3,Math.floor(frames*0.22));
+  const noise=new Float32Array(bins);
+  for(let q=0;q<quietCount;q++){const f=order[Math.min(frames-1,qStart+q)];
+    for(let b=0;b<bins;b++)noise[b]+=mags[f*bins+b]/quietCount}
+  /* إن كان أول نصف ثانية هادئًا فعلًا، ادمجه في التقدير */
+  const headFrames=Math.min(frames,Math.max(1,Math.round(0.5*sr/hop)));
+  let headE=0;for(let f=0;f<headFrames;f++)headE+=energy[f]/headFrames;
+  const quietE=energy[order[Math.floor(quietCount/2)]]||1;
+  if(headE<quietE*2.5){
+    for(let b=0;b<bins;b++){let h=0;
+      for(let f=0;f<headFrames;f++)h+=mags[f*bins+b]/headFrames;
+      noise[b]=Math.min(noise[b],h*1.15)}
+  }
+  /* حد أدنى إحصائي لكل تردد يحمي من تلوث التقدير بالكلام */
+  const col=new Float32Array(frames);
+  for(let b=0;b<bins;b++){
+    for(let f=0;f<frames;f++)col[f]=mags[f*bins+b];
+    const sorted=Float32Array.from(col).sort();
+    const p15=sorted[Math.floor(frames*0.15)]*1.45;
+    noise[b]=Math.max(p15,0.6*noise[b]);
+  }
+  /* كسب الطرح الطيفي مع أرضية وتنعيم */
+  const alpha=0.8+3.4*s, floorG=0.28-0.22*s;
+  const refE=energy[order[Math.min(frames-1,Math.floor(frames*0.30))]]||1;
+  const loudE=energy[order[Math.min(frames-1,Math.floor(frames*0.85))]]||refE;
+  /* البوابة تعمل بقوة فقط إن كان الكلام أعلى بكثير من الفواصل،
+     وإلا خفّت حتى لا تأكل الكلام في التسجيلات شديدة التشويش */
+  const contrastDb=10*Math.log10(Math.max(1,loudE/Math.max(refE,1e-12)));
+  const gateAmt=Math.max(0,Math.min(1,(contrastDb-10)/12));
+  const gateFloor=0.35-0.27*s;
+  const gains=new Float32Array(frames*bins);
+  for(let f=0;f<frames;f++){
+    /* بوابة ناعمة: الإطارات القريبة من مستوى الفواصل تُكتم أكثر */
+    const t=Math.min(1,energy[f]/(refE*9));
+    const gate=1-gateAmt*(1-(gateFloor+(1-gateFloor)*Math.pow(t,0.7)));
+    for(let b=0;b<bins;b++){
+      const m=mags[f*bins+b], ratio=noise[b]/Math.max(m,1e-9);
+      let g=Math.sqrt(Math.max(floorG*floorG,1-alpha*ratio*ratio));
+      if(b*sr/N<70)g*=0.25;               /* همهمة منخفضة جدًا */
+      gains[f*bins+b]=g*gate;
+    }
+  }
+  /* تنعيم ترددي (3 حزم) ثم زمني */
+  const tmp=new Float32Array(bins);
+  for(let f=0;f<frames;f++){
+    for(let b=0;b<bins;b++){
+      const a=gains[f*bins+Math.max(0,b-1)],c=gains[f*bins+b],d=gains[f*bins+Math.min(bins-1,b+1)];
+      tmp[b]=0.25*a+0.5*c+0.25*d;
+    }
+    gains.set(tmp,f*bins);
+  }
+  for(let f=1;f<frames;f++){
+    for(let b=0;b<bins;b++){
+      const prev=gains[(f-1)*bins+b],cur=gains[f*bins+b];
+      const k=cur<prev?0.55:0.35;          /* هبوط أسرع من الصعود */
+      gains[f*bins+b]=prev+(cur-prev)*k;
+    }
+  }
+  /* المرور الثاني: تطبيق الكسب وإعادة التركيب overlap-add */
+  const out=new Float32Array(x.length+N), norm=new Float32Array(x.length+N);
+  for(let f=0;f<frames;f++){
+    loadFrame(f);
+    for(let b=0;b<bins;b++){const g=gains[f*bins+b];re[b]*=g;im[b]*=g}
+    for(let b=1;b<N/2;b++){re[N-b]=re[b];im[N-b]=-im[b]}
+    fft(re,im,true);
+    const start=f*hop;
+    for(let i=0;i<N;i++){out[start+i]+=re[i]*win[i];norm[start+i]+=win[i]*win[i]}
+  }
+  const result=new Float32Array(x.length);
+  for(let i=0;i<x.length;i++)result[i]=norm[i]>1e-6?out[i]/norm[i]:0;
+  return result;
+}
+function lightDenoise(x,sr){return spectralDenoise(x,sr,0.65)}
 function encodeWAV(x,sr){
   const buf=new ArrayBuffer(44+x.length*2), v=new DataView(buf);
   const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
@@ -100,7 +206,7 @@ function encodeWAV(x,sr){
   return buf;
 }
 if(typeof module!=="undefined"&&module.exports){
-  module.exports={sliceSamples,deleteRegion,concatSamples,normalizeLoud,lightDenoise,encodeWAV,rms};
+  module.exports={sliceSamples,deleteRegion,concatSamples,normalizeLoud,lightDenoise,spectralDenoise,encodeWAV,rms};
 }
 
 /* ===== واجهة المتصفح ===== */
@@ -111,6 +217,10 @@ const note=m=>{$("msg").textContent=m||"";$("err").textContent=""};
 const fail=m=>{$("err").textContent=m||"";$("msg").textContent=""};
 const loud=()=>+$("loud").value;
 $("loud").oninput=()=>$("loudVal").textContent=$("loud").value;
+const strength=()=>+$("strength").value/100;
+const strengthLabel=v=>v<35?"خفيفة":v<75?"متوسطة":"قوية";
+$("strength").oninput=()=>$("strengthVal").textContent=
+  strengthLabel(+$("strength").value)+" ("+$("strength").value+")";
 const dur=c=>c.samples.length/c.sr;
 function pushHistory(c){c.history.push(c.samples)}
 function refreshAudio(c){
@@ -130,7 +240,7 @@ function render(){
       <button class="red" onclick="trim(${c.id},false)">✂️ حذف المحدد</button>
       <button onclick="trim(${c.id},true)">📌 الاحتفاظ بالمحدد فقط</button>
       <button class="gray" ${c.history.length?"":"disabled"} onclick="undo(${c.id})">↩️ تراجع</button>
-      <button class="green" onclick="denoiseOne(${c.id})">✨ تنقية خفيفة</button>
+      <button class="green" onclick="denoiseOne(${c.id})">✨ تنقية طيفية</button>
       <button onclick="loudOne(${c.id})">🔊 تعلية</button>
       <button class="gray" onclick="move(${c.id},-1)">⬆️ أعلى</button>
       <button class="gray" onclick="move(${c.id},1)">⬇️ أسفل</button>
@@ -170,11 +280,14 @@ window.undo=id=>{const c=byId(id);if(c.history.length){c.samples=c.history.pop()
 window.move=(id,dir)=>{const i=clips.findIndex(c=>c.id===id),j=i+dir;
   if(j>=0&&j<clips.length){[clips[i],clips[j]]=[clips[j],clips[i]];render()}};
 window.removeClip=id=>{if(confirm("حذف هذا المقطع من القائمة؟")){clips=clips.filter(c=>c.id!==id);render()}};
-window.denoiseOne=id=>{const c=byId(id);pushHistory(c);c.samples=lightDenoise(c.samples,c.sr);
-  refreshAudio(c);render();note("تمت التنقية الخفيفة ✓")};
+window.denoiseOne=id=>{const c=byId(id);note("جارٍ التنقية الطيفية… انتظر قليلًا");
+  setTimeout(()=>{pushHistory(c);c.samples=spectralDenoise(c.samples,c.sr,strength());
+  refreshAudio(c);render();note("تمت التنقية الطيفية ✓ استمع وقارن، والتراجع متاح.")},30)};
 window.denoiseAll=()=>{if(!clips.length)return fail("اختر مقطعًا أولًا.");
-  clips.forEach(c=>{pushHistory(c);c.samples=lightDenoise(c.samples,c.sr);refreshAudio(c)});
-  render();note("تمت التنقية الخفيفة لكل المقاطع ✓")};
+  note("جارٍ التنقية الطيفية لكل المقاطع… انتظر قليلًا");
+  setTimeout(()=>{clips.forEach(c=>{pushHistory(c);
+    c.samples=spectralDenoise(c.samples,c.sr,strength());refreshAudio(c)});
+  render();note("تمت التنقية الطيفية لكل المقاطع ✓ استمع وقارن.")},30)};
 window.loudOne=id=>{const c=byId(id);pushHistory(c);c.samples=normalizeLoud(c.samples,loud());
   refreshAudio(c);render();note("تمت التعلية والموازنة ✓")};
 window.loudAll=()=>{if(!clips.length)return fail("اختر مقطعًا أولًا.");
