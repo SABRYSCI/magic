@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو صبري للصوت</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,Tahoma,Arial,sans-serif;background:#f4f6fb;color:#17233b;margin:0;padding:14px;font-size:18px}
+h1{font-size:28px;margin:4px 0}.sub{color:#52617c;margin-bottom:12px;line-height:1.6}
+.panel{background:#fff;border:2px solid #d7e0f0;border-radius:16px;padding:14px;margin-bottom:14px}
+#drop{border:3px dashed #7aa2e8;border-radius:16px;padding:26px 10px;text-align:center;font-size:21px;background:#eef4ff}
+button{font-size:18px;padding:12px 16px;border:0;border-radius:12px;background:#2563eb;color:#fff;margin:4px;min-height:52px}
+button.gray{background:#64748b}button.red{background:#dc2626}button.green{background:#059669}button:disabled{background:#aab6c8}
+select,input[type=range]{font-size:18px;padding:8px}
+.clip{border:2px solid #d7e0f0;border-radius:14px;padding:12px;margin:12px 0;background:#fbfcff}
+.clip h3{margin:0 0 6px;font-size:20px;word-break:break-word}
+canvas{width:100%;height:100px;background:#0f2040;border-radius:10px;touch-action:none}
+audio{width:100%;margin:8px 0}.sel{font-weight:bold;color:#1d4ed8;min-height:27px}
+#msg{font-weight:bold;color:#065f46;min-height:28px}#err{font-weight:bold;color:#b91c1c;min-height:28px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}label{font-weight:bold}
+footer{text-align:center;font-size:20px;line-height:1.9}
+</style></head><body>
+<h1>🎙️ استوديو صبري للصوت</h1>
+<div class="sub">استمع، حدّد بإصبعك على الموجة، احذف ما تريد ويُجمع الباقي، ادمج المقاطع، علِّ الصوت، واحفظ — كل ذلك داخل هاتفك، ولا يُرفع صوتك إلى أي موقع.<br>
+<b>تنبيه صادق:</b> التنقية هنا «تنقية خفيفة» داخل المتصفح (بوابة ضوضاء)، وليست بعمق DeepFilterNet؛ التنقية العميقة والعزل الأقوى في نسخة الكمبيوتر، لأن صفحات GitHub لا تشغّل برامج ويندوز.</div>
+<div id="msg"></div><div id="err"></div>
+
+<div class="panel"><div id="drop">📂 اضغط هنا لاختيار مقطع أو عدة مقاطع صوتية<br><small>أو اسحبها وأفلتها هنا إن كنت على كمبيوتر</small></div>
+<input type="file" id="file" accept="audio/*,video/*" multiple hidden></div>
+
+<div class="panel">
+ <div class="row"><button class="green" onclick="denoiseAll()">✨ تنقية خفيفة لكل المقاطع</button></div>
+ <div class="row" style="margin-top:8px"><label>شدة الصوت:</label>
+  <input type="range" id="loud" min="-20" max="-10" step="1" value="-14" style="width:180px">
+  <b id="loudVal">-14</b><span>(الأعلى = أقوى)</span>
+  <button onclick="loudAll()">🔊 تعلية وموازنة الكل</button></div>
+ <div class="row" style="margin-top:8px">
+  <button onclick="mergeAll()">🧩 دمج الكل في مقطع واحد</button>
+  <button class="green" onclick="save()">💾 حفظ وتنزيل WAV</button></div>
+ <div class="sub">الحفظ بصيغة WAV عالية الجودة؛ هي الصيغة الموثوقة داخل متصفح الهاتف دون مكتبات خارجية. إن بقيت عدة مقاطع، فالحفظ يدمجها بترتيبها تلقائيًا.</div>
+</div>
+
+<div id="clips"></div>
+
+<footer class="panel"><b>إعداد وتصميم: صبري محمد حمد</b><br>
+للاستفسار: <a href="tel:+97336864227">0097336864227</a> |
+<a href="https://wa.me/97336864227" target="_blank" rel="noopener">واتساب</a></footer>
+
+<script>
+"use strict";
+/* ===== دوال نقية قابلة للاختبار (تعمل على عينات أحادية Float32Array) ===== */
+function sliceSamples(x,start,end,sr){
+  const a=Math.max(0,Math.floor(start*sr)), b=Math.min(x.length,Math.ceil(end*sr));
+  return x.slice(a,Math.max(a,b));
+}
+function deleteRegion(x,start,end,sr){
+  const a=Math.max(0,Math.floor(start*sr)), b=Math.min(x.length,Math.ceil(end*sr));
+  const out=new Float32Array(x.length-(b-a));
+  out.set(x.subarray(0,a),0); out.set(x.subarray(b),a); return out;
+}
+function concatSamples(list){
+  let n=0; for(const x of list)n+=x.length;
+  const out=new Float32Array(n); let o=0;
+  for(const x of list){out.set(x,o);o+=x.length} return out;
+}
+function rms(x){let s=0;for(let i=0;i<x.length;i++)s+=x[i]*x[i];return Math.sqrt(s/Math.max(1,x.length))}
+function normalizeLoud(x,targetDb){
+  const r=rms(x); if(r<1e-6)return x.slice();
+  let g=Math.pow(10,targetDb/20)/r, peak=0;
+  for(let i=0;i<x.length;i++)peak=Math.max(peak,Math.abs(x[i]));
+  if(peak*g>0.89)g=0.89/peak;
+  const out=new Float32Array(x.length);
+  for(let i=0;i<x.length;i++)out[i]=x[i]*g;
+  return out;
+}
+function lightDenoise(x,sr){
+  const out=new Float32Array(x.length); let prevIn=0,prevOut=0; const a=0.995;
+  for(let i=0;i<x.length;i++){const y=a*(prevOut+x[i]-prevIn);out[i]=y;prevIn=x[i];prevOut=y}
+  const frame=Math.max(64,Math.floor(sr*0.02)), frames=Math.ceil(out.length/frame), levels=[];
+  for(let f=0;f<frames;f++){let s=0,c=0;for(let i=f*frame;i<Math.min(out.length,(f+1)*frame);i++){s+=out[i]*out[i];c++}
+    levels.push(Math.sqrt(s/Math.max(1,c)))}
+  const sorted=[...levels].sort((p,q)=>p-q);
+  const floor=sorted[Math.floor(sorted.length*0.2)]||0;
+  const thresh=Math.max(floor*2.2,0.004); let gain=1;
+  for(let f=0;f<frames;f++){
+    const target=levels[f]<thresh?0.12:1;
+    for(let i=f*frame;i<Math.min(out.length,(f+1)*frame);i++){
+      gain+=(target-gain)*0.002; out[i]*=gain;
+    }
+  }
+  return out;
+}
+function encodeWAV(x,sr){
+  const buf=new ArrayBuffer(44+x.length*2), v=new DataView(buf);
+  const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  ws(0,"RIFF");v.setUint32(4,36+x.length*2,true);ws(8,"WAVEfmt ");
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+  ws(36,"data");v.setUint32(40,x.length*2,true);
+  for(let i=0;i<x.length;i++){const s=Math.max(-1,Math.min(1,x[i]));
+    v.setInt16(44+i*2,s<0?s*0x8000:s*0x7FFF,true)}
+  return buf;
+}
+if(typeof module!=="undefined"&&module.exports){
+  module.exports={sliceSamples,deleteRegion,concatSamples,normalizeLoud,lightDenoise,encodeWAV,rms};
+}
+
+/* ===== واجهة المتصفح ===== */
+if(typeof document!=="undefined"){
+let clips=[],SEL={},uid=1;const $=id=>document.getElementById(id);
+const fmtT=s=>{s=Math.max(0,s||0);return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")+"."+Math.floor((s%1)*10)};
+const note=m=>{$("msg").textContent=m||"";$("err").textContent=""};
+const fail=m=>{$("err").textContent=m||"";$("msg").textContent=""};
+const loud=()=>+$("loud").value;
+$("loud").oninput=()=>$("loudVal").textContent=$("loud").value;
+const dur=c=>c.samples.length/c.sr;
+function pushHistory(c){c.history.push(c.samples)}
+function refreshAudio(c){
+  if(c.url)URL.revokeObjectURL(c.url);
+  c.url=URL.createObjectURL(new Blob([encodeWAV(c.samples,c.sr)],{type:"audio/wav"}));
+}
+function render(){
+  const box=$("clips");
+  box.innerHTML=clips.length?"":"<div class='panel'>لا توجد مقاطع بعد. اختر أول مقطع من الأعلى.</div>";
+  clips.forEach((c,i)=>{
+    const d=document.createElement("div");d.className="clip";
+    d.innerHTML=`<h3>${i+1}. ${c.name} <small>(${fmtT(dur(c))})</small></h3>
+     <canvas id="cv-${c.id}" width="1000" height="100"></canvas>
+     <div class="sel" id="sel-${c.id}">اسحب بإصبعك أو الماوس على الموجة لتحديد جزء.</div>
+     <audio controls src="${c.url}"></audio>
+     <div class="row">
+      <button class="red" onclick="trim(${c.id},false)">✂️ حذف المحدد</button>
+      <button onclick="trim(${c.id},true)">📌 الاحتفاظ بالمحدد فقط</button>
+      <button class="gray" ${c.history.length?"":"disabled"} onclick="undo(${c.id})">↩️ تراجع</button>
+      <button class="green" onclick="denoiseOne(${c.id})">✨ تنقية خفيفة</button>
+      <button onclick="loudOne(${c.id})">🔊 تعلية</button>
+      <button class="gray" onclick="move(${c.id},-1)">⬆️ أعلى</button>
+      <button class="gray" onclick="move(${c.id},1)">⬇️ أسفل</button>
+      <button class="red" onclick="removeClip(${c.id})">🗑️ حذف من القائمة</button>
+     </div>`;
+    box.appendChild(d);drawWave(c);bindSelect(c);
+  });
+}
+function drawWave(c){
+  const cv=$("cv-"+c.id);if(!cv)return;const g=cv.getContext("2d"),W=cv.width,H=cv.height;
+  const step=Math.max(1,Math.floor(c.samples.length/W));
+  g.fillStyle="#0f2040";g.fillRect(0,0,W,H);g.fillStyle="#7dd3fc";
+  for(let x=0;x<W;x++){let mx=0;for(let j=0;j<step;j+=Math.max(1,step>>4))mx=Math.max(mx,Math.abs(c.samples[x*step+j]||0));
+    const h=Math.max(2,mx*H);g.fillRect(x,(H-h)/2,1,h)}
+  const s=SEL[c.id];if(s){g.fillStyle="rgba(250,204,21,.45)";g.fillRect(s[0]/dur(c)*W,0,(s[1]-s[0])/dur(c)*W,H)}
+}
+function bindSelect(c){
+  const cv=$("cv-"+c.id);let down=null;
+  const pos=e=>{const r=cv.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*dur(c)};
+  cv.addEventListener("pointerdown",e=>{down=pos(e);cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener("pointermove",e=>{if(down===null)return;const p=pos(e);
+    SEL[c.id]=[Math.min(down,p),Math.max(down,p)];
+    $("sel-"+c.id).textContent=`المحدد: من ${fmtT(SEL[c.id][0])} إلى ${fmtT(SEL[c.id][1])}`;drawWave(c)});
+  cv.addEventListener("pointerup",e=>{const p=pos(e);
+    if(down!==null&&Math.abs(p-down)<0.05){const a=cv.parentElement.querySelector("audio");
+      a.currentTime=p;a.play();delete SEL[c.id];$("sel-"+c.id).textContent="اسحب على الموجة لتحديد جزء."}
+    down=null;drawWave(c)});
+}
+const byId=id=>clips.find(c=>c.id===id);
+window.trim=(id,keep)=>{const c=byId(id),s=SEL[id];
+  if(!s)return fail("حدّد جزءًا أولًا بالسحب على الموجة.");
+  if(s[1]-s[0]<0.05)return fail("المنطقة المحددة قصيرة جدًا.");
+  pushHistory(c);
+  c.samples=keep?sliceSamples(c.samples,s[0],s[1],c.sr):deleteRegion(c.samples,s[0],s[1],c.sr);
+  delete SEL[id];refreshAudio(c);render();note(keep?"احتفظنا بالمحدد فقط ✓":"حُذف المحدد وجُمع الباقي ✓")};
+window.undo=id=>{const c=byId(id);if(c.history.length){c.samples=c.history.pop();refreshAudio(c);render();note("تم التراجع ✓")}};
+window.move=(id,dir)=>{const i=clips.findIndex(c=>c.id===id),j=i+dir;
+  if(j>=0&&j<clips.length){[clips[i],clips[j]]=[clips[j],clips[i]];render()}};
+window.removeClip=id=>{if(confirm("حذف هذا المقطع من القائمة؟")){clips=clips.filter(c=>c.id!==id);render()}};
+window.denoiseOne=id=>{const c=byId(id);pushHistory(c);c.samples=lightDenoise(c.samples,c.sr);
+  refreshAudio(c);render();note("تمت التنقية الخفيفة ✓")};
+window.denoiseAll=()=>{if(!clips.length)return fail("اختر مقطعًا أولًا.");
+  clips.forEach(c=>{pushHistory(c);c.samples=lightDenoise(c.samples,c.sr);refreshAudio(c)});
+  render();note("تمت التنقية الخفيفة لكل المقاطع ✓")};
+window.loudOne=id=>{const c=byId(id);pushHistory(c);c.samples=normalizeLoud(c.samples,loud());
+  refreshAudio(c);render();note("تمت التعلية والموازنة ✓")};
+window.loudAll=()=>{if(!clips.length)return fail("اختر مقطعًا أولًا.");
+  clips.forEach(c=>{pushHistory(c);c.samples=normalizeLoud(c.samples,loud());refreshAudio(c)});
+  render();note("تمت تعلية وموازنة كل المقاطع ✓")};
+window.mergeAll=()=>{if(clips.length<2)return fail("الدمج يحتاج مقطعين على الأقل.");
+  if(!confirm("دمج كل المقاطع في مقطع واحد؟"))return;
+  const sr=clips[0].sr;
+  const merged={id:uid++,name:"المقطع المدمج",sr,history:[],
+    samples:concatSamples(clips.map(c=>c.samples))};
+  clips=[merged];refreshAudio(merged);render();note("تم الدمج في مقطع واحد ✓")};
+window.save=()=>{if(!clips.length)return fail("اختر مقطعًا أولًا.");
+  const sr=clips[0].sr;
+  const all=normalizeLoud(concatSamples(clips.map(c=>c.samples)),loud());
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([encodeWAV(all,sr)],{type:"audio/wav"}));
+  a.download="صوت-صبري-المنقى.wav";a.click();
+  note("تم تجهيز الملف ✓ ابحث عنه في التنزيلات.")};
+async function upload(files){
+  const ac=new (window.AudioContext||window.webkitAudioContext)();
+  for(const f of files){
+    try{note("جارٍ تجهيز: "+f.name);
+      const audio=await ac.decodeAudioData(await f.arrayBuffer());
+      const n=audio.length,mono=new Float32Array(n);
+      for(let ch=0;ch<audio.numberOfChannels;ch++){const d=audio.getChannelData(ch);
+        for(let i=0;i<n;i++)mono[i]+=d[i]/audio.numberOfChannels}
+      const c={id:uid++,name:f.name.replace(/\.[^.]+$/,""),sr:audio.sampleRate,
+               samples:mono,history:[]};
+      clips.push(c);refreshAudio(c);render();note("أُضيف المقطع ✓ استمع وحدّد ما تريد حذفه.");
+    }catch(e){fail("تعذّرت قراءة «"+f.name+"». جرّب ملف صوت آخر.")}}
+}
+const drop=$("drop"),file=$("file");
+drop.onclick=()=>file.click();file.onchange=()=>upload(file.files);
+["dragover","dragenter"].forEach(ev=>drop.addEventListener(ev,e=>e.preventDefault()));
+drop.addEventListener("drop",e=>{e.preventDefault();upload(e.dataTransfer.files)});
+render();
+}
+</script></body></html>
