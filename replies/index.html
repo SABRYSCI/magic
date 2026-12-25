@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>الردود الجاهزة — أذكار وأدعية متجددة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#e8f0ea; --card:#ffffff; --ink:#17352a; --muted:#5d7268;
+        --green:#0d5c43; --green-dark:#0a4a36; --green-soft:#e2efe6;
+        --line:#cfded3; --gold:#b07d2b; --gold-soft:#fdf6e9;
+        --radius:14px;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      button,input,textarea{font:inherit}
+      button{cursor:pointer; min-height:44px}
+      .wrap{max-width:1040px; margin:0 auto; padding:22px 16px 40px}
+
+      header{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap}
+      h1{font-size:clamp(24px,4.5vw,34px); margin:0 0 4px; font-weight:700}
+      .subtitle{margin:0; color:var(--muted); font-size:15.5px; line-height:1.7}
+      .count-badge{
+        background:var(--green-soft); color:var(--green); border:1px solid var(--line);
+        border-radius:999px; padding:6px 14px; font-weight:600; font-size:14px; white-space:nowrap; margin-top:6px;
+      }
+
+      .mode-toggle{
+        display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:18px 0 10px;
+        background:var(--green-soft); border:1px solid var(--line); border-radius:var(--radius); padding:6px;
+      }
+      .mode-toggle button{
+        border:0; border-radius:10px; background:transparent; color:var(--ink);
+        font-weight:700; font-size:16.5px; padding:12px 8px; transition:background .15s,color .15s;
+      }
+      .mode-toggle button[aria-pressed="true"]{background:var(--green); color:#fff}
+      .mode-toggle button:hover:not([aria-pressed="true"]){background:#d3e6da}
+
+      .hint{margin:8px 2px 14px; font-size:15px; line-height:1.8}
+      .hint strong{color:var(--green-dark)}
+
+      .search{
+        width:100%; padding:13px 16px; border:1px solid var(--line); border-radius:var(--radius);
+        background:var(--card); font-size:16px; color:var(--ink); outline:none;
+      }
+      .search:focus{border-color:var(--green); box-shadow:0 0 0 3px rgba(13,92,67,.15)}
+      .no-results{display:none; text-align:center; color:var(--muted); padding:22px 0 6px; font-size:15px}
+
+      .layout{display:grid; grid-template-columns:1.12fr .88fr; gap:18px; margin-top:16px; align-items:start}
+      .grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+      .cat-btn{
+        text-align:right; background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+        padding:12px 16px; color:var(--ink); transition:border-color .15s,background .15s,transform .1s;
+      }
+      .cat-btn:hover{border-color:var(--green)}
+      .cat-btn:active{transform:scale(.985)}
+      .cat-btn .t{display:block; font-weight:700; font-size:17px; line-height:1.5}
+      .cat-btn .s{display:block; color:var(--muted); font-size:13.5px; margin-top:2px; line-height:1.6}
+      .cat-btn.active{background:var(--green); border-color:var(--green); color:#fff}
+      .cat-btn.active .s{color:#cfe6d8}
+
+      .preview{
+        background:var(--card); border:1px solid var(--line); border-radius:18px;
+        padding:18px; position:sticky; top:16px; box-shadow:0 8px 28px rgba(23,53,42,.07);
+      }
+      .preview-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px}
+      .preview-title{font-size:21px; font-weight:700; margin:0}
+      .fresh-badge{
+        background:var(--gold-soft); color:var(--gold); border:1px solid #ecd9ae;
+        font-size:12.5px; font-weight:600; border-radius:999px; padding:4px 11px; white-space:nowrap;
+      }
+      .preview-actions{display:grid; grid-template-columns:1fr auto; gap:10px; margin-bottom:14px}
+      .btn{
+        border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink);
+        font-weight:700; font-size:16px; padding:12px 18px; transition:background .15s,border-color .15s;
+      }
+      .btn:hover{border-color:var(--green)}
+      .btn-primary{background:var(--green); border-color:var(--green); color:#fff}
+      .btn-primary:hover{background:var(--green-dark)}
+      .btn-block{width:100%}
+      .reply-box{
+        background:var(--green-soft); border-radius:var(--radius); padding:20px 18px;
+        font-family:"Amiri",serif; font-size:21px; line-height:2.05; white-space:pre-line;
+        min-height:128px; overflow-wrap:anywhere;
+      }
+      .reply-box.flash{animation:flash .45s ease}
+      @keyframes flash{from{background:#cfe6d8} to{background:var(--green-soft)}}
+      @media (prefers-reduced-motion:reduce){ .reply-box.flash{animation:none} html{scroll-behavior:auto} }
+      .preview .btn-block{margin-top:14px}
+
+      .basket-list{display:flex; flex-direction:column; gap:10px}
+      .basket-item{background:var(--green-soft); border-radius:var(--radius); padding:14px 16px; position:relative}
+      .basket-item .b-title{font-size:13px; font-weight:700; color:var(--green); margin-bottom:4px}
+      .basket-item .b-text{font-family:"Amiri",serif; font-size:19px; line-height:1.95; white-space:pre-line; overflow-wrap:anywhere}
+      .basket-item .b-remove{
+        position:absolute; top:8px; left:8px; width:36px; height:36px; min-height:36px;
+        border:0; border-radius:50%; background:transparent; color:var(--muted); font-size:17px; line-height:1;
+      }
+      .basket-item .b-remove:hover{background:#fff; color:#a33}
+      .basket-empty{color:var(--muted); text-align:center; padding:26px 10px; line-height:1.9; font-size:15px}
+      .basket-actions{display:grid; grid-template-columns:1fr auto; gap:10px; margin-top:14px}
+
+      .panel{
+        background:var(--card); border:1px solid var(--line); border-radius:18px;
+        padding:22px; margin-top:22px;
+      }
+      .panel h2{margin:0 0 8px; font-size:21px}
+      .panel p{margin:0 0 16px; color:var(--muted); line-height:1.9; font-size:15px}
+      .panel label{display:block; font-weight:700; margin:14px 0 7px; font-size:15px}
+      .panel input[type="text"], .panel textarea{
+        width:100%; padding:13px 15px; border:1px solid var(--line); border-radius:12px;
+        background:#f2f7f3; font-size:16px; color:var(--ink); outline:none; resize:vertical;
+      }
+      .panel input[type="text"]:focus, .panel textarea:focus{border-color:var(--green); box-shadow:0 0 0 3px rgba(13,92,67,.15)}
+      .check-row{display:flex; align-items:center; gap:10px; margin-top:16px; font-size:15px}
+      .check-row input{width:22px; height:22px; accent-color:var(--green); flex:none}
+      .check-row label{margin:0; font-weight:500; cursor:pointer; padding:8px 0}
+      .save-row{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:18px}
+      .save-row .note{color:var(--muted); font-size:13.5px; line-height:1.7}
+      .io-row{
+        display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+        border-top:1px solid var(--line); margin-top:20px; padding-top:18px;
+      }
+      .io-row .note{color:var(--muted); font-size:14px}
+      .io-btns{display:flex; gap:10px; flex-wrap:wrap}
+      .io-btns .btn{font-size:15px; padding:10px 16px}
+
+      .github-bar{
+        display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+        background:var(--green); color:#fff; border-radius:18px; padding:20px 22px; margin-top:22px;
+      }
+      .github-bar h2{margin:0 0 4px; font-size:19px}
+      .github-bar p{margin:0; color:#cfe6d8; font-size:14.5px; line-height:1.8}
+      .github-bar .btn{background:#fff; border-color:#fff; color:var(--green-dark); white-space:nowrap}
+      .github-bar .btn:hover{background:var(--green-soft)}
+
+      footer{text-align:center; color:var(--muted); font-size:14px; line-height:1.9; margin-top:24px}
+
+      .toast{
+        position:fixed; right:50%; transform:translate(50%,20px); z-index:50;
+        bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        background:var(--ink); color:#fff; font-weight:600; font-size:15px;
+        padding:12px 22px; border-radius:999px; opacity:0; pointer-events:none;
+        transition:opacity .25s,transform .25s; max-width:92vw; text-align:center;
+        box-shadow:0 10px 30px rgba(0,0,0,.25);
+      }
+      .toast.show{opacity:1; transform:translate(50%,0)}
+
+      @media (max-width:860px){
+        .layout{grid-template-columns:1fr}
+        .preview{order:-1; position:static}
+        .reply-box{font-size:20px}
+      }
+      @media (max-width:430px){
+        .grid{grid-template-columns:1fr 1fr; gap:8px}
+        .cat-btn{padding:11px 12px}
+        .cat-btn .t{font-size:15.5px}
+        .cat-btn .s{font-size:12.5px}
+        .preview-actions{grid-template-columns:1fr auto}
+        .panel{padding:18px 16px}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <h1>اختر العنوان، وانسخ الرد</h1>
+          <p class="subtitle">الأدعية والإيموجي تتغيّر كل مرة، ويمكنك نسخ رد واحد أو تجميع عدة ردود في رسالة واحدة.</p>
+        </div>
+        <span class="count-badge" id="countBadge">21 عنوانًا جاهزًا</span>
+      </header>
+
+      <div class="mode-toggle" role="group" aria-label="طريقة النسخ">
+        <button type="button" id="modeSingle" aria-pressed="true">رد واحد</button>
+        <button type="button" id="modeCollect" aria-pressed="false">تجميع عدة ردود 🧺</button>
+      </div>
+
+      <p class="hint" id="hint">اضغط أي عنوان فيظهر رده جاهزًا، ثم انسخه والصقه في واتساب. وللجمع بين أكثر من رد اختر <strong>«تجميع عدة ردود»</strong>. وكلما عدت إلى العنوان نفسه وجدت صيغة جديدة.</p>
+
+      <input class="search" id="search" type="search" placeholder="ابحث عن عنوان..." aria-label="ابحث عن عنوان" />
+
+      <div class="layout">
+        <div>
+          <div class="grid" id="grid"></div>
+          <p class="no-results" id="noResults">لا يوجد عنوان مطابق لبحثك.</p>
+        </div>
+
+        <section class="preview" id="preview" aria-live="polite">
+          <div class="preview-head">
+            <h2 class="preview-title" id="previewTitle">أمي 🌸</h2>
+            <span class="fresh-badge">يتغيّر كل مرة</span>
+          </div>
+
+          <div id="singleView">
+            <div class="preview-actions">
+              <button type="button" class="btn btn-primary" id="copyBtn">نسخ الرد 📋</button>
+              <button type="button" class="btn" id="anotherBtn">رد آخر 🔄</button>
+            </div>
+            <div class="reply-box" id="replyBox"></div>
+            <button type="button" class="btn btn-block" id="addToBasketBtn">أضف هذا الرد وجمّع معه ردودًا أخرى 🧺</button>
+          </div>
+
+          <div id="collectView" hidden>
+            <div class="basket-list" id="basketList"></div>
+            <div class="basket-actions">
+              <button type="button" class="btn btn-primary" id="copyAllBtn">نسخ الكل 📋</button>
+              <button type="button" class="btn" id="clearBasketBtn">إفراغ 🗑️</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="addTitle">
+        <h2 id="addTitle">➕ إضافة اختصار جديد</h2>
+        <p>اكتب عنوانًا قصيرًا ونص الرد، وسيظهر عنوانك مع العناوين بالأعلى. وإذا أردت أن يتغيّر الرد كل مرة، اكتب أكثر من صيغة وافصل بين كل صيغة وأخرى بسطر فيه <strong>---</strong> فقط، وستُختار صيغة مختلفة في كل مرة.</p>
+
+        <label for="newTitle">عنوان الاختصار</label>
+        <input type="text" id="newTitle" placeholder="مثال: صباح العمل، أو: تهنئة" />
+
+        <label for="newText">نص الرد</label>
+        <textarea id="newText" rows="4" placeholder="اكتب الرد الجاهز للنسخ هنا..."></textarea>
+
+        <div class="check-row">
+          <input type="checkbox" id="newEmoji" />
+          <label for="newEmoji">أضف إيموجي مختلفًا في نهاية الرد كل مرة 🌸</label>
+        </div>
+
+        <div class="save-row">
+          <button type="button" class="btn btn-primary" id="saveCustomBtn">حفظ الاختصار</button>
+          <span class="note">يبقى اختصارك في هذه الجلسة؛ صدّره من الأسفل للاحتفاظ به أو نقله لجهاز آخر.</span>
+        </div>
+
+        <div class="io-row">
+          <span class="note">للاحتفاظ بنسخة من عباراتك أو نقلها لجهاز آخر:</span>
+          <div class="io-btns">
+            <button type="button" class="btn" id="exportBtn">تصدير عباراتي ⬇️</button>
+            <button type="button" class="btn" id="importBtn">استيراد عبارات ⬆️</button>
+            <input type="file" id="importFile" accept=".json,application/json" hidden />
+          </div>
+        </div>
+      </section>
+
+      <section class="github-bar">
+        <div>
+          <h2>نسخة جاهزة للرفع على GitHub</h2>
+          <p>نزّل ملف <strong>index.html</strong> وارفعه كما هو إلى مستودعك، وفعّل GitHub Pages؛ الأذكار والأدعية تتجدّد مع كل دخول وكل ضغطة دون أي خادم.</p>
+        </div>
+        <button type="button" class="btn" id="downloadSiteBtn">تنزيل index.html ⬇️</button>
+      </section>
+
+      <footer>لفتح الصفحة بسرعة: أضفها إلى الشاشة الرئيسية من قائمة متصفح هاتفك، ثم الصق الرد في واتساب مباشرة.</footer>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      "use strict";
+
+      /* ===== البيانات: لكل عنوان عدة صيغ، تُعرض بترتيب عشوائي دون تكرار حتى تنفد ===== */
+      var CATEGORIES = [
+        { id:"mother", title:"أمي", icon:"🌸", sub:"رد صباحي + دعاء",
+          emojis:["🤲","🌸","💐","🌷","❤️","🌹"],
+          variants:[
+            "صباح الخير والنور يا أمي ❤️\nاللهم إني أسألك علمًا نافعًا، ورزقًا طيبًا، وعملًا متقبلًا.\nحفظكِ الله ورعاكِ، وجعل صباحكِ رضًا وبركة",
+            "صباحكِ سعادة وطمأنينة يا أمي 🌸\nأسأل الله أن يبارك لكِ في صحتكِ وعمركِ، وأن يرزقكِ من الخير أوفره، ويجعل يومكِ كله نورًا وسرورًا",
+            "صباح الخير يا أغلى الناس ❤️\nاللهم احفظ أمي بعينك التي لا تنام، واشرح صدرها، ويسّر أمرها، واجعل لها من كل همٍّ فرجًا ومن كل ضيقٍ مخرجًا",
+            "أسعد الله صباحكِ يا أمي 🌷\nاللهم ارزقها عافيةً في بدنها، وسكينةً في قلبها، وبركةً في عمرها، واجعل أيامها كلها أفراحًا ومسرّات",
+            "صباح الورد والياسمين يا أمي 💐\nرضي الله عنكِ وأرضاكِ، وجعل لكِ في هذا اليوم نصيبًا من كل خير، وصرف عنكِ كل سوء",
+            "صباح الخير يا نور البيت ❤️\nاللهم اجعل صباح أمي صباح خيرٍ وبركة، واكتب لها فيه التوفيق والسداد، واحفظها لنا ذخرًا وسندًا",
+            "طاب صباحكِ بكل خير يا أمي 🌹\nأسأل الله أن يملأ قلبكِ رضًا، ويبارك لكِ في رزقكِ وصحتكِ، ويجزيكِ عنّا خير الجزاء",
+            "صباحكِ نور وبركة يا أمي 🌸\nاللهم إنّا نسألك لأمّنا طول العمر في طاعتك، وحسن العمل، وتمام العافية، وأن تجعلها من السعداء في الدنيا والآخرة"
+          ]},
+        { id:"colleague", title:"زميل", icon:"🌿", sub:"رد صباحي + دعاء",
+          emojis:["🤲","🌿","🌤️","☀️","💐"],
+          variants:[
+            "صباح الخير والنور 🌿\nاللهم إني أسألك علمًا نافعًا، ورزقًا طيبًا، وعملًا متقبلًا.\nبارك الله لك في يومك، وجعله يوم خيرٍ وبركة وتوفيق",
+            "أسعد الله صباحك بكل خير ☀️\nأسأل الله أن يفتح لك أبواب رزقه، ويبارك لك في صحتك ووقتك، ويجعل يومك مليئًا بالإنجاز والسرور",
+            "صباحك سعادة ورضا 🌤️\nاللهم يسّر أمرك، واشرح صدرك، واجعل لك من كل همٍّ فرجًا، ومن كل ضيقٍ مخرجًا، وارزقك من حيث لا تحتسب",
+            "طاب صباحك أخي العزيز 🌿\nبارك الله لك في عملك وأهلك ومالك، وجعل هذا اليوم شاهدًا لك لا عليك، وكتب لك فيه القبول والتوفيق",
+            "صباح الخير والبركة 💐\nأسأل الله أن يجعل يومك نورًا على نور، وأن يرزقك عافيةً في بدنك، وسكينةً في قلبك، وبركةً في رزقك",
+            "صباح النور والسرور 🌿\nاللهم اجعل هذا الصباح بداية خيرٍ وفرح، وحقق لك فيه ما تتمنى، واحفظك من كل سوء ومكروه",
+            "أسعد الله صباحك، وبارك في يومك ☀️\nاللهم ارزقك علمًا نافعًا، وعملًا صالحًا، ورزقًا واسعًا حلالًا طيبًا، واجعل عاقبة أمرك خيرًا"
+          ]},
+        { id:"wife", title:"زوجتي", icon:"💐", sub:"مقدمة رسالة",
+          emojis:["❤️","💐","🌹","🌸","💌"],
+          variants:[
+            "إلى زوجتي الغالية ❤️\nصباحكِ سعادة ورضا، حفظكِ الله لي ذخرًا وسندًا، وجعل أيامنا كلها مودةً ورحمة",
+            "صباح الخير يا أجمل أقداري 🌹\nبارك الله لي فيكِ، وجعل صباحكِ نورًا وسرورًا، ورزقكِ من الخير ما يليق بقلبكِ الطيب",
+            "إلى رفيقة دربي وشريكة عمري 💐\nأسعد الله صباحكِ بكل خير، وحفظكِ من كل سوء، وجعل بيننا المودة والرحمة ما حيينا",
+            "صباحكِ ورد وياسمين يا غالية 🌸\nاللهم احفظ زوجتي، وبارك لها في صحتها وعمرها، واجعلها قرة عينٍ لي في الدنيا والآخرة",
+            "إلى من جعلت للبيت روحًا وللأيام معنى ❤️\nطاب صباحكِ، ودامت ابتسامتكِ نورًا يضيء حياتنا، وحفظكِ الله من كل مكروه",
+            "صباح النور يا أم أولادي 💌\nجزاكِ الله عنّا خير الجزاء، وبارك لكِ في عمركِ وعملكِ، وجعل يومكِ كله خيرًا وبركة"
+          ]},
+        { id:"wife-reply", title:"رد", icon:"💌", sub:"رد على زوجتي",
+          emojis:["❤️","🌹","💐","🌸"],
+          variants:[
+            "صباح النور والسرور يا غالية ❤️\nحفظكِ الله ورعاكِ، وجعل يومكِ سعادةً ورضا، وبارك لي فيكِ",
+            "وعليكِ السلام ورحمة الله وبركاته 🌹\nأسعد الله صباحكِ كما أسعدتِ قلبي، وجعل أيامكِ كلها خيرًا وبركة",
+            "صباحكِ أجمل يا رفيقة العمر 💐\nبارك الله لكِ في صحتكِ وعمركِ، وجمعنا دائمًا على المودة والرحمة",
+            "أهلًا بنور الصباح 🌸\nرضي الله عنكِ وأرضاكِ، وجعل لكِ في هذا اليوم من كل خيرٍ نصيبًا",
+            "طاب صباحكِ بكل خير يا غالية ❤️\nاللهم احفظها لي، واجعلها قرة عينٍ، وبارك لنا في أهلنا وذريتنا",
+            "صباح الورد يا أغلى الناس 🌹\nأسأل الله أن يملأ قلبكِ سكينةً ورضًا، وأن يحقق لكِ ما تتمنين وأكثر"
+          ]},
+        { id:"salam", title:"سلام", icon:"🤲", sub:"تحية مشكّلة",
+          emojis:["🤲","🌿","💐","🌸"],
+          variants:[
+            "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ",
+            "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ، أَسْعَدَ اللهُ صَبَاحَكُمْ بِكُلِّ خَيْرٍ",
+            "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ، طَيَّبَ اللهُ أَوْقَاتَكُمْ بِالْخَيْرَاتِ",
+            "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ، حَيَّاكُمُ اللهُ وَبَيَّاكُمْ، وَأَهْلًا وَسَهْلًا بِكُمْ",
+            "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ، بَارَكَ اللهُ فِيكُمْ وَجَعَلَ يَوْمَكُمْ مُبَارَكًا",
+            "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ، صَبَاحُ الْخَيْرِ وَالنُّورِ وَالسُّرُورِ",
+            "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ، أَسْأَلُ اللهَ أَنْ يَحْفَظَكُمْ وَيَرْعَاكُمْ وَيُبَارِكَ لَكُمْ فِي أَعْمَارِكُمْ"
+          ]},
+        { id:"salam-reply", title:"رد السلام", icon:"🌿", sub:"رد التحية مشكّلاً",
+          emojis:["🌿","🤲","💐","🌸"],
+          variants:[
+            "وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ",
+            "وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ، حَيَّاكُمُ اللهُ وَبَيَّاكُمْ، وَأَهْلًا وَسَهْلًا بِكُمْ",
+            "وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ، أَسْعَدَ اللهُ صَبَاحَكُمْ بِكُلِّ خَيْرٍ وَبَرَكَةٍ",
+            "وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ، بَارَكَ اللهُ فِيكُمْ وَجَزَاكُمْ خَيْرًا",
+            "وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ، طَابَ يَوْمُكُمْ بِكُلِّ خَيْرٍ، وَحَفِظَكُمُ اللهُ وَرَعَاكُمْ",
+            "وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ، صَبَاحُ النُّورِ وَالسُّرُورِ، أَسْأَلُ اللهَ لَكُمُ التَّوْفِيقَ وَالسَّدَادَ",
+            "وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ، جَعَلَ اللهُ أَيَّامَكُمْ كُلَّهَا أَفْرَاحًا وَمَسَرَّاتٍ"
+          ]},
+        { id:"condolence-m", title:"دعاء للمتوفى", icon:"🤲", sub:"نص التعزية",
+          emojis:["🤲"],
+          variants:[
+            "إنا لله وإنا إليه راجعون.\nاللهم اغفر له وارحمه، وعافه واعفُ عنه، وأكرم نُزُله، ووسّع مُدخله، واغسله بالماء والثلج والبرد، ونقّه من الخطايا كما يُنقّى الثوب الأبيض من الدنس.\nعظّم الله أجركم، وأحسن عزاءكم، وغفر لميتكم",
+            "إنا لله وإنا إليه راجعون، ولا حول ولا قوة إلا بالله.\nاللهم ارحمه رحمةً واسعة، واجعل قبره روضةً من رياض الجنة، واجمعنا به في مستقر رحمتك.\nأحسن الله عزاءكم، وجبر مصابكم، وألهمكم الصبر والسلوان",
+            "عظّم الله أجركم، وأحسن عزاءكم.\nاللهم اغفر له، وارفع درجته في المهديين، واخلفه في عقبه في الغابرين، واغفر لنا وله يا رب العالمين، وافسح له في قبره ونوّر له فيه",
+            "إنا لله وإنا إليه راجعون.\nاللهم إنّه عبدك وابن عبدك، خرج من الدنيا وسعتها إلى ظلمة القبر وما هو لاقيه، فكن به رحيمًا، واجعل الجنة مثواه ومستقره.\nعظّم الله أجركم وغفر لميتكم",
+            "البقاء لله وحده.\nاللهم ارحمه واغفر له، وتجاوز عن سيئاته، وضاعف حسناته، واجعل ما أصابه كفارةً ورفعةً له.\nأحسن الله عزاءكم، ورزقكم الصبر والاحتساب",
+            "إنا لله وإنا إليه راجعون.\nاللهم اجعل قبره نورًا وضياءً، وافتح له بابًا إلى الجنة، وارزقه الفردوس الأعلى بغير حساب.\nعظّم الله أجركم، وأخلف عليكم خيرًا"
+          ]},
+        { id:"condolence-f", title:"دعاء للمتوفية", icon:"🤲", sub:"نص التعزية",
+          emojis:["🤲"],
+          variants:[
+            "إنا لله وإنا إليه راجعون.\nاللهم اغفر لها وارحمها، وعافها واعفُ عنها، وأكرم نُزُلها، ووسّع مُدخلها، واغسلها بالماء والثلج والبرد، ونقّها من الخطايا كما يُنقّى الثوب الأبيض من الدنس.\nعظّم الله أجركم، وأحسن عزاءكم، وغفر لميتتكم",
+            "إنا لله وإنا إليه راجعون، ولا حول ولا قوة إلا بالله.\nاللهم ارحمها رحمةً واسعة، واجعل قبرها روضةً من رياض الجنة، واجمعنا بها في مستقر رحمتك.\nأحسن الله عزاءكم، وجبر مصابكم، وألهمكم الصبر والسلوان",
+            "عظّم الله أجركم، وأحسن عزاءكم.\nاللهم اغفر لها، وارفع درجتها في المهديين، واخلفها في عقبها في الغابرين، واغفر لنا ولها يا رب العالمين، وافسح لها في قبرها ونوّر لها فيه",
+            "إنا لله وإنا إليه راجعون.\nاللهم إنّها أمتك وابنة أمتك، خرجت من الدنيا وسعتها إلى ظلمة القبر وما هي لاقيته، فكن بها رحيمًا، واجعل الجنة مثواها ومستقرها.\nعظّم الله أجركم وغفر لميتتكم",
+            "البقاء لله وحده.\nاللهم ارحمها واغفر لها، وتجاوز عن سيئاتها، وضاعف حسناتها، واجعل ما أصابها كفارةً ورفعةً لها.\nأحسن الله عزاءكم، ورزقكم الصبر والاحتساب",
+            "إنا لله وإنا إليه راجعون.\nاللهم اجعل قبرها نورًا وضياءً، وافتح لها بابًا إلى الجنة، وارزقها الفردوس الأعلى بغير حساب.\nعظّم الله أجركم، وأخلف عليكم خيرًا"
+          ]},
+        { id:"thanks", title:"شكر", icon:"🌹", sub:"جزاكم الله خيرًا",
+          emojis:["🌹","💐","🌸","🤲","🌿"],
+          variants:[
+            "جزاكم الله خيرًا، وبارك الله فيكم، وجعل ما قدمتم في ميزان حسناتكم",
+            "جزاكم الله عنّا خير الجزاء، وأخلف عليكم خيرًا، وبارك لكم في أهلكم ومالكم",
+            "شكر الله لكم، وجزاكم خيرًا، وجعل معروفكم صدقةً جاريةً لا تنقطع",
+            "جزاكم الله خيرًا كثيرًا طيبًا مباركًا فيه، ورفع قدركم في الدنيا والآخرة",
+            "بارك الله فيكم وجزاكم خيرًا، وأسعدكم كما أسعدتمونا، وكتب لكم الأجر كاملًا",
+            "جزاكم الله خيرًا، ونفع بكم، وجعل لكم من كل همٍّ فرجًا ومن كل ضيقٍ مخرجًا",
+            "أحسن الله إليكم وجزاكم خيرًا، وبارك لكم في أعماركم وأعمالكم وذرياتكم"
+          ]},
+        { id:"thanks-reply", title:"رد الشكر", icon:"🌿", sub:"وجزاكم الله خيرًا",
+          emojis:["🌿","🤲","💐","🌸"],
+          variants:[
+            "وجزاكم الله خيرًا، وبارك الله فيكم، وشكر الله لكم حسن ظنكم",
+            "وإياكم، جزاكم الله خيرًا، وبارك لكم في أهلكم ومالكم وعمركم",
+            "وجزاكم مثله وزيادة، وأخلف عليكم خيرًا، وجعل أيامكم كلها بركةً وسرورًا",
+            "بارك الله فيكم، وجزاكم عنّا خير الجزاء، ورفع قدركم في الدارين",
+            "وجزاكم الله خيرًا كثيرًا، وأسعدكم في الدنيا والآخرة، وكتب لكم الأجر والقبول",
+            "شكر الله لكم، وجزاكم خيرًا، وجعل معروفكم في ميزان حسناتكم يوم تلقونه"
+          ]},
+        { id:"thanks-like", title:"وجزاكم مثله", icon:"🌸", sub:"رد الشكر بالمثل مشكّلاً",
+          emojis:["🌸","🤲","🌿","💐"],
+          variants:[
+            "وَجَزَاكُمْ مِثْلَهُ، وَبَارَكَ اللهُ فِيكُمْ",
+            "وَجَزَاكُمُ اللهُ مِثْلَهُ وَزِيَادَةً، وَأَخْلَفَ عَلَيْكُمْ خَيْرًا",
+            "وَإِيَّاكُمْ، جَزَاكُمُ اللهُ خَيْرًا، وَبَارَكَ لَكُمْ فِي أَهْلِكُمْ وَمَالِكُمْ",
+            "وَجَزَاكُمْ مِثْلَهُ، وَرَفَعَ قَدْرَكُمْ فِي الدُّنْيَا وَالْآخِرَةِ",
+            "وَجَزَاكُمُ اللهُ عَنَّا خَيْرَ الْجَزَاءِ، وَجَعَلَ أَيَّامَكُمْ كُلَّهَا بَرَكَةً وَسُرُورًا",
+            "وَجَزَاكُمْ مِثْلَهُ، وَأَسْعَدَكُمُ اللهُ كَمَا أَسْعَدْتُمُونَا"
+          ]},
+        { id:"parents", title:"رحم الله والديكم", icon:"🤲", sub:"دعاء مشكّل",
+          emojis:["🤲","🌿","🌸"],
+          variants:[
+            "رَحِمَ اللهُ وَالِدَيْكُمْ، وَغَفَرَ لَهُمْ، وَجَعَلَ الْفِرْدَوْسَ الْأَعْلَى مَثْوَاهُمْ",
+            "رَحِمَ اللهُ وَالِدَيْكُمْ أَحْيَاءً وَأَمْوَاتًا، وَبَارَكَ لَكُمْ فِي أَعْمَارِهِمْ وَأَعْمَالِهِمْ",
+            "رَحِمَ اللهُ وَالِدَيْكُمْ، وَجَزَاهُمْ عَنَّا وَعَنْكُمْ خَيْرَ الْجَزَاءِ، وَرَفَعَ دَرَجَاتِهِمْ فِي عِلِّيِّينَ",
+            "رَحِمَ اللهُ وَالِدَيْكُمْ، وَجَعَلَ قُبُورَهُمْ رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ، وَجَمَعَنَا بِهِمْ فِي مُسْتَقَرِّ رَحْمَتِهِ",
+            "رَحِمَ اللهُ وَالِدَيْكُمْ، وَأَطَالَ أَعْمَارَهُمْ فِي طَاعَتِهِ، وَرَزَقَكُمْ بِرَّهُمْ وَرِضَاهُمْ",
+            "رَحِمَ اللهُ وَالِدَيْكُمْ، وَغَفَرَ لَهُمْ مَا تَقَدَّمَ مِنْ ذُنُوبِهِمْ وَمَا تَأَخَّرَ، وَكَتَبَ لَهُمُ الْأَجْرَ وَالْقَبُولَ"
+          ]},
+        { id:"parents-reply", title:"ورحم الله والديكم", icon:"🌿", sub:"رد الدعاء مشكّلاً",
+          emojis:["🌿","🤲","🌸"],
+          variants:[
+            "وَرَحِمَ اللهُ وَالِدَيْكُمْ، وَغَفَرَ لَهُمْ، وَبَارَكَ لَكُمْ فِي أَعْمَارِهِمْ وَأَعْمَالِهِمْ",
+            "آمِينَ، وَرَحِمَ اللهُ وَالِدَيْكُمْ أَحْيَاءً وَأَمْوَاتًا، وَجَزَاهُمْ خَيْرَ الْجَزَاءِ",
+            "وَرَحِمَ اللهُ وَالِدَيْكُمْ، وَجَعَلَ الْفِرْدَوْسَ الْأَعْلَى مَثْوَاهُمْ، وَجَمَعَنَا بِهِمْ فِي جَنَّاتِ النَّعِيمِ",
+            "وَإِيَّاكُمْ، رَحِمَ اللهُ وَالِدَيْكُمْ، وَرَزَقَكُمْ بِرَّهُمْ فِي حَيَاتِهِمْ وَبَعْدَ مَمَاتِهِمْ",
+            "وَرَحِمَ اللهُ وَالِدَيْكُمْ، وَرَفَعَ دَرَجَاتِهِمْ فِي عِلِّيِّينَ، وَجَعَلَ قُبُورَهُمْ نُورًا وَضِيَاءً",
+            "آمِينَ يَا رَبَّ الْعَالَمِينَ، وَرَحِمَ اللهُ وَالِدَيْكُمْ وَوَالِدِينَا وَجَمِيعَ الْمُسْلِمِينَ"
+          ]},
+        { id:"wellbeing", title:"يعطيكم", icon:"🤲", sub:"يعطيكم الصحة والعافية",
+          emojis:["🤲","🌿","💐","🌸"],
+          variants:[
+            "يعطيكم الصحة والعافية، ويبارك لكم في أعماركم وأعمالكم",
+            "يعطيكم العافية، وجزاكم الله خيرًا على جهودكم المباركة",
+            "يعطيكم الصحة والعافية وطول العمر في طاعة الله، وبارك فيكم",
+            "يعطيكم العافية، وجعل ما تقدمونه في ميزان حسناتكم",
+            "يعطيكم الصحة والعافية، وألبسكم لباس التقوى والعافية في الدنيا والآخرة",
+            "يعطيكم العافية، ورفع قدركم، وبارك لكم في أهلكم ومالكم وذريتكم"
+          ]},
+        { id:"wellbeing-reply", title:"ويعطيكم", icon:"🌿", sub:"رد يعطيكم الصحة والعافية",
+          emojis:["🌿","🤲","💐","🌸"],
+          variants:[
+            "ويعطيكم الصحة والعافية، وبارك الله فيكم وجزاكم خيرًا",
+            "وإياكم، يعطيكم العافية، ويبارك لكم في أعماركم وأعمالكم",
+            "ويعطيكم العافية وطول العمر في طاعته، وشكر الله لكم",
+            "ويعطيكم الصحة والعافية، وجعل أيامكم كلها خيرًا وبركةً وسرورًا",
+            "ويعطيكم العافية، وأخلف عليكم خيرًا، ورفع قدركم في الدارين",
+            "ويعطيكم الصحة والعافية، وألبسكم ثوب العافية ما حييتم"
+          ]},
+        { id:"morning", title:"صباح", icon:"☀️", sub:"تحية صباحية + دعاء",
+          emojis:["☀️","🌤️","🌸","💐","🌿"],
+          variants:[
+            "صباح الخير والنور والسرور ☀️\nأسعد الله صباحكم بكل خير، وجعل يومكم بركةً وتوفيقًا وسعادة",
+            "صباحكم رضا وطمأنينة 🌤️\nاللهم اجعل هذا الصباح بداية خيرٍ وفرح، وحقق لكم فيه ما تتمنون",
+            "صباح الورد والياسمين 🌸\nبارك الله لكم في يومكم، ورزقكم من الخير أوفره، وصرف عنكم كل سوء",
+            "طاب صباحكم بكل خير 💐\nأسأل الله أن يفتح لكم أبواب رزقه، ويبارك لكم في صحتكم وأهلكم ومالكم",
+            "صباح النور والبركة 🌿\nاللهم إني أسألك علمًا نافعًا، ورزقًا طيبًا، وعملًا متقبلًا، لي ولكم أجمعين",
+            "أسعد الله صباحكم ☀️\nجعل الله يومكم نورًا على نور، وكتب لكم فيه التوفيق والسداد والقبول",
+            "صباح الخير والرضا 🌤️\nاللهم ارزقنا في هذا اليوم عافيةً في أبداننا، وسكينةً في قلوبنا، وبركةً في أرزاقنا"
+          ]},
+        { id:"evening", title:"مساء", icon:"🌙", sub:"طيب الله مساءكم بالخيرات",
+          emojis:["🌙","✨","🌸","💐","🌿"],
+          variants:[
+            "مساء الخير والنور 🌙\nطيّب الله مساءكم بالخيرات، وجعل ليلتكم سكينةً وطمأنينة",
+            "أسعد الله مساءكم بكل خير ✨\nبارك الله لكم في أوقاتكم، وجعل مساءكم رضًا وسعادةً وبركة",
+            "مساء الورد والياسمين 🌸\nحفظكم الله ورعاكم، وجعل لكم في هذه الليلة من كل خيرٍ نصيبًا",
+            "طاب مساؤكم 💐\nأسأل الله أن يختم يومكم بالمغفرة والرضوان، وأن يرزقكم غدًا أجمل مما تتمنون",
+            "مساء النور والسرور 🌿\nاللهم اجعل مساءنا مساء خيرٍ وبركة، واصرف عنا فيه كل همٍّ وحزن",
+            "مساء الخير والرضا 🌙\nجعل الله ليلتكم نورًا وسكينة، وكتب لكم فيها الأجر والقبول"
+          ]},
+        { id:"salawat", title:"صلّ", icon:"🤲", sub:"الصلاة الإبراهيمية مشكّلة",
+          emojis:["🤲","🌿","💐"],
+          variants:[
+            "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+            "صَلُّوا عَلَى النَّبِيِّ ﷺ\nاللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، وَبَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+            "عَلَيْهِ أَفْضَلُ الصَّلَاةِ وَأَتَمُّ التَّسْلِيمِ ﷺ\nاللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ",
+            "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ\nاللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+            "ﷺ\nاللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ، وَعَلَى آلِهِ وَصَحْبِهِ وَمَنِ اتَّبَعَهُمْ بِإِحْسَانٍ إِلَى يَوْمِ الدِّينِ",
+            "صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ ﷺ\nاللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، وَبَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ"
+          ]},
+        { id:"dua", title:"دعاء", icon:"🤲", sub:"أحد أذكار الصباح مشكّلاً",
+          emojis:["🤲","🌿","🌤️"],
+          variants:[
+            "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
+            "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+            "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",
+            "رَضِيتُ بِاللهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",
+            "بِسْمِ اللهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ",
+            "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ",
+            "يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",
+            "سُبْحَانَ اللهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",
+            "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",
+            "حَسْبِيَ اللهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ"
+          ]},
+        { id:"inshallah", title:"إِنْ شَاءَ اللَّهُ", icon:"🤲", sub:"عريضة ومشكّلة، وبعدها أيقونة",
+          emojis:["🤲","🌿","💐","🌸","✨"],
+          variants:[
+            "*إِنْ شَاءَ اللَّهُ*",
+            "*إِنْ شَاءَ اللَّهُ تَعَالَى*",
+            "*بِإِذْنِ اللَّهِ تَعَالَى*",
+            "*إِنْ شَاءَ اللَّهُ، وَبِهِ نَسْتَعِينُ*",
+            "*مَا شَاءَ اللَّهُ، لَا قُوَّةَ إِلَّا بِاللَّهِ*",
+            "*إِنْ شَاءَ اللَّهُ خَيْرٌ*"
+          ]},
+        { id:"inshallah-note", title:"تنبيه إن شاء الله", icon:"🌿", sub:"تصحيح كتابة إن شاء الله",
+          emojis:["🌿","🤲","🌸"],
+          variants:[
+            "تنبيه لغوي 🌿\nتُكتب: *إِنْ شَاءَ اللَّهُ* منفصلةً، ولا تُكتب: إنشاء الله؛ فالأولى من المشيئة، والثانية من الإنشاء والخلق",
+            "فائدة 🌿\nالصحيح: *إِنْ شَاءَ اللَّهُ* بفصل «إن» عن «شاء»؛ لأن المعنى: إن أراد الله. أما «إنشاء الله» فمعناها الخلق والإيجاد",
+            "تنبيه 🌿\nاكتبها هكذا: *إِنْ شَاءَ اللَّهُ*\nولا تكتبها متصلة: إنشاء الله، فالفرق في المعنى كبير",
+            "تصحيح شائع 🌿\n*إِنْ شَاءَ اللَّهُ* هي الصواب، من المشيئة والإرادة، وليست «إنشاء الله» من الإنشاء",
+            "تنبيه 🌿\nحين تقول: سأفعل كذا *إِنْ شَاءَ اللَّهُ* فاكتبها ثلاث كلمات منفصلة، ولا تصلها في كلمة واحدة"
+          ]}
+      ];
+
+      var CUSTOM_EMOJIS = ["🌸","🌿","🤲","💐","✨","🌹","❤️","☀️"];
+
+      /* ===== حالة الصفحة ===== */
+      var mode = "single";               // single | collect
+      var currentCat = CATEGORIES[0];
+      var currentText = "";
+      var basket = [];                   // {title, text}
+      var customCats = [];               // للتصدير
+      var bags = {};                     // كيس الصيغ المخلّطة لكل عنوان
+      var lastVariant = {};              // آخر صيغة ظهرت لكل عنوان
+      var lastEmoji = {};                // آخر إيموجي ظهر لكل عنوان
+
+      var grid = document.getElementById("grid");
+      var searchInput = document.getElementById("search");
+      var noResults = document.getElementById("noResults");
+      var previewTitle = document.getElementById("previewTitle");
+      var replyBox = document.getElementById("replyBox");
+      var singleView = document.getElementById("singleView");
+      var collectView = document.getElementById("collectView");
+      var basketList = document.getElementById("basketList");
+      var countBadge = document.getElementById("countBadge");
+      var toastEl = document.getElementById("toast");
+      var toastTimer = null;
+
+      function toast(msg){
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2400);
+      }
+
+      function shuffle(arr){
+        for (var i = arr.length - 1; i > 0; i--){
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+        }
+        return arr;
+      }
+
+      /* صيغة جديدة مضمونة الاختلاف عن السابقة:
+         نخلط صيغ العنوان في «كيس» ونسحب منه واحدة تلو الأخرى،
+         فلا تتكرر صيغة حتى تنفد كل الصيغ، وعند إعادة الخلط
+         نمنع أن تبدأ الدورة الجديدة بآخر صيغة ظهرت. */
+      function nextText(cat){
+        var bag = bags[cat.id];
+        if (!bag || bag.length === 0){
+          bag = shuffle(cat.variants.map(function(_, i){ return i; }));
+          if (bag.length > 1 && bag[0] === lastVariant[cat.id]){
+            var t = bag[0]; bag[0] = bag[1]; bag[1] = t;
+          }
+          bags[cat.id] = bag;
+        }
+        var idx = bag.shift();
+        lastVariant[cat.id] = idx;
+        var text = cat.variants[idx];
+
+        var pool = cat.emojis || [];
+        if (pool.length){
+          var emoji = pool[Math.floor(Math.random() * pool.length)];
+          if (pool.length > 1 && emoji === lastEmoji[cat.id]){
+            emoji = pool[(pool.indexOf(emoji) + 1) % pool.length];
+          }
+          lastEmoji[cat.id] = emoji;
+          text = text + " " + emoji;
+        }
+        return text;
+      }
+
+      function allCats(){ return CATEGORIES.concat(customCats); }
+
+      function renderGrid(){
+        var q = searchInput.value.trim();
+        grid.innerHTML = "";
+        var shown = 0;
+        allCats().forEach(function(cat){
+          if (q && (cat.title + " " + cat.sub).indexOf(q) === -1) return;
+          shown++;
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cat-btn" + (mode === "single" && cat.id === currentCat.id ? " active" : "");
+          btn.setAttribute("aria-label", cat.title + " — " + cat.sub);
+          var t = document.createElement("span"); t.className = "t";
+          t.textContent = cat.title + " " + cat.icon;
+          var s = document.createElement("span"); s.className = "s";
+          s.textContent = cat.sub;
+          btn.appendChild(t); btn.appendChild(s);
+          btn.addEventListener("click", function(){ pickCategory(cat); });
+          grid.appendChild(btn);
+        });
+        noResults.style.display = shown ? "none" : "block";
+        countBadge.textContent = allCats().length + " عنوانًا جاهزًا";
+      }
+
+      function showReply(cat, text){
+        previewTitle.textContent = cat.title + " " + cat.icon;
+        replyBox.textContent = text;
+        replyBox.classList.remove("flash");
+        void replyBox.offsetWidth; /* إعادة تشغيل الوميض */
+        replyBox.classList.add("flash");
+      }
+
+      function scrollPreviewOnMobile(){
+        if (window.innerWidth <= 860){
+          var el = document.getElementById("preview");
+          var r = el.getBoundingClientRect();
+          if (r.top < 0 || r.top > window.innerHeight * 0.5){
+            el.scrollIntoView({ behavior:"instant", block:"start" });
+          }
+        }
+      }
+
+      /* كل ضغطة — حتى على العنوان نفسه أو العودة إليه بعد عنوان آخر — صيغة جديدة */
+      function pickCategory(cat){
+        var text = nextText(cat);
+        if (mode === "collect"){
+          basket.push({ title: cat.title, text: text });
+          renderBasket();
+          toast("أُضيف «" + cat.title + "» إلى المجموعة 🧺");
+        } else {
+          currentCat = cat;
+          currentText = text;
+          showReply(cat, text);
+          renderGrid();
+        }
+        scrollPreviewOnMobile();
+      }
+
+      function renderBasket(){
+        basketList.innerHTML = "";
+        previewTitle.textContent = "مجموعتي 🧺 (" + basket.length + ")";
+        if (!basket.length){
+          var empty = document.createElement("div");
+          empty.className = "basket-empty";
+          empty.textContent = "المجموعة فارغة. اضغط أي عنوان بالأعلى ليُضاف رده هنا، وكل ضغطة تضيف صيغة جديدة.";
+          basketList.appendChild(empty);
+          return;
+        }
+        basket.forEach(function(item, i){
+          var div = document.createElement("div");
+          div.className = "basket-item";
+          var title = document.createElement("div");
+          title.className = "b-title"; title.textContent = item.title;
+          var text = document.createElement("div");
+          text.className = "b-text"; text.textContent = item.text;
+          var remove = document.createElement("button");
+          remove.type = "button"; remove.className = "b-remove";
+          remove.textContent = "✕";
+          remove.setAttribute("aria-label", "حذف رد " + item.title + " من المجموعة");
+          remove.addEventListener("click", function(){
+            basket.splice(i, 1);
+            renderBasket();
+          });
+          div.appendChild(title); div.appendChild(text); div.appendChild(remove);
+          basketList.appendChild(div);
+        });
+      }
+
+      function setMode(next){
+        mode = next;
+        document.getElementById("modeSingle").setAttribute("aria-pressed", mode === "single" ? "true" : "false");
+        document.getElementById("modeCollect").setAttribute("aria-pressed", mode === "collect" ? "true" : "false");
+        singleView.hidden = mode !== "single";
+        collectView.hidden = mode !== "collect";
+        if (mode === "collect"){
+          renderBasket();
+        } else {
+          showReply(currentCat, currentText);
+        }
+        renderGrid();
+      }
+
+      function copyText(text, doneMsg){
+        function fallback(){
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); toast(doneMsg); }
+          catch (e) { toast("تعذّر النسخ التلقائي، انسخ النص يدويًا"); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(function(){ toast(doneMsg); }, fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      function downloadBlob(blob, filename){
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+      }
+
+      /* ===== ربط الأزرار ===== */
+      document.getElementById("modeSingle").addEventListener("click", function(){ setMode("single"); });
+      document.getElementById("modeCollect").addEventListener("click", function(){ setMode("collect"); });
+      searchInput.addEventListener("input", renderGrid);
+
+      document.getElementById("copyBtn").addEventListener("click", function(){
+        copyText(currentText, "تم نسخ الرد ✓ الصقه الآن في واتساب");
+      });
+      document.getElementById("anotherBtn").addEventListener("click", function(){
+        currentText = nextText(currentCat);
+        showReply(currentCat, currentText);
+      });
+      document.getElementById("addToBasketBtn").addEventListener("click", function(){
+        basket.push({ title: currentCat.title, text: currentText });
+        setMode("collect");
+        toast("أُضيف الرد، اضغط عناوين أخرى لتجميع المزيد 🧺");
+        scrollPreviewOnMobile();
+      });
+      document.getElementById("copyAllBtn").addEventListener("click", function(){
+        if (!basket.length){ toast("المجموعة فارغة، أضف ردًا أولًا"); return; }
+        var all = basket.map(function(item){ return item.text; }).join("\n\n");
+        copyText(all, "تم نسخ " + basket.length + " ردود في رسالة واحدة ✓");
+      });
+      document.getElementById("clearBasketBtn").addEventListener("click", function(){
+        basket = [];
+        renderBasket();
+        toast("أُفرغت المجموعة");
+      });
+
+      /* ===== اختصارات المستخدم ===== */
+      document.getElementById("saveCustomBtn").addEventListener("click", function(){
+        var title = document.getElementById("newTitle").value.trim();
+        var raw = document.getElementById("newText").value.trim();
+        if (!title || !raw){ toast("اكتب عنوان الاختصار ونص الرد أولًا"); return; }
+        var variants = raw.split(/^\s*---\s*$/m).map(function(v){ return v.trim(); }).filter(Boolean);
+        if (!variants.length){ toast("اكتب نص الرد أولًا"); return; }
+        var withEmoji = document.getElementById("newEmoji").checked;
+        var cat = {
+          id: "custom-" + Date.now() + "-" + Math.floor(Math.random() * 100000),
+          title: title, icon: "🌸", sub: "اختصاري",
+          emojis: withEmoji ? CUSTOM_EMOJIS.slice() : [],
+          variants: variants, custom: true
+        };
+        customCats.push(cat);
+        document.getElementById("newTitle").value = "";
+        document.getElementById("newText").value = "";
+        document.getElementById("newEmoji").checked = false;
+        searchInput.value = "";
+        setMode("single");
+        pickCategory(cat);
+        toast("حُفظ اختصار «" + title + "» ✓");
+      });
+
+      document.getElementById("exportBtn").addEventListener("click", function(){
+        if (!customCats.length){ toast("لا توجد عبارات خاصة بك بعد لتصديرها"); return; }
+        var data = customCats.map(function(c){
+          return { title: c.title, variants: c.variants, emoji: !!(c.emojis && c.emojis.length) };
+        });
+        downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type:"application/json" }), "عباراتي.json");
+        toast("نُزّل ملف عباراتك ✓");
+      });
+
+      var importFile = document.getElementById("importFile");
+      document.getElementById("importBtn").addEventListener("click", function(){ importFile.click(); });
+      importFile.addEventListener("change", function(){
+        var file = importFile.files && importFile.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function(){
+          try {
+            var data = JSON.parse(String(reader.result));
+            if (!Array.isArray(data)) throw new Error("bad");
+            var added = 0;
+            data.forEach(function(item){
+              if (!item || !item.title || !Array.isArray(item.variants) || !item.variants.length) return;
+              customCats.push({
+                id: "custom-" + Date.now() + "-" + Math.floor(Math.random() * 100000) + "-" + added,
+                title: String(item.title), icon: "🌸", sub: "اختصاري",
+                emojis: item.emoji ? CUSTOM_EMOJIS.slice() : [],
+                variants: item.variants.map(String), custom: true
+              });
+              added++;
+            });
+            if (!added) throw new Error("empty");
+            renderGrid();
+            toast("استُوردت " + added + " عبارات ✓");
+          } catch (e) {
+            toast("تعذّرت قراءة الملف، تأكد أنه ملف عبارات مُصدَّر من هنا");
+          }
+          importFile.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      /* ===== تنزيل نسخة الموقع لرفعها على GitHub ===== */
+      document.getElementById("downloadSiteBtn").addEventListener("click", function(){
+        var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+        downloadBlob(new Blob([html], { type:"text/html;charset=utf-8" }), "index.html");
+        toast("نُزّل index.html — ارفعه إلى مستودعك على GitHub ✓");
+      });
+
+      /* ===== البداية: صيغة جديدة مع كل دخول ===== */
+      currentText = nextText(currentCat);
+      showReply(currentCat, currentText);
+      renderGrid();
+    </script>
+  </body>
+</html>
